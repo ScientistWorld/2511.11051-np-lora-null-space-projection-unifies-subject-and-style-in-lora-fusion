@@ -27,6 +27,13 @@ def fro_norm(matrix: np.ndarray) -> float:
     return float(np.linalg.norm(matrix, ord="fro"))
 
 
+def cosine_similarity(left: np.ndarray, right: np.ndarray) -> float:
+    denom = fro_norm(left) * fro_norm(right)
+    if denom <= 1e-12:
+        return 0.0
+    return float(np.vdot(left, right).real / denom)
+
+
 def score_artifact(benchmark: Path, artifact: Path) -> dict[str, float]:
     data = np.load(benchmark)
     result = np.load(artifact)
@@ -36,6 +43,7 @@ def score_artifact(benchmark: Path, artifact: Path) -> dict[str, float]:
     reductions = []
     retentions = []
     residual_ratios = []
+    alignments = []
     for pair_idx in range(pairs):
         for layer_idx in range(layers):
             prefix = f"pair{pair_idx:03d}_layer{layer_idx:02d}"
@@ -55,15 +63,18 @@ def score_artifact(benchmark: Path, artifact: Path) -> dict[str, float]:
             reductions.append(1.0 - after / max(before, 1e-12))
             residual_ratios.append(after / max(before, 1e-12))
             retentions.append(fro_norm(projected) / max(fro_norm(content), 1e-12))
+            alignments.append(cosine_similarity(projected, content))
 
     interference_reduction = float(np.mean(reductions))
     content_retention = float(np.mean(retentions))
     residual = float(np.mean(residual_ratios))
+    alignment = float(np.mean(alignments))
     balance = harmonic([max(interference_reduction, 0.0), max(content_retention, 0.0)])
     return {
         "style_interference_reduction": interference_reduction,
         "content_retention_ratio": content_retention,
         "residual_style_subspace_energy_ratio": residual,
+        "content_alignment_cosine": alignment,
         "projection_balance_hmean": balance,
     }
 

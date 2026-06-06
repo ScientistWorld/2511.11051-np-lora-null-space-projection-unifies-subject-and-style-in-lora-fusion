@@ -1,4 +1,5 @@
-action: done
+action: submit
 gpus: 0
 test: false
-notes: "Fixed stratified matrix split; 30 train metrics, 30 test metrics; max non-direct primary gap 0.0019; no nulls or method-set mismatches."
+milestone: core_claim_plus
+notes: "Fresh CPU reproduction after aligning standard evaluator with split content_alignment_cosine metric."
