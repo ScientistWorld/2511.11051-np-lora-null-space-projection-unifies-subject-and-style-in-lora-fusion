@@ -6,7 +6,7 @@ This benchmark studies training-free fusion of independently trained content and
 
 ## Core Contribution Scope
 
-Work should remain within LoRA parameter-space fusion for content-style composition. Improvements should change how low-rank adapter updates are decomposed, transformed, projected, weighted, or combined before being merged.
+Work should remain within LoRA parameter-space fusion for content-style composition. Improvements should change how low-rank adapter updates are decomposed, transformed, weighted, or combined before being merged.
 
 ## In Bounds
 

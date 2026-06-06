@@ -2,7 +2,7 @@
 
 ## Primary: projection_fusion_core
 
-Tests whether a fused content-style LoRA suppresses content interference inside the protected style subspace while still retaining a usable content update.
+Tests whether a fused content-style LoRA suppresses benchmark-defined content-style interference while still retaining a usable content update.
 
 - **Primary metric**: `style_interference_reduction` (higher is better)
 - **Constraint metric**: `content_retention_ratio` (higher is better)

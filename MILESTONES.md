@@ -36,3 +36,7 @@
 - Restored the non-style content-retention constraint metric across main, visible-train, and held-out-test evaluators.
 - Switched the scripted reproduction to the literal style-update SVD path while retaining the supplement's QR path as an option.
 - Preparing a final validation pass with the stricter scoring contract.
+
+### [2026-06-06 08:37] - core_claim_plus
+- Final verification refreshed main/train/test score files with all current metrics, including non-style content retention.
+- `python validate.py --compare --post-reproducer` passes, method/eval separation remains intact, and the scaled-benchmark limitation is documented.

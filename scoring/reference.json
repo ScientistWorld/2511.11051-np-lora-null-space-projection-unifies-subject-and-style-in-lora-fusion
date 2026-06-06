@@ -210,13 +210,14 @@
     },
     "projection_fusion_core": {
       "description": "Scaled matrix-level reproduction of the paper's central geometric claim: content/style LoRA factors with overlapping right subspaces are fused by direct merge, soft projection at several mu values, and hard projection. The primary value is the expected suppression of content energy in the style subspace. The direct, mu=0.5, and hard settings mirror the paper's main and ablation equations; the additional mu settings are closed-form targets for this packaged scaled benchmark.",
+      "notes": "These values are analytic targets for the packaged scaled LoRA-matrix benchmark, not paper-published image-similarity numbers. The paper reports image-level SDXL metrics in the other experiments; this extra experiment makes the core geometric claim reusable without SDXL image generation.",
       "weight": 0.20,
       "primary_metric": "style_interference_reduction",
       "metrics": {
         "style_interference_reduction": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fractional reduction of content energy inside the protected style subspace."
+          "description": "Fractional reduction of content energy inside benchmark-defined style-sensitive directions."
         },
         "content_retention_ratio": {
           "higher_is_better": true,
@@ -226,12 +227,12 @@
         "residual_style_subspace_energy_ratio": {
           "higher_is_better": false,
           "coefficient": -0.8,
-          "description": "Residual content energy remaining in the protected style subspace after fusion."
+          "description": "Residual content energy remaining in benchmark-defined style-sensitive directions after fusion."
         },
         "nonstyle_content_retention_ratio": {
           "higher_is_better": true,
           "coefficient": 0.7,
-          "description": "Frobenius-norm retention of the content component outside the protected style subspace, catching methods that win by deleting useful content."
+          "description": "Frobenius-norm retention of the content component outside benchmark-defined style-sensitive directions, catching methods that win by deleting useful content."
         },
         "content_alignment_cosine": {
           "higher_is_better": true,

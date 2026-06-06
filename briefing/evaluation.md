@@ -6,7 +6,7 @@ The paper evaluates generated images with content and style similarity scores ba
 
 The paper also reports human and GPT-5 preference rates, where each candidate is selected as the best balance between subject fidelity and style consistency. Efficiency is measured as merge time and generation time per image, but wall-clock speed is not used as a gym score because hardware varies.
 
-For this scaled reproduction, the evaluator scores LoRA matrix artifacts directly. It measures how much content energy inside the style subspace is removed, how much content update norm is retained overall and outside the protected style subspace, the residual protected-subspace energy, and a harmonic balance of interference reduction with content retention.
+For this scaled reproduction, the evaluator scores LoRA matrix artifacts directly. It measures how much content-style interference is reduced in benchmark-defined overlap directions, how much content update norm is retained overall and outside those overlap directions, the remaining overlap energy, and a harmonic balance of interference reduction with content retention.
 
 ## Baselines and Targets
 
@@ -18,4 +18,4 @@ The main target is to improve style preservation without collapsing subject/cont
 
 The full paper evaluates 32 SDXL content-style LoRA pairs, with content LoRAs from DreamBooth subjects and style LoRAs from StyleDrop and related artistic styles. Each pair is generated under fixed prompts and scored against content and style references.
 
-The packaged reproduction uses deterministic low-rank LoRA factor pairs with controlled subspace overlap. Methods write fusion artifacts under `outputs/`, and `scripts/evaluate.sh` independently reads those artifacts plus the benchmark factors to write `scoring/scores.json`.
+The packaged reproduction uses deterministic low-rank LoRA factor pairs with controlled overlap. Methods write fusion artifacts under `outputs/`, and `scripts/evaluate.sh` independently reads those artifacts plus the benchmark factors to write `scoring/scores.json`.

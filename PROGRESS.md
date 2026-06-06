@@ -49,6 +49,7 @@ Job `a39a7f25-a48` reran the full reproduction after the evaluator was tightened
 - Follow-up audit on 2026-06-06 found stale main scores for the `content_alignment_cosine` constraint metric. The evaluator already computed it, and the checked-in `scoring/scores.json` and scaled-benchmark reference entries have been refreshed to include it.
 - Follow-up audit on 2026-06-06 found the documented `nonstyle_content_retention_ratio` constraint was missing from current evaluators. It has been restored across main, train, and test scoring so suppression-only shortcuts are penalized.
 - Follow-up audit on 2026-06-06 noted the default runner used the supplement's QR basis extraction. The reproducible scripts now pass `--svd` so the submitted path performs the paper's stated style-update SVD directly.
+- Final verification on 2026-06-06 refreshed `scores.json`, `scores_train.json`, and `scores_test.json` with all current metrics and passed `python validate.py --compare --post-reproducer`.
 
 ## Deviations from Paper
 
