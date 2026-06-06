@@ -41,6 +41,7 @@ Job `fb181e1f-ebc` reran the same sweep after the reference metadata fix and pas
 - Full SDXL image reproduction would require large model and encoder downloads plus image generation. The current first run focuses on the paper's central LoRA-parameter fusion computation.
 - Audit found that the evaluator originally read a separate `projected_content` artifact directly. This was fixed so scoring depends on `merged`.
 - Job `49be23d1-bc5` exposed a validator/reference mismatch for new sweep method names; the method outputs were valid, and job `fb181e1f-ebc` confirmed the metadata fix.
+- Continuation audit on 2026-06-06 restored `core_claim_plus`: the implementation is the paper's projection algorithm, evaluation remains independent of `method/`, and `validate.py --compare` passes. The `projection_fusion_core` reference entries are analytic targets for the scaled matrix benchmark, not SDXL image metrics from the paper; the paper-reported image/preference tables remain in `reference.json` as context but are not claimed in `scores.json`.
 
 ## Deviations from Paper
 
