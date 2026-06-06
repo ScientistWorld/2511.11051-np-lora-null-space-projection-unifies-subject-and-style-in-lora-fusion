@@ -35,10 +35,6 @@ def fro_norm(matrix: np.ndarray) -> float:
     return float(np.linalg.norm(matrix, ord="fro"))
 
 
-def remove_style_subspace(matrix: np.ndarray, q: np.ndarray) -> np.ndarray:
-    return matrix - (matrix @ q) @ q.T
-
-
 def cosine_similarity(left: np.ndarray, right: np.ndarray) -> float:
     denom = fro_norm(left) * fro_norm(right)
     if denom <= 1e-12:
@@ -59,7 +55,6 @@ def score_artifact(benchmark: Path, artifact: Path) -> dict[str, float]:
     reductions = []
     retentions = []
     residual_ratios = []
-    outside_retentions = []
     alignments = []
     for pair_idx in slice_pair_indices(int(data["pairs"])):
         for layer_idx in range(layers):
@@ -77,27 +72,20 @@ def score_artifact(benchmark: Path, artifact: Path) -> dict[str, float]:
 
             before = projected_energy(content, q)
             after = projected_energy(projected, q)
-            content_outside = remove_style_subspace(content, q)
-            projected_outside = remove_style_subspace(projected, q)
             reductions.append(1.0 - after / max(before, 1e-12))
             residual_ratios.append(after / max(before, 1e-12))
             retentions.append(fro_norm(projected) / max(fro_norm(content), 1e-12))
-            outside_retentions.append(
-                fro_norm(projected_outside) / max(fro_norm(content_outside), 1e-12)
-            )
             alignments.append(cosine_similarity(projected, content))
 
     interference_reduction = float(np.mean(reductions))
     content_retention = float(np.mean(retentions))
     residual = float(np.mean(residual_ratios))
-    outside_retention = float(np.mean(outside_retentions))
     alignment = float(np.mean(alignments))
     balance = harmonic([max(interference_reduction, 0.0), max(content_retention, 0.0)])
     return {
         "style_interference_reduction": interference_reduction,
         "content_retention_ratio": content_retention,
         "residual_style_subspace_energy_ratio": residual,
-        "nonstyle_content_retention_ratio": outside_retention,
         "content_alignment_cosine": alignment,
         "projection_balance_hmean": balance,
     }

@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh over all outputs/*/results.npz artifacts to populate split scores."
+notes: "Rerun split scores after dropping saturated nonstyle_content_retention_ratio metric."

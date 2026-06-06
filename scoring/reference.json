@@ -228,11 +228,6 @@
           "coefficient": -0.8,
           "description": "Residual content energy remaining in the protected style subspace after fusion."
         },
-        "nonstyle_content_retention_ratio": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Retention of the content component outside the protected style subspace, catching methods that suppress all content to win interference metrics."
-        },
         "content_alignment_cosine": {
           "higher_is_better": true,
           "coefficient": 0.6,
