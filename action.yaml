@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Fresh CPU reproduction after aligning standard evaluator with split content_alignment_cosine metric."
+notes: "Made download.sh prepare the synthetic benchmark required by default method paths."
