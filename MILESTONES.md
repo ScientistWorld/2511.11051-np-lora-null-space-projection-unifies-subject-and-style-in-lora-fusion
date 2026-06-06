@@ -31,3 +31,8 @@
 ### [2026-06-06 08:25] - core_claim_plus
 - Final verification passed: validation succeeds, method/eval separation is intact, train/test scoring is wired, and method-agnostic docs were tightened.
 - Workspace is ready for gym use at the matrix-level core-claim-plus milestone.
+
+### [2026-06-06 08:35] - core_claim_plus
+- Restored the non-style content-retention constraint metric across main, visible-train, and held-out-test evaluators.
+- Switched the scripted reproduction to the literal style-update SVD path while retaining the supplement's QR path as an option.
+- Preparing a final validation pass with the stricter scoring contract.

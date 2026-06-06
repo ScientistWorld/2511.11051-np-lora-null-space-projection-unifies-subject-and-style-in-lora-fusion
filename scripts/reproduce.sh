@@ -24,10 +24,10 @@ mkdir -p data/benchmark outputs/direct outputs/np_lora outputs/np_lora_hard \
 python data/generate_lora_benchmark.py --output data/benchmark/lora_pairs.npz
 bash scripts/baseline.sh data/benchmark/lora_pairs.npz outputs/direct/results.npz
 bash scripts/method.sh data/benchmark/lora_pairs.npz outputs/np_lora/results.npz 0.5
-python method/np_lora.py --input data/benchmark/lora_pairs.npz --output outputs/np_lora_mu_0_1/results.npz --mu 0.1
-python method/np_lora.py --input data/benchmark/lora_pairs.npz --output outputs/np_lora_mu_1/results.npz --mu 1.0
-python method/np_lora.py --input data/benchmark/lora_pairs.npz --output outputs/np_lora_mu_10/results.npz --mu 10.0
-python method/np_lora.py --input data/benchmark/lora_pairs.npz --output outputs/np_lora_hard/results.npz --hard
+python method/np_lora.py --input data/benchmark/lora_pairs.npz --output outputs/np_lora_mu_0_1/results.npz --mu 0.1 --svd
+python method/np_lora.py --input data/benchmark/lora_pairs.npz --output outputs/np_lora_mu_1/results.npz --mu 1.0 --svd
+python method/np_lora.py --input data/benchmark/lora_pairs.npz --output outputs/np_lora_mu_10/results.npz --mu 10.0 --svd
+python method/np_lora.py --input data/benchmark/lora_pairs.npz --output outputs/np_lora_hard/results.npz --hard --svd
 bash scripts/evaluate.sh \
   --benchmark data/benchmark/lora_pairs.npz \
   --direct outputs/direct/results.npz \

@@ -23,6 +23,10 @@ def projected_energy(matrix: np.ndarray, q: np.ndarray) -> float:
     return float(np.linalg.norm(matrix @ q, ord="fro") ** 2)
 
 
+def nonstyle_component(matrix: np.ndarray, q: np.ndarray) -> np.ndarray:
+    return matrix - (matrix @ q) @ q.T
+
+
 def fro_norm(matrix: np.ndarray) -> float:
     return float(np.linalg.norm(matrix, ord="fro"))
 
@@ -43,6 +47,7 @@ def score_artifact(benchmark: Path, artifact: Path) -> dict[str, float]:
     reductions = []
     retentions = []
     residual_ratios = []
+    nonstyle_retentions = []
     alignments = []
     for pair_idx in range(pairs):
         for layer_idx in range(layers):
@@ -63,17 +68,23 @@ def score_artifact(benchmark: Path, artifact: Path) -> dict[str, float]:
             reductions.append(1.0 - after / max(before, 1e-12))
             residual_ratios.append(after / max(before, 1e-12))
             retentions.append(fro_norm(projected) / max(fro_norm(content), 1e-12))
+            nonstyle_retentions.append(
+                fro_norm(nonstyle_component(projected, q))
+                / max(fro_norm(nonstyle_component(content, q)), 1e-12)
+            )
             alignments.append(cosine_similarity(projected, content))
 
     interference_reduction = float(np.mean(reductions))
     content_retention = float(np.mean(retentions))
     residual = float(np.mean(residual_ratios))
+    nonstyle_retention = float(np.mean(nonstyle_retentions))
     alignment = float(np.mean(alignments))
     balance = harmonic([max(interference_reduction, 0.0), max(content_retention, 0.0)])
     return {
         "style_interference_reduction": interference_reduction,
         "content_retention_ratio": content_retention,
         "residual_style_subspace_energy_ratio": residual,
+        "nonstyle_content_retention_ratio": nonstyle_retention,
         "content_alignment_cosine": alignment,
         "projection_balance_hmean": balance,
     }
@@ -108,6 +119,11 @@ def main() -> None:
         method, path = item.split("=", 1)
         if Path(path).exists():
             results[method] = score_artifact(Path(args.benchmark), Path(path))
+    if not results:
+        raise FileNotFoundError(
+            "No method artifacts found; expected at least one results.npz path from "
+            "--direct, --np-lora, --np-lora-hard, or --extra."
+        )
 
     scores = {"experiments": {"projection_fusion_core": {"results": results}}}
     output = Path(args.output)

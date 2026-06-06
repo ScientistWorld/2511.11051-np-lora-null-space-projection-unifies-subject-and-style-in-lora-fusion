@@ -228,6 +228,11 @@
           "coefficient": -0.8,
           "description": "Residual content energy remaining in the protected style subspace after fusion."
         },
+        "nonstyle_content_retention_ratio": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Frobenius-norm retention of the content component outside the protected style subspace, catching methods that win by deleting useful content."
+        },
         "content_alignment_cosine": {
           "higher_is_better": true,
           "coefficient": 0.6,
@@ -245,6 +250,7 @@
           "style_interference_reduction": 0.0,
           "content_retention_ratio": 1.0,
           "residual_style_subspace_energy_ratio": 1.0,
+          "nonstyle_content_retention_ratio": 1.0,
           "content_alignment_cosine": 1.0,
           "projection_balance_hmean": 0.0
         },
@@ -253,6 +259,7 @@
           "style_interference_reduction": 0.5555556,
           "content_retention_ratio": 0.90,
           "residual_style_subspace_energy_ratio": 0.4444444,
+          "nonstyle_content_retention_ratio": 1.0,
           "content_alignment_cosine": 0.985,
           "projection_balance_hmean": 0.688
         },
@@ -261,6 +268,7 @@
           "style_interference_reduction": 0.1735537,
           "content_retention_ratio": 0.966,
           "residual_style_subspace_energy_ratio": 0.8264463,
+          "nonstyle_content_retention_ratio": 1.0,
           "content_alignment_cosine": 0.999,
           "projection_balance_hmean": 0.294
         },
@@ -269,6 +277,7 @@
           "style_interference_reduction": 0.75,
           "content_retention_ratio": 0.840,
           "residual_style_subspace_energy_ratio": 0.25,
+          "nonstyle_content_retention_ratio": 1.0,
           "content_alignment_cosine": 0.961,
           "projection_balance_hmean": 0.792
         },
@@ -277,6 +286,7 @@
           "style_interference_reduction": 0.9917355,
           "content_retention_ratio": 0.777,
           "residual_style_subspace_energy_ratio": 0.0082645,
+          "nonstyle_content_retention_ratio": 1.0,
           "content_alignment_cosine": 0.823,
           "projection_balance_hmean": 0.872
         },
@@ -285,6 +295,7 @@
           "style_interference_reduction": 1.0,
           "content_retention_ratio": 0.80,
           "residual_style_subspace_energy_ratio": 0.0,
+          "nonstyle_content_retention_ratio": 1.0,
           "content_alignment_cosine": 0.775,
           "projection_balance_hmean": 0.889
         }

@@ -3,7 +3,7 @@
 ## What Works
 
 - Paper analysis is complete for the core method and reported quantitative tables.
-- `method/np_lora.py` implements NP-LoRA's QR/SVD V-space projection and soft/hard merge equations.
+- `method/np_lora.py` implements NP-LoRA's SVD/QR V-space projection and soft/hard merge equations; scripted reproduction now uses the literal SVD path.
 - `baseline/direct_merge.py` implements the paper's direct merge baseline.
 - `data/generate_lora_benchmark.py` creates deterministic low-rank content/style LoRA factor pairs with controlled subspace overlap.
 - `eval/evaluate_lora_fusion.py` independently evaluates saved artifacts without importing from `method/`.
@@ -47,6 +47,8 @@ Job `a39a7f25-a48` reran the full reproduction after the evaluator was tightened
 - Follow-up audit on 2026-06-06 found an evaluator contract bypass: `eval/evaluate_lora_fusion.py` accepted `projected_content` if `merged` was absent. This has been tightened so future methods must produce merged LoRA artifacts.
 - Job `a39a7f25-a48` validated the stricter evaluator contract end-to-end with exit code 0.
 - Follow-up audit on 2026-06-06 found stale main scores for the `content_alignment_cosine` constraint metric. The evaluator already computed it, and the checked-in `scoring/scores.json` and scaled-benchmark reference entries have been refreshed to include it.
+- Follow-up audit on 2026-06-06 found the documented `nonstyle_content_retention_ratio` constraint was missing from current evaluators. It has been restored across main, train, and test scoring so suppression-only shortcuts are penalized.
+- Follow-up audit on 2026-06-06 noted the default runner used the supplement's QR basis extraction. The reproducible scripts now pass `--svd` so the submitted path performs the paper's stated style-update SVD directly.
 
 ## Deviations from Paper
 

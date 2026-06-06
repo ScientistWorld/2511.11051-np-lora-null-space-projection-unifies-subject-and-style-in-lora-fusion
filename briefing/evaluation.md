@@ -6,7 +6,7 @@ The paper evaluates generated images with content and style similarity scores ba
 
 The paper also reports human and GPT-5 preference rates, where each candidate is selected as the best balance between subject fidelity and style consistency. Efficiency is measured as merge time and generation time per image, but wall-clock speed is not used as a gym score because hardware varies.
 
-For this scaled reproduction, the evaluator scores LoRA matrix artifacts directly. It measures how much content energy inside the style subspace is removed, how much content update norm is retained, the residual protected-subspace energy, and a harmonic balance of interference reduction with content retention.
+For this scaled reproduction, the evaluator scores LoRA matrix artifacts directly. It measures how much content energy inside the style subspace is removed, how much content update norm is retained overall and outside the protected style subspace, the residual protected-subspace energy, and a harmonic balance of interference reduction with content retention.
 
 ## Baselines and Targets
 
