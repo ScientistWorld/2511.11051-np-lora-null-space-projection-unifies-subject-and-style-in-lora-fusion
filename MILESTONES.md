@@ -19,3 +19,7 @@
 ### [2026-06-06 07:57] - core_claim_plus
 - Tightened the evaluator contract so scoring requires merged LoRA artifacts and no longer falls back to intermediate projected-content outputs.
 - Submitting another CPU validation job for the stricter evaluator.
+
+### [2026-06-06 08:01] - core_claim_plus
+- CPU compute job `a39a7f25-a48` passed `scripts/reproduce.sh` and `python validate.py --compare` with the stricter merged-artifact evaluator.
+- Final status remains `core_claim_plus`: the central NP-LoRA projection claim and projection-strength sweep are reproduced on the packaged scaled benchmark; image-level SDXL/preference evaluations are documented as remaining out of scope.

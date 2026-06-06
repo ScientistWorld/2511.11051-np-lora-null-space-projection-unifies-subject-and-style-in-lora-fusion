@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "CPU smoke job after tightening eval: run scripts/reproduce.sh and python validate.py --compare with merged-artifact-only scoring."
+notes: "Validated scaled NP-LoRA reproduction after tightening eval to require merged LoRA artifacts. Job a39a7f25-a48 passed scripts/reproduce.sh and python validate.py --compare."
