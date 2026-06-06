@@ -71,6 +71,13 @@ def main() -> None:
     parser.add_argument("--direct", default="outputs/direct/results.npz")
     parser.add_argument("--np-lora", default="outputs/np_lora/results.npz")
     parser.add_argument("--np-lora-hard", default="outputs/np_lora_hard/results.npz")
+    parser.add_argument(
+        "--extra",
+        action="append",
+        default=[],
+        metavar="METHOD=PATH",
+        help="Additional method artifact to score, e.g. np_lora_mu_1=outputs/mu1/results.npz",
+    )
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()
 
@@ -81,6 +88,12 @@ def main() -> None:
         results["np_lora"] = score_artifact(Path(args.benchmark), Path(args.np_lora))
     if Path(args.np_lora_hard).exists():
         results["np_lora_hard"] = score_artifact(Path(args.benchmark), Path(args.np_lora_hard))
+    for item in args.extra:
+        if "=" not in item:
+            raise ValueError(f"--extra must be METHOD=PATH, got {item!r}")
+        method, path = item.split("=", 1)
+        if Path(path).exists():
+            results[method] = score_artifact(Path(args.benchmark), Path(path))
 
     scores = {"experiments": {"projection_fusion_core": {"results": results}}}
     output = Path(args.output)

@@ -12,13 +12,19 @@
 
 ## Results
 
-No completed compute-node result yet. The next submitted CPU test job will write `scoring/scores.json` for `projection_fusion_core`.
+Job `2837aaa3-afc` completed successfully on a CPU test node and `python validate.py --compare` passed.
+
+| Method | Style interference reduction | Content retention | Residual style-subspace energy | Balance H-mean |
+| --- | ---: | ---: | ---: | ---: |
+| Direct | 0.0000 | 1.0000 | 1.0000 | 0.0000 |
+| NP-LoRA, `mu=0.5` | 0.5556 | 0.8851 | 0.4444 | 0.6826 |
+| NP-LoRA hard | 1.0000 | 0.7751 | 0.0000 | 0.8733 |
 
 ## Remaining
 
-- Run the packaged pipeline in the container via `scripts/run.sh`.
-- Inspect `scoring/scores.json` after the job completes and compare it against the reference target.
-- If the scaled core claim is confirmed, advance to `core_claim`; if there is time, add a larger image-level SDXL/LoRA evaluation.
+- Run the expanded projection-strength sweep for `mu=0.1`, `mu=1`, and `mu=10`.
+- If the sweep completes, advance to `core_claim_plus`.
+- A larger image-level SDXL/LoRA evaluation remains future work because exact content/style LoRA resources were not specified by the paper.
 
 ## Issues
 

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -13,6 +13,12 @@
 - Audited `method/`, `baseline/`, and `eval/`; the implementation contains the paper's actual NP-LoRA projection computation.
 - Fixed the evaluator to score the actual merged adapter contribution (`merged - style`) rather than trusting a separate projected-content field.
 - Resubmitting the CPU test job; no completed `scores.json` is available yet.
+
+### [2026-06-06 08:05] - core_claim
+- Job `2837aaa3-afc` completed successfully and wrote `scoring/scores.json`.
+- Direct merge retained essentially all content but removed no style-subspace interference (`style_interference_reduction` about 0).
+- Soft NP-LoRA at `mu=0.5` reduced style-subspace interference by `0.5556` while retaining `0.8851` of content update norm, matching the paper's soft-projection claim on the scaled LoRA benchmark.
+- Hard NP-LoRA reduced protected-subspace interference to zero with lower content retention (`0.7751`), confirming the paper's hard/soft trade-off.
 
 ## Stop Justification
 - Not stopped.
