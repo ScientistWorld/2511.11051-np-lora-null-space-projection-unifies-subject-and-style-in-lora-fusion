@@ -1,0 +1,198 @@
+{
+  "experiments": {
+    "sdxl_content_style_similarity": {
+      "description": "Main SDXL content-style LoRA fusion benchmark from Table I, evaluated on 32 content-style LoRA pairs with CLIP and DINO similarities. Content and style similarities are both included to measure the claimed balance.",
+      "weight": 0.55,
+      "primary_metric": "s_harm",
+      "metrics": {
+        "clip_content_similarity": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "clip_style_similarity": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "dino_content_similarity": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "dino_style_similarity": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "s_arith": {
+          "higher_is_better": true,
+          "coefficient": 0.8
+        },
+        "s_harm": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "direct": {
+          "type": "baseline",
+          "clip_content_similarity": 0.75,
+          "clip_style_similarity": 0.55,
+          "dino_content_similarity": 0.54,
+          "dino_style_similarity": 0.23,
+          "s_arith": 0.51,
+          "s_harm": 0.42
+        },
+        "b_lora": {
+          "type": "baseline",
+          "clip_content_similarity": 0.72,
+          "clip_style_similarity": 0.55,
+          "dino_content_similarity": 0.51,
+          "dino_style_similarity": 0.26,
+          "s_arith": 0.51,
+          "s_harm": 0.44
+        },
+        "ziplora": {
+          "type": "baseline",
+          "clip_content_similarity": 0.75,
+          "clip_style_similarity": 0.56,
+          "dino_content_similarity": 0.55,
+          "dino_style_similarity": 0.24,
+          "s_arith": 0.52,
+          "s_harm": 0.44
+        },
+        "k_lora": {
+          "type": "baseline",
+          "clip_content_similarity": 0.76,
+          "clip_style_similarity": 0.55,
+          "dino_content_similarity": 0.57,
+          "dino_style_similarity": 0.22,
+          "s_arith": 0.52,
+          "s_harm": 0.42
+        },
+        "lora_rar": {
+          "type": "baseline",
+          "clip_content_similarity": 0.70,
+          "clip_style_similarity": 0.53,
+          "dino_content_similarity": 0.50,
+          "dino_style_similarity": 0.30,
+          "s_arith": 0.51,
+          "s_harm": 0.46
+        },
+        "np_lora": {
+          "type": "proposed",
+          "clip_content_similarity": 0.73,
+          "clip_style_similarity": 0.59,
+          "dino_content_similarity": 0.52,
+          "dino_style_similarity": 0.33,
+          "s_arith": 0.55,
+          "s_harm": 0.50
+        }
+      }
+    },
+    "perceptual_preference": {
+      "description": "Human user and GPT-5 preference comparison from Table II. Each score is the proportion of cases where a method is selected as the best content-style balance.",
+      "weight": 0.25,
+      "primary_metric": "gpt5_preference_percent",
+      "metrics": {
+        "user_preference_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.8
+        },
+        "gpt5_preference_percent": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "direct": {
+          "type": "baseline",
+          "user_preference_percent": 7.97,
+          "gpt5_preference_percent": 6.25
+        },
+        "b_lora": {
+          "type": "baseline",
+          "user_preference_percent": 9.06,
+          "gpt5_preference_percent": 9.38
+        },
+        "ziplora": {
+          "type": "baseline",
+          "user_preference_percent": 10.0,
+          "gpt5_preference_percent": 9.38
+        },
+        "k_lora": {
+          "type": "baseline",
+          "user_preference_percent": 12.19,
+          "gpt5_preference_percent": 12.50
+        },
+        "lora_rar": {
+          "type": "baseline",
+          "user_preference_percent": 11.25,
+          "gpt5_preference_percent": 9.38
+        },
+        "np_lora": {
+          "type": "proposed",
+          "user_preference_percent": 49.53,
+          "gpt5_preference_percent": 53.13
+        }
+      }
+    },
+    "soft_projection_ablation": {
+      "description": "Supplementary Table IV comparison of joint training, hard projection, and soft projection variants. The experiment tests whether the full method improves the content-style trade-off over the hard variant and a joint-training baseline.",
+      "weight": 0.20,
+      "primary_metric": "s_harm",
+      "metrics": {
+        "clip_content_similarity": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "clip_style_similarity": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "dino_content_similarity": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "dino_style_similarity": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "s_arith": {
+          "higher_is_better": true,
+          "coefficient": 0.8
+        },
+        "s_harm": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "joint_training": {
+          "type": "baseline",
+          "clip_content_similarity": 0.67,
+          "clip_style_similarity": 0.61,
+          "dino_content_similarity": 0.49,
+          "dino_style_similarity": 0.25,
+          "s_arith": 0.50,
+          "s_harm": 0.43
+        },
+        "np_lora_hard": {
+          "type": "proposed",
+          "clip_content_similarity": 0.68,
+          "clip_style_similarity": 0.60,
+          "dino_content_similarity": 0.39,
+          "dino_style_similarity": 0.40,
+          "s_arith": 0.52,
+          "s_harm": 0.48
+        },
+        "np_lora": {
+          "type": "proposed",
+          "clip_content_similarity": 0.73,
+          "clip_style_similarity": 0.59,
+          "dino_content_similarity": 0.52,
+          "dino_style_similarity": 0.33,
+          "s_arith": 0.55,
+          "s_harm": 0.50
+        }
+      }
+    }
+  }
+}
