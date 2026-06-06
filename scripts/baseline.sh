@@ -13,8 +13,11 @@
 # Usage:
 #   bash scripts/baseline.sh <name>
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run baseline
+INPUT="${1:-data/benchmark/lora_pairs.npz}"
+OUTPUT="${2:-outputs/direct/results.npz}"
+
+python baseline/direct_merge.py --input "$INPUT" --output "$OUTPUT"

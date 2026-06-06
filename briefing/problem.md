@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can two independently trained diffusion LoRAs, one representing a subject and one representing an artistic style, be combined into a single reusable adapter that preserves both subject identity and style?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Users often have separate adapters for personalized subjects and desired styles. A good fusion method should reuse those adapters without retraining, avoid destructive interference, and remain efficient enough to use as a practical generation-time tool.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution should produce merged outputs that retain content fidelity and style consistency, avoid style degradation caused by parameter-space interference, require little or no additional training, and remain comparable in inference cost to direct LoRA merging.

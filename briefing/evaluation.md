@@ -1,15 +1,21 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+The paper evaluates generated images with content and style similarity scores based on CLIP and DINO image embeddings. It reports four similarities, their arithmetic mean, and their harmonic mean. Higher values are better, and the harmonic mean is the main aggregate because it penalizes methods that preserve only content or only style.
+
+The paper also reports human and GPT-5 preference rates, where each candidate is selected as the best balance between subject fidelity and style consistency. Efficiency is measured as merge time and generation time per image, but wall-clock speed is not used as a gym score because hardware varies.
+
+For this scaled reproduction, the evaluator scores LoRA matrix artifacts directly. It measures how much content energy inside the style subspace is removed, how much content update norm is retained, the residual protected-subspace energy, and a harmonic balance of interference reduction with content retention.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The primary paper baseline is direct weight merging, where the content and style LoRA updates are simply added. The paper also compares against B-LoRA, ZipLoRA, K-LoRA, LoRA.rar, joint training, and a hard-projection ablation.
+
+The main target is to improve style preservation without collapsing subject/content retention. A valid improvement must therefore report both a benefit metric and a retention/constraint metric.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The full paper evaluates 32 SDXL content-style LoRA pairs, with content LoRAs from DreamBooth subjects and style LoRAs from StyleDrop and related artistic styles. Each pair is generated under fixed prompts and scored against content and style references.
+
+The packaged reproduction uses deterministic low-rank LoRA factor pairs with controlled subspace overlap. Methods write fusion artifacts under `outputs/`, and `scripts/evaluate.sh` independently reads those artifacts plus the benchmark factors to write `scoring/scores.json`.

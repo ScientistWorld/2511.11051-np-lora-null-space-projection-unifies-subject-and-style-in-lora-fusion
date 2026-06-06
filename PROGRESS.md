@@ -2,36 +2,29 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis is complete for the core method and reported quantitative tables.
+- `method/np_lora.py` implements NP-LoRA's QR/SVD V-space projection and soft/hard merge equations.
+- `baseline/direct_merge.py` implements the paper's direct merge baseline.
+- `data/generate_lora_benchmark.py` creates deterministic low-rank content/style LoRA factor pairs with controlled subspace overlap.
+- `eval/evaluate_lora_fusion.py` independently evaluates saved artifacts without importing from `method/`.
+- `scripts/reproduce.sh` runs benchmark generation, direct merge, NP-LoRA soft, NP-LoRA hard, and evaluation.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No completed compute-node result yet. The next submitted CPU test job will write `scoring/scores.json` for `projection_fusion_core`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the packaged pipeline in the container via `scripts/run.sh`.
+- Inspect `scoring/scores.json` after the job completes and compare it against the reference target.
+- If the scaled core claim is confirmed, advance to `core_claim`; if there is time, add a larger image-level SDXL/LoRA evaluation.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The paper does not provide a code repository or exact Hugging Face LoRA URLs in the markdown.
+- Full SDXL image reproduction would require large model and encoder downloads plus image generation. The current first run focuses on the paper's central LoRA-parameter fusion computation.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper evaluates generated SDXL images from DreamBooth/StyleDrop LoRA pairs using CLIP/DINO and preference metrics. This first reproduction uses a deterministic low-rank LoRA matrix benchmark instead of SDXL image generation because exact LoRA/model resources are not specified and a fast core-claim run is needed first.
+- The method itself is not replaced: the code implements the paper's actual NP-LoRA projection equations, including QR-based right-subspace extraction from `A_s.T`, soft projection at `mu = 0.5`, and hard projection ablation.

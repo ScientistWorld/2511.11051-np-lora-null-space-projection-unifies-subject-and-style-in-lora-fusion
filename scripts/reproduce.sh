@@ -14,11 +14,19 @@
 # You do not need to run this, but keep this in good shape
 # so other agents can easily run a full loop of reproduction and get the paper's numbers.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+mkdir -p data/benchmark outputs/direct outputs/np_lora outputs/np_lora_hard scoring
+
+python data/generate_lora_benchmark.py --output data/benchmark/lora_pairs.npz
+bash scripts/baseline.sh data/benchmark/lora_pairs.npz outputs/direct/results.npz
+bash scripts/method.sh data/benchmark/lora_pairs.npz outputs/np_lora/results.npz 0.5
+python method/np_lora.py --input data/benchmark/lora_pairs.npz --output outputs/np_lora_hard/results.npz --hard
+bash scripts/evaluate.sh \
+  --benchmark data/benchmark/lora_pairs.npz \
+  --direct outputs/direct/results.npz \
+  --np-lora outputs/np_lora/results.npz \
+  --np-lora-hard outputs/np_lora_hard/results.npz \
+  --output scoring/scores.json

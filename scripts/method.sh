@@ -6,9 +6,12 @@
 # Usage:
 #   bash scripts/method.sh
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+INPUT="${1:-data/benchmark/lora_pairs.npz}"
+OUTPUT="${2:-outputs/np_lora/results.npz}"
+MU="${3:-0.5}"
+
+python method/np_lora.py --input "$INPUT" --output "$OUTPUT" --mu "$MU"
