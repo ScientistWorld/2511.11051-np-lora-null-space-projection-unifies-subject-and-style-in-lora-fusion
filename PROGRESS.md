@@ -28,18 +28,19 @@ Job `49be23d1-bc5` ran the expanded projection-strength sweep and wrote the expe
 | NP-LoRA, `mu=1` | 0.7500 | 0.8397 | 0.2500 | 0.7923 |
 | NP-LoRA, `mu=10` | 0.9917 | 0.7774 | 0.0083 | 0.8716 |
 
+Job `fb181e1f-ebc` reran the same sweep after the reference metadata fix and passed `python validate.py --compare` inside the compute container. This establishes `core_claim_plus` for the packaged benchmark.
+
 ## Remaining
 
-- Rerun validation in the container after the reference metadata fix.
-- If the rerun exits cleanly, advance to `core_claim_plus`.
-- A larger image-level SDXL/LoRA evaluation remains future work because exact content/style LoRA resources were not specified by the paper.
+- A larger image-level SDXL/LoRA evaluation remains future work because exact content/style LoRA resources were not specified by the paper and would require a heavier generation/scoring stack.
+- Reproducing the paper's human/GPT-5 preference table remains out of scope for this gym because it depends on subjective or paid-model judging.
 
 ## Issues
 
 - The paper does not provide a code repository or exact Hugging Face LoRA URLs in the markdown.
 - Full SDXL image reproduction would require large model and encoder downloads plus image generation. The current first run focuses on the paper's central LoRA-parameter fusion computation.
 - Audit found that the evaluator originally read a separate `projected_content` artifact directly. This was fixed so scoring depends on `merged`.
-- Job `49be23d1-bc5` exposed a validator/reference mismatch for new sweep method names; the method outputs were valid, and the metadata fix is pending compute-node confirmation.
+- Job `49be23d1-bc5` exposed a validator/reference mismatch for new sweep method names; the method outputs were valid, and job `fb181e1f-ebc` confirmed the metadata fix.
 
 ## Deviations from Paper
 

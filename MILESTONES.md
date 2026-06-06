@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -25,5 +25,10 @@
 - The method outputs showed the expected monotonic trade-off: larger `mu` removed more style-subspace interference and retained less content norm.
 - The job exited with validation errors because the new sweep method names were missing from `reference.json`; reference metadata has been fixed and a clean rerun is required before claiming `core_claim_plus`.
 
+### [2026-06-06 08:20] - core_claim_plus
+- Job `fb181e1f-ebc` completed successfully after the reference metadata fix.
+- The expanded sweep validated in-container for direct merge, NP-LoRA `mu=0.1`, `mu=0.5`, `mu=1`, `mu=10`, and hard projection.
+- The results confirm the paper's projection-strength behavior on the scaled benchmark: increasing `mu` monotonically lowers residual style-subspace energy while reducing content retention.
+
 ## Stop Justification
-- Not stopped.
+- Stopped at `core_claim_plus`: the actual NP-LoRA projection algorithm is implemented, validated end-to-end, and tested across multiple projection strengths on a non-trivial scaled LoRA benchmark. Full SDXL image-level reproduction remains beyond this packaged run because exact paper LoRA resources were not provided and preference evaluation would require subjective or paid-model judging.
