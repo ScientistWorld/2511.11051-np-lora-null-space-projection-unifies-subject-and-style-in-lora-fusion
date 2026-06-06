@@ -40,8 +40,12 @@ def score_artifact(benchmark: Path, artifact: Path) -> dict[str, float]:
         for layer_idx in range(layers):
             prefix = f"pair{pair_idx:03d}_layer{layer_idx:02d}"
             content = data[f"{prefix}_content_B"] @ data[f"{prefix}_content_A"]
+            style = data[f"{prefix}_style_B"] @ data[f"{prefix}_style_A"]
             q = style_basis(data[f"{prefix}_style_A"])
-            projected = result[f"{prefix}_projected_content"]
+            if f"{prefix}_merged" in result:
+                projected = result[f"{prefix}_merged"] - style
+            else:
+                projected = result[f"{prefix}_projected_content"]
 
             before = projected_energy(content, q)
             after = projected_energy(projected, q)
