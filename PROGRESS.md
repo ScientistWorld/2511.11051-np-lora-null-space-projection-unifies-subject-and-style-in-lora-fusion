@@ -7,6 +7,7 @@
 - `baseline/direct_merge.py` implements the paper's direct merge baseline.
 - `data/generate_lora_benchmark.py` creates deterministic low-rank content/style LoRA factor pairs with controlled subspace overlap.
 - `eval/evaluate_lora_fusion.py` independently evaluates saved artifacts without importing from `method/`.
+- The evaluator now scores the actual merged LoRA contribution by subtracting the known style update from each submitted merged artifact.
 - `scripts/reproduce.sh` runs benchmark generation, direct merge, NP-LoRA soft, NP-LoRA hard, and evaluation.
 
 ## Results
@@ -23,6 +24,7 @@ No completed compute-node result yet. The next submitted CPU test job will write
 
 - The paper does not provide a code repository or exact Hugging Face LoRA URLs in the markdown.
 - Full SDXL image reproduction would require large model and encoder downloads plus image generation. The current first run focuses on the paper's central LoRA-parameter fusion computation.
+- Audit found that the evaluator originally read a separate `projected_content` artifact directly. This was fixed so scoring depends on `merged`.
 
 ## Deviations from Paper
 
