@@ -21,4 +21,11 @@ set -euo pipefail
 cd /home/user
 
 mkdir -p data/downloads data/benchmark
+
+if [ ! -f data/benchmark/lora_pairs.npz ]; then
+  python data/generate_lora_benchmark.py --output data/benchmark/lora_pairs.npz
+else
+  echo "Synthetic LoRA benchmark already exists at data/benchmark/lora_pairs.npz"
+fi
+
 echo "No external downloads are required for the scaled LoRA-matrix benchmark."
