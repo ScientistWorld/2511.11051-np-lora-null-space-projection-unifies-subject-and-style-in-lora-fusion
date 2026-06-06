@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "Run the audited scaled NP-LoRA pipeline on CPU: generate deterministic LoRA factor benchmark, run direct/soft/hard fusion, score merged artifacts, and validate."
+milestone: core_claim
+notes: "Run expanded NP-LoRA projection-strength sweep for mu=0.1, 0.5, 1, 10 plus hard projection; expect core_claim_plus if validation passes."
