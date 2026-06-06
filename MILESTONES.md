@@ -27,3 +27,7 @@
 ### [2026-06-06 08:23] - core_claim_plus
 - Audited algorithm fidelity and packaging separation with sidecar agents.
 - Added the missing `content_alignment_cosine` constraint metric to the main reproduced scores and scaled-benchmark reference entries.
+
+### [2026-06-06 08:25] - core_claim_plus
+- Final verification passed: validation succeeds, method/eval separation is intact, train/test scoring is wired, and method-agnostic docs were tightened.
+- Workspace is ready for gym use at the matrix-level core-claim-plus milestone.

@@ -10,7 +10,7 @@ For this scaled reproduction, the evaluator scores LoRA matrix artifacts directl
 
 ## Baselines and Targets
 
-The primary paper baseline is direct weight merging, where the content and style LoRA updates are simply added. The paper also compares against B-LoRA, ZipLoRA, K-LoRA, LoRA.rar, joint training, and a hard-projection ablation.
+The primary paper baseline is direct weight merging, where the content and style LoRA updates are simply added. The paper also compares against several published content-style fusion systems, a jointly trained reference, and ablated variants that test the content/style trade-off.
 
 The main target is to improve style preservation without collapsing subject/content retention. A valid improvement must therefore report both a benefit metric and a retention/constraint metric.
 
