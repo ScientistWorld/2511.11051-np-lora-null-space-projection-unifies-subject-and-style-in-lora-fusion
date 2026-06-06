@@ -1,8 +1,17 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
-## Stop Justification
-- Completed at milestone `core_claim`.
+### [2026-06-06 03:28] - core_claim
+- Implemented the paper's NP-LoRA projection algorithm on deterministic low-rank LoRA factors.
+- CPU compute job `2837aaa3-afc` ran direct merge, soft NP-LoRA, hard NP-LoRA, and `validate.py --compare` successfully.
+
+### [2026-06-06 03:35] - core_claim_plus
+- Extended the reproduction with the projection-strength sweep `mu in {0.1, 0.5, 1, 10, infinity}`.
+- CPU compute job `fb181e1f-ebc` passed `python validate.py --compare`, with evaluation independent of `method/` and scoring the saved method artifacts.
+
+### [2026-06-06 07:55] - core_claim_plus
+- Continued audit confirmed the implementation follows the paper's V-space QR/SVD null-space projection and not a surrogate.
+- Preparing a fresh CPU test submission from the current iteration to revalidate packaging.
