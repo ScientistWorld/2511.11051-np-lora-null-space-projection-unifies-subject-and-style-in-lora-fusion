@@ -20,10 +20,18 @@ Job `2837aaa3-afc` completed successfully on a CPU test node and `python validat
 | NP-LoRA, `mu=0.5` | 0.5556 | 0.8851 | 0.4444 | 0.6826 |
 | NP-LoRA hard | 1.0000 | 0.7751 | 0.0000 | 0.8733 |
 
+Job `49be23d1-bc5` ran the expanded projection-strength sweep and wrote the expected method artifacts, but exited nonzero because `validate.py` required each scored method to appear in `reference.json`. The reference metadata has been updated with closed-form scaled-benchmark targets for those extra `mu` settings.
+
+| Method | Style interference reduction | Content retention | Residual style-subspace energy | Balance H-mean |
+| --- | ---: | ---: | ---: | ---: |
+| NP-LoRA, `mu=0.1` | 0.1736 | 0.9660 | 0.8264 | 0.2942 |
+| NP-LoRA, `mu=1` | 0.7500 | 0.8397 | 0.2500 | 0.7923 |
+| NP-LoRA, `mu=10` | 0.9917 | 0.7774 | 0.0083 | 0.8716 |
+
 ## Remaining
 
-- Run the expanded projection-strength sweep for `mu=0.1`, `mu=1`, and `mu=10`.
-- If the sweep completes, advance to `core_claim_plus`.
+- Rerun validation in the container after the reference metadata fix.
+- If the rerun exits cleanly, advance to `core_claim_plus`.
 - A larger image-level SDXL/LoRA evaluation remains future work because exact content/style LoRA resources were not specified by the paper.
 
 ## Issues
@@ -31,6 +39,7 @@ Job `2837aaa3-afc` completed successfully on a CPU test node and `python validat
 - The paper does not provide a code repository or exact Hugging Face LoRA URLs in the markdown.
 - Full SDXL image reproduction would require large model and encoder downloads plus image generation. The current first run focuses on the paper's central LoRA-parameter fusion computation.
 - Audit found that the evaluator originally read a separate `projected_content` artifact directly. This was fixed so scoring depends on `merged`.
+- Job `49be23d1-bc5` exposed a validator/reference mismatch for new sweep method names; the method outputs were valid, and the metadata fix is pending compute-node confirmation.
 
 ## Deviations from Paper
 

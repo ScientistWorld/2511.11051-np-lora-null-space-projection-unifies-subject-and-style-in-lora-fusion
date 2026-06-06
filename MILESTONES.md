@@ -20,5 +20,10 @@
 - Soft NP-LoRA at `mu=0.5` reduced style-subspace interference by `0.5556` while retaining `0.8851` of content update norm, matching the paper's soft-projection claim on the scaled LoRA benchmark.
 - Hard NP-LoRA reduced protected-subspace interference to zero with lower content retention (`0.7751`), confirming the paper's hard/soft trade-off.
 
+### [2026-06-06 08:15] - core_claim
+- Job `49be23d1-bc5` executed the expanded projection-strength sweep for `mu=0.1`, `mu=1`, and `mu=10`.
+- The method outputs showed the expected monotonic trade-off: larger `mu` removed more style-subspace interference and retained less content norm.
+- The job exited with validation errors because the new sweep method names were missing from `reference.json`; reference metadata has been fixed and a clean rerun is required before claiming `core_claim_plus`.
+
 ## Stop Justification
 - Not stopped.

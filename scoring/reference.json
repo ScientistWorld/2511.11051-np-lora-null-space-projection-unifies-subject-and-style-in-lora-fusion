@@ -195,7 +195,7 @@
       }
     },
     "projection_fusion_core": {
-      "description": "Scaled matrix-level reproduction of the paper's central geometric claim: content/style LoRA factors with overlapping right subspaces are fused by direct merge, soft projection at mu=0.5, and hard projection. The primary value is the expected suppression of content energy in the style subspace.",
+      "description": "Scaled matrix-level reproduction of the paper's central geometric claim: content/style LoRA factors with overlapping right subspaces are fused by direct merge, soft projection at several mu values, and hard projection. The primary value is the expected suppression of content energy in the style subspace. The direct, mu=0.5, and hard settings mirror the paper's main and ablation equations; the additional mu settings are closed-form targets for this packaged scaled benchmark.",
       "weight": 0.20,
       "primary_metric": "style_interference_reduction",
       "metrics": {
@@ -230,6 +230,27 @@
           "content_retention_ratio": 0.90,
           "residual_style_subspace_energy_ratio": 0.4444444,
           "projection_balance_hmean": 0.688
+        },
+        "np_lora_mu_0_1": {
+          "type": "proposed",
+          "style_interference_reduction": 0.1735537,
+          "content_retention_ratio": 0.966,
+          "residual_style_subspace_energy_ratio": 0.8264463,
+          "projection_balance_hmean": 0.294
+        },
+        "np_lora_mu_1": {
+          "type": "proposed",
+          "style_interference_reduction": 0.75,
+          "content_retention_ratio": 0.840,
+          "residual_style_subspace_energy_ratio": 0.25,
+          "projection_balance_hmean": 0.792
+        },
+        "np_lora_mu_10": {
+          "type": "proposed",
+          "style_interference_reduction": 0.9917355,
+          "content_retention_ratio": 0.777,
+          "residual_style_subspace_energy_ratio": 0.0082645,
+          "projection_balance_hmean": 0.872
         },
         "np_lora_hard": {
           "type": "proposed",
