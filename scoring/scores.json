@@ -6,36 +6,42 @@
           "style_interference_reduction": 5.717315370266929e-09,
           "content_retention_ratio": 0.9999999994361906,
           "residual_style_subspace_energy_ratio": 0.9999999942826846,
+          "content_alignment_cosine": 0.9999999995343387,
           "projection_balance_hmean": 1.1434630675158468e-08
         },
         "np_lora": {
           "style_interference_reduction": 0.5555555700256543,
           "content_retention_ratio": 0.8850924392827149,
           "residual_style_subspace_energy_ratio": 0.44444442997434586,
+          "content_alignment_cosine": 0.98504042237501,
           "projection_balance_hmean": 0.682634524816608
         },
         "np_lora_hard": {
           "style_interference_reduction": 0.9999999999999944,
           "content_retention_ratio": 0.7750797252729336,
           "residual_style_subspace_energy_ratio": 5.579208196472073e-15,
+          "content_alignment_cosine": 0.775079732335245,
           "projection_balance_hmean": 0.8732900435260805
         },
         "np_lora_mu_0_1": {
           "style_interference_reduction": 0.17355372703289534,
           "content_retention_ratio": 0.9659833153187367,
           "residual_style_subspace_energy_ratio": 0.8264462729671047,
+          "content_alignment_cosine": 0.9990954904300636,
           "projection_balance_hmean": 0.29424230787475675
         },
         "np_lora_mu_1": {
           "style_interference_reduction": 0.7500000002817857,
           "content_retention_ratio": 0.8397139316347619,
           "residual_style_subspace_energy_ratio": 0.24999999971821427,
+          "content_alignment_cosine": 0.9610818763923117,
           "projection_balance_hmean": 0.792325507525025
         },
         "np_lora_mu_10": {
           "style_interference_reduction": 0.9917355418649678,
           "content_retention_ratio": 0.7773676060192033,
           "residual_style_subspace_energy_ratio": 0.00826445813503228,
+          "content_alignment_cosine": 0.8229983046540134,
           "projection_balance_hmean": 0.8715637467558264
         }
       }

@@ -46,8 +46,10 @@ Job `a39a7f25-a48` reran the full reproduction after the evaluator was tightened
 - Continuation audit on 2026-06-06 restored `core_claim_plus`: the implementation is the paper's projection algorithm, evaluation remains independent of `method/`, and `validate.py --compare` passes. The `projection_fusion_core` reference entries are analytic targets for the scaled matrix benchmark, not SDXL image metrics from the paper; the paper-reported image/preference tables remain in `reference.json` as context but are not claimed in `scores.json`.
 - Follow-up audit on 2026-06-06 found an evaluator contract bypass: `eval/evaluate_lora_fusion.py` accepted `projected_content` if `merged` was absent. This has been tightened so future methods must produce merged LoRA artifacts.
 - Job `a39a7f25-a48` validated the stricter evaluator contract end-to-end with exit code 0.
+- Follow-up audit on 2026-06-06 found stale main scores for the `content_alignment_cosine` constraint metric. The evaluator already computed it, and the checked-in `scoring/scores.json` and scaled-benchmark reference entries have been refreshed to include it.
 
 ## Deviations from Paper
 
 - The paper evaluates generated SDXL images from DreamBooth/StyleDrop LoRA pairs using CLIP/DINO and preference metrics. This first reproduction uses a deterministic low-rank LoRA matrix benchmark instead of SDXL image generation because exact LoRA/model resources are not specified and a fast core-claim run is needed first.
 - The method itself is not replaced: the code implements the paper's actual NP-LoRA projection equations, including QR-based right-subspace extraction from `A_s.T`, soft projection at `mu = 0.5`, and hard projection ablation.
+- The paper's soft projection equations are notationally inconsistent: Eq. 20/21 place the projection on the left, while Eq. 10/11 and the supplementary QR derivation place it on the right. The implementation uses right multiplication by the style right-singular subspace projector, which is dimensionally consistent for `Delta W = B A` and matches the hard projection plus supplement.

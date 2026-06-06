@@ -23,3 +23,7 @@
 ### [2026-06-06 08:01] - core_claim_plus
 - CPU compute job `a39a7f25-a48` passed `scripts/reproduce.sh` and `python validate.py --compare` with the stricter merged-artifact evaluator.
 - Final status remains `core_claim_plus`: the central NP-LoRA projection claim and projection-strength sweep are reproduced on the packaged scaled benchmark; image-level SDXL/preference evaluations are documented as remaining out of scope.
+
+### [2026-06-06 08:23] - core_claim_plus
+- Audited algorithm fidelity and packaging separation with sidecar agents.
+- Added the missing `content_alignment_cosine` constraint metric to the main reproduced scores and scaled-benchmark reference entries.

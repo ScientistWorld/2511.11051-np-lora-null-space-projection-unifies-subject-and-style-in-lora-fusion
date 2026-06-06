@@ -245,6 +245,7 @@
           "style_interference_reduction": 0.0,
           "content_retention_ratio": 1.0,
           "residual_style_subspace_energy_ratio": 1.0,
+          "content_alignment_cosine": 1.0,
           "projection_balance_hmean": 0.0
         },
         "np_lora": {
@@ -252,6 +253,7 @@
           "style_interference_reduction": 0.5555556,
           "content_retention_ratio": 0.90,
           "residual_style_subspace_energy_ratio": 0.4444444,
+          "content_alignment_cosine": 0.985,
           "projection_balance_hmean": 0.688
         },
         "np_lora_mu_0_1": {
@@ -259,6 +261,7 @@
           "style_interference_reduction": 0.1735537,
           "content_retention_ratio": 0.966,
           "residual_style_subspace_energy_ratio": 0.8264463,
+          "content_alignment_cosine": 0.999,
           "projection_balance_hmean": 0.294
         },
         "np_lora_mu_1": {
@@ -266,6 +269,7 @@
           "style_interference_reduction": 0.75,
           "content_retention_ratio": 0.840,
           "residual_style_subspace_energy_ratio": 0.25,
+          "content_alignment_cosine": 0.961,
           "projection_balance_hmean": 0.792
         },
         "np_lora_mu_10": {
@@ -273,6 +277,7 @@
           "style_interference_reduction": 0.9917355,
           "content_retention_ratio": 0.777,
           "residual_style_subspace_energy_ratio": 0.0082645,
+          "content_alignment_cosine": 0.823,
           "projection_balance_hmean": 0.872
         },
         "np_lora_hard": {
@@ -280,6 +285,7 @@
           "style_interference_reduction": 1.0,
           "content_retention_ratio": 0.80,
           "residual_style_subspace_energy_ratio": 0.0,
+          "content_alignment_cosine": 0.775,
           "projection_balance_hmean": 0.889
         }
       }
