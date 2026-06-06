@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Rerun split scores after dropping saturated nonstyle_content_retention_ratio metric."
+notes: "Fixed stratified matrix split; 30 train metrics, 30 test metrics; max non-direct primary gap 0.0019; no nulls or method-set mismatches."
