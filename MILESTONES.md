@@ -16,4 +16,3 @@
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
-- Further image-level SDXL reproduction would require exact public LoRA/model resources and a heavier generation/scoring stack not specified by the paper markdown.
