@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "projection_fusion_core": {
+      "results": {
+        "direct": {
+          "style_interference_reduction": 5.717315370266929e-09,
+          "content_retention_ratio": 0.9999999994361906,
+          "residual_style_subspace_energy_ratio": 0.9999999942826846,
+          "projection_balance_hmean": 1.1434630675158468e-08
+        },
+        "np_lora": {
+          "style_interference_reduction": 0.5555555700256543,
+          "content_retention_ratio": 0.8850924392827149,
+          "residual_style_subspace_energy_ratio": 0.44444442997434586,
+          "projection_balance_hmean": 0.682634524816608
+        },
+        "np_lora_hard": {
+          "style_interference_reduction": 0.9999999999999944,
+          "content_retention_ratio": 0.7750797252729336,
+          "residual_style_subspace_energy_ratio": 5.579208196472073e-15,
+          "projection_balance_hmean": 0.8732900435260805
+        }
+      }
+    }
+  }
+}
