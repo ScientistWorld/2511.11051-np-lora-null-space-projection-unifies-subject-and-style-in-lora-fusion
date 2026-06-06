@@ -7,27 +7,33 @@
       "metrics": {
         "clip_content_similarity": {
           "higher_is_better": true,
-          "coefficient": 0.7
+          "coefficient": 0.7,
+          "description": "CLIP similarity measuring how well the generated output preserves the content concept."
         },
         "clip_style_similarity": {
           "higher_is_better": true,
-          "coefficient": 0.7
+          "coefficient": 0.7,
+          "description": "CLIP similarity measuring how well the generated output preserves the style concept."
         },
         "dino_content_similarity": {
           "higher_is_better": true,
-          "coefficient": 0.7
+          "coefficient": 0.7,
+          "description": "DINO feature similarity measuring content preservation from an independent visual representation."
         },
         "dino_style_similarity": {
           "higher_is_better": true,
-          "coefficient": 0.7
+          "coefficient": 0.7,
+          "description": "DINO feature similarity measuring style preservation from an independent visual representation."
         },
         "s_arith": {
           "higher_is_better": true,
-          "coefficient": 0.8
+          "coefficient": 0.8,
+          "description": "Arithmetic mean of content and style similarity signals."
         },
         "s_harm": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Harmonic mean of content and style similarity signals, emphasizing balanced performance."
         }
       },
       "results": {
@@ -94,11 +100,13 @@
       "metrics": {
         "user_preference_percent": {
           "higher_is_better": true,
-          "coefficient": 0.8
+          "coefficient": 0.8,
+          "description": "Human preference rate for the method as the best content-style balance."
         },
         "gpt5_preference_percent": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "GPT-5 preference rate for the method as the best content-style balance."
         }
       },
       "results": {
@@ -141,27 +149,33 @@
       "metrics": {
         "clip_content_similarity": {
           "higher_is_better": true,
-          "coefficient": 0.7
+          "coefficient": 0.7,
+          "description": "CLIP similarity measuring content preservation for the ablated fusion variant."
         },
         "clip_style_similarity": {
           "higher_is_better": true,
-          "coefficient": 0.7
+          "coefficient": 0.7,
+          "description": "CLIP similarity measuring style preservation for the ablated fusion variant."
         },
         "dino_content_similarity": {
           "higher_is_better": true,
-          "coefficient": 0.7
+          "coefficient": 0.7,
+          "description": "DINO feature similarity measuring content preservation for the ablated fusion variant."
         },
         "dino_style_similarity": {
           "higher_is_better": true,
-          "coefficient": 0.7
+          "coefficient": 0.7,
+          "description": "DINO feature similarity measuring style preservation for the ablated fusion variant."
         },
         "s_arith": {
           "higher_is_better": true,
-          "coefficient": 0.8
+          "coefficient": 0.8,
+          "description": "Arithmetic mean of the ablation's content and style similarity signals."
         },
         "s_harm": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Harmonic mean of the ablation's content and style similarity signals."
         }
       },
       "results": {
@@ -201,19 +215,33 @@
       "metrics": {
         "style_interference_reduction": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fractional reduction of content energy inside the protected style subspace."
         },
         "content_retention_ratio": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Frobenius-norm ratio of retained content update after fusion."
         },
         "residual_style_subspace_energy_ratio": {
           "higher_is_better": false,
-          "coefficient": -0.8
+          "coefficient": -0.8,
+          "description": "Residual content energy remaining in the protected style subspace after fusion."
+        },
+        "nonstyle_content_retention_ratio": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Retention of the content component outside the protected style subspace, catching methods that suppress all content to win interference metrics."
+        },
+        "content_alignment_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Cosine alignment between the retained fused content update and the original content update, catching arbitrary high-norm replacements."
         },
         "projection_balance_hmean": {
           "higher_is_better": true,
-          "coefficient": 0.8
+          "coefficient": 0.8,
+          "description": "Harmonic mean balancing style-interference reduction and overall content retention."
         }
       },
       "results": {

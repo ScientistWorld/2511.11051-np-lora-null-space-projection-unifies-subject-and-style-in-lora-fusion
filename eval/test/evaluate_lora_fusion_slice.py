@@ -15,6 +15,7 @@ import numpy as np
 
 
 SLICE_NAME = "test"
+TEST_PAIR_INDICES = [1, 2, 5, 6, 9, 10, 13, 14, 17, 18, 21, 22, 25, 26, 29, 30]
 
 
 def harmonic(values: list[float], eps: float = 1e-12) -> float:
@@ -34,9 +35,20 @@ def fro_norm(matrix: np.ndarray) -> float:
     return float(np.linalg.norm(matrix, ord="fro"))
 
 
+def remove_style_subspace(matrix: np.ndarray, q: np.ndarray) -> np.ndarray:
+    return matrix - (matrix @ q) @ q.T
+
+
+def cosine_similarity(left: np.ndarray, right: np.ndarray) -> float:
+    denom = fro_norm(left) * fro_norm(right)
+    if denom <= 1e-12:
+        return 0.0
+    return float(np.vdot(left, right).real / denom)
+
+
 def slice_pair_indices(total_pairs: int) -> list[int]:
-    """Use alternating pairs so the slice spans the full overlap range."""
-    return list(range(1, total_pairs, 2))
+    """Fixed stratified held-out split spanning the generated overlap range."""
+    return [idx for idx in TEST_PAIR_INDICES if idx < total_pairs]
 
 
 def score_artifact(benchmark: Path, artifact: Path) -> dict[str, float]:
@@ -47,6 +59,8 @@ def score_artifact(benchmark: Path, artifact: Path) -> dict[str, float]:
     reductions = []
     retentions = []
     residual_ratios = []
+    outside_retentions = []
+    alignments = []
     for pair_idx in slice_pair_indices(int(data["pairs"])):
         for layer_idx in range(layers):
             prefix = f"pair{pair_idx:03d}_layer{layer_idx:02d}"
@@ -63,18 +77,28 @@ def score_artifact(benchmark: Path, artifact: Path) -> dict[str, float]:
 
             before = projected_energy(content, q)
             after = projected_energy(projected, q)
+            content_outside = remove_style_subspace(content, q)
+            projected_outside = remove_style_subspace(projected, q)
             reductions.append(1.0 - after / max(before, 1e-12))
             residual_ratios.append(after / max(before, 1e-12))
             retentions.append(fro_norm(projected) / max(fro_norm(content), 1e-12))
+            outside_retentions.append(
+                fro_norm(projected_outside) / max(fro_norm(content_outside), 1e-12)
+            )
+            alignments.append(cosine_similarity(projected, content))
 
     interference_reduction = float(np.mean(reductions))
     content_retention = float(np.mean(retentions))
     residual = float(np.mean(residual_ratios))
+    outside_retention = float(np.mean(outside_retentions))
+    alignment = float(np.mean(alignments))
     balance = harmonic([max(interference_reduction, 0.0), max(content_retention, 0.0)])
     return {
         "style_interference_reduction": interference_reduction,
         "content_retention_ratio": content_retention,
         "residual_style_subspace_energy_ratio": residual,
+        "nonstyle_content_retention_ratio": outside_retention,
+        "content_alignment_cosine": alignment,
         "projection_balance_hmean": balance,
     }
 
@@ -164,7 +188,8 @@ def main() -> None:
     scores = {
         "metadata": {
             "slice": SLICE_NAME,
-            "split": "benchmark_pairs_odd_indices",
+            "split": "fixed_stratified_heldout_pairs",
+            "pair_count": len(slice_pair_indices(int(np.load(benchmark)["pairs"]))),
         },
         "experiments": {"projection_fusion_core": {"results": results}},
     }
