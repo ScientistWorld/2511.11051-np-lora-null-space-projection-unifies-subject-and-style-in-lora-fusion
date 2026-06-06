@@ -15,3 +15,7 @@
 ### [2026-06-06 07:55] - core_claim_plus
 - Continued audit confirmed the implementation follows the paper's V-space QR/SVD null-space projection and not a surrogate.
 - Preparing a fresh CPU test submission from the current iteration to revalidate packaging.
+
+### [2026-06-06 07:57] - core_claim_plus
+- Tightened the evaluator contract so scoring requires merged LoRA artifacts and no longer falls back to intermediate projected-content outputs.
+- Submitting another CPU validation job for the stricter evaluator.

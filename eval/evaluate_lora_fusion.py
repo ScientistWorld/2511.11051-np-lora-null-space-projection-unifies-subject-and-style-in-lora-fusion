@@ -42,10 +42,13 @@ def score_artifact(benchmark: Path, artifact: Path) -> dict[str, float]:
             content = data[f"{prefix}_content_B"] @ data[f"{prefix}_content_A"]
             style = data[f"{prefix}_style_B"] @ data[f"{prefix}_style_A"]
             q = style_basis(data[f"{prefix}_style_A"])
-            if f"{prefix}_merged" in result:
-                projected = result[f"{prefix}_merged"] - style
-            else:
-                projected = result[f"{prefix}_projected_content"]
+            merged_key = f"{prefix}_merged"
+            if merged_key not in result:
+                raise KeyError(
+                    f"{artifact} is missing {merged_key!r}; evaluated methods must "
+                    "write merged LoRA updates, not only intermediate projections."
+                )
+            projected = result[merged_key] - style
 
             before = projected_energy(content, q)
             after = projected_energy(projected, q)

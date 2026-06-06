@@ -10,7 +10,7 @@ Methods may only use the provided content and style LoRA factors for each benchm
 
 ## Output Contract
 
-Methods must write `projected_content` and `merged` matrices in the same artifact format consumed by `eval/evaluate_lora_fusion.py`. The evaluator must remain independent of the method implementation.
+Methods must write `merged` matrices in the same artifact format consumed by `eval/evaluate_lora_fusion.py`. They may also write `projected_content` for inspection, but the evaluator scores only the merged LoRA update after subtracting the known style update. The evaluator must remain independent of the method implementation.
 
 ## Resource Use
 
