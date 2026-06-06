@@ -1,20 +1,85 @@
+# Overview
+
+- **Paper ID:** 2511.11051
+- **Title:** NP-LoRA: Null Space Projection Unifies Subject and Style in LoRA Fusion
+- **Domain:** Computer Vision / Diffusion Model Personalization
+- **TL;DR:** The paper fuses subject and style LoRAs by projecting content updates away from the style LoRA's principal subspace, reducing interference without retraining.
+
+## Short Summary
+
+The paper studies how to combine independently trained subject and style LoRAs for controllable image generation. It argues that direct or learned weight-space merging fails because content and style LoRAs occupy overlapping low-rank subspaces. NP-LoRA computes the style LoRA's principal right-subspace and attenuates the content LoRA along those directions before adding it to the style LoRA. Experiments on SDXL report better CLIP/DINO content-style balance and much stronger human/GPT-5 preference than prior fusion baselines.
+
+## Key Results
+
+- Table I reports NP-LoRA with the best aggregate content-style scores: `S_arith = 0.55` and `S_harm = 0.50`.
+- Table II reports NP-LoRA selected as best in `49.53%` of user preferences and `53.13%` of GPT-5 judgments.
+- Supplementary Table IV reports soft NP-LoRA outperforming hard projection and joint training on aggregate content-style balance.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can two independently trained diffusion LoRAs, one representing a subject and one representing an artistic style, be combined into a single reusable adapter that preserves both subject identity and style?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Users often have separate adapters for personalized subjects and desired styles. A good fusion method should reuse those adapters without retraining, avoid destructive interference, and remain efficient enough to use as a practical generation-time tool.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution should produce merged outputs that retain content fidelity and style consistency, avoid style degradation caused by parameter-space interference, require little or no additional training, and remain comparable in inference cost to direct LoRA merging.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+NP-LoRA is a training-free LoRA fusion method that treats content-style interference as a geometric subspace-overlap problem. Instead of learning merge weights, it protects the style LoRA's principal right-singular subspace and injects only the compatible part of the content LoRA.
+
+## Approach
+
+For each LoRA layer, the style update is represented as `Delta W_s = B_s A_s`. The method extracts the style right-subspace from the top singular vectors of `Delta W_s`; the supplement shows this can be computed efficiently by a thin QR decomposition of `A_s.T`.
+
+Hard projection removes the content update's component in that protected style subspace:
+
+`Delta W_c_perp = Delta W_c (I - Q Q^T)`.
+
+Soft projection uses the paper's Tikhonov relaxation:
+
+`Delta W_c_proj = Delta W_c (I - (mu / (1 + mu)) Q Q^T)`.
+
+The merged update is then `Delta W_m = Delta W_s + Delta W_c_proj`. The paper uses `mu = 0.5` by default and rank 8 LoRAs.
+
+## Main Claims
+
+The primary claim is that projection-based fusion preserves style-critical directions better than weight-based merging while retaining content information. Secondary claims are that soft projection gives a better content-style trade-off than hard projection, the method is training-free, and its merge/inference cost is comparable to direct merging.
+
+---
+
+# Evaluation
+
+## Metrics
+
+The paper evaluates generated images with content and style similarity scores based on CLIP and DINO image embeddings. It reports four similarities, their arithmetic mean, and their harmonic mean. Higher values are better, and the harmonic mean is the main aggregate because it penalizes methods that preserve only content or only style.
+
+The paper also reports human and GPT-5 preference rates, where each candidate is selected as the best balance between subject fidelity and style consistency. Efficiency is measured as merge time and generation time per image, but wall-clock speed is not used as a gym score because hardware varies.
+
+For this scaled reproduction, the evaluator scores LoRA matrix artifacts directly. It measures how much content energy inside the style subspace is removed, how much content update norm is retained, the residual protected-subspace energy, and a harmonic balance of interference reduction with content retention.
+
+## Baselines and Targets
+
+The primary paper baseline is direct weight merging, where the content and style LoRA updates are simply added. The paper also compares against B-LoRA, ZipLoRA, K-LoRA, LoRA.rar, joint training, and a hard-projection ablation.
+
+The main target is to improve style preservation without collapsing subject/content retention. A valid improvement must therefore report both a benefit metric and a retention/constraint metric.
+
+## Evaluation Protocol
+
+The full paper evaluates 32 SDXL content-style LoRA pairs, with content LoRAs from DreamBooth subjects and style LoRAs from StyleDrop and related artistic styles. Each pair is generated under fixed prompts and scored against content and style references.
+
+The packaged reproduction uses deterministic low-rank LoRA factor pairs with controlled subspace overlap. Methods write fusion artifacts under `outputs/`, and `scripts/evaluate.sh` independently reads those artifacts plus the benchmark factors to write `scoring/scores.json`.
 
 ---
 
@@ -35,12 +100,48 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 - **Milestone**: `none` | **Status**: error
 - **Working time**: 12m | **GPU**: 0.0h
 
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 15m | **GPU**: 0.0h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 07:45] - none
+- Read the paper and extracted the NP-LoRA method: style V-space subspace extraction, hard projection, and soft projection with `mu = 0.5`.
+- Implemented the paper's actual projection computation and wired a deterministic scaled LoRA-matrix benchmark for a first compute-node run.
+- No milestone above `none` is claimed yet because the end-to-end job has not completed.
+
+### [2026-06-06 07:55] - none
+- Audited `method/`, `baseline/`, and `eval/`; the implementation contains the paper's actual NP-LoRA projection computation.
+- Fixed the evaluator to score the actual merged adapter contribution (`merged - style`) rather than trusting a separate projected-content field.
+- Resubmitting the CPU test job; no completed `scores.json` is available yet.
+
+### [2026-06-06 08:05] - core_claim
+- Job `2837aaa3-afc` completed successfully and wrote `scoring/scores.json`.
+- Direct merge retained essentially all content but removed no style-subspace interference (`style_interference_reduction` about 0).
+- Soft NP-LoRA at `mu=0.5` reduced style-subspace interference by `0.5556` while retaining `0.8851` of content update norm, matching the paper's soft-projection claim on the scaled LoRA benchmark.
+- Hard NP-LoRA reduced protected-subspace interference to zero with lower content retention (`0.7751`), confirming the paper's hard/soft trade-off.
+
+### [2026-06-06 08:15] - core_claim
+- Job `49be23d1-bc5` executed the expanded projection-strength sweep for `mu=0.1`, `mu=1`, and `mu=10`.
+- The method outputs showed the expected monotonic trade-off: larger `mu` removed more style-subspace interference and retained less content norm.
+- The job exited with validation errors because the new sweep method names were missing from `reference.json`; reference metadata has been fixed and a clean rerun is required before claiming `core_claim_plus`.
+
+### [2026-06-06 08:20] - core_claim_plus
+- Job `fb181e1f-ebc` completed successfully after the reference metadata fix.
+- The expanded sweep validated in-container for direct merge, NP-LoRA `mu=0.1`, `mu=0.5`, `mu=1`, `mu=10`, and hard projection.
+- The results confirm the paper's projection-strength behavior on the scaled benchmark: increasing `mu` monotonically lowers residual style-subspace energy while reducing content retention.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.

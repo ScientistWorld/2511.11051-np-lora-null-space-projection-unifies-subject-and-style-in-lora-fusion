@@ -6,9 +6,9 @@
     "topics": null
   },
   "reproduction": {
-    "milestone": "none",
-    "status": "error",
-    "error": "rc=-1: Reconnecting... 2/5 (Failed to refresh token: 400 Bad Request: Your session has ended. Please log in again.); Reconnecting... 3/5 (Failed to refresh token: 400 Bad Request: Your session has ended. Please log in again.); Reconnecting... 4/5 (Failed to refresh token: 400 Bad Request: Your session has ended. Please log in again.)",
+    "milestone": "core_claim_plus",
+    "status": "done",
+    "error": null,
     "scaffold": "codex",
     "model": "gpt-5.5",
     "profile": "gpt-5.5-medium",
@@ -17,26 +17,29 @@
     "current_iteration_gpu_budget": 30,
     "current_iteration_gpu_hours_used": 0.0,
     "total_gpu_hours_used": 0.0,
-    "current_iteration_cpu_hours_used": 0.0,
-    "total_cpu_hours_used": 0,
+    "current_iteration_cpu_hours_used": 0.018,
+    "total_cpu_hours_used": 0.018,
     "gpu_budget": 30,
-    "duration_sec": 1634.8,
+    "duration_sec": 2753.5,
     "cost_usd": null,
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "cached_input_tokens": 0,
+    "input_tokens": 5010170,
+    "output_tokens": 32241,
+    "cached_input_tokens": 4770176,
     "cache_creation_tokens": null,
     "reasoning_tokens": 0,
-    "total_input_tokens": 0,
-    "num_turns": 0,
+    "total_input_tokens": 5010170,
+    "num_turns": 114,
     "duration_api_ms": null,
-    "num_runs": 2,
-    "iteration_count": 1,
+    "num_runs": 3,
+    "iteration_count": 2,
     "workflow": "standard",
     "workflow_step": 0,
-    "total_gpu_jobs": 0,
+    "total_gpu_jobs": 3,
     "time_breakdown": {
-      "working": 722.8855471611023
+      "working": 916.243411064148,
+      "building": 0.08407783508300781,
+      "installing": 0.8209967613220215,
+      "waiting": 73.55127739906311
     }
   },
   "agents": [
@@ -113,6 +116,92 @@
       "tool_uses": {},
       "gpu_jobs": [],
       "progress_log": ""
+    },
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": true,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780730338.618637,
+      "finished_at": 1780731457.3359344,
+      "duration_sec": 1118.7,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim_plus",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.018,
+      "time_breakdown": {
+        "working": 916.243411064148,
+        "building": 0.08407783508300781,
+        "installing": 0.8209967613220215,
+        "waiting": 73.55127739906311
+      },
+      "cost_usd": null,
+      "input_tokens": 5010170,
+      "output_tokens": 32241,
+      "cached_input_tokens": 4770176,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 5010170,
+      "num_turns": 114,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 88,
+        "file_edit": 26
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "2837aaa3-afc",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "5fffcb6f",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 26.6,
+          "submitted_at": 1780730881.1323338,
+          "started_at": 1780730883.1090157,
+          "completed_at": 1780730909.7131605
+        },
+        {
+          "run_id": "49be23d1-bc5",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "3aa04148",
+          "status": "failed",
+          "returncode": 1,
+          "duration_sec": 32.0,
+          "submitted_at": 1780731176.1782649,
+          "started_at": 1780731177.996238,
+          "completed_at": 1780731209.9633272
+        },
+        {
+          "run_id": "fb181e1f-ebc",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "c2bb3d21",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 5.4,
+          "submitted_at": 1780731322.8213298,
+          "started_at": 1780731324.7559218,
+          "completed_at": 1780731330.1126277
+        }
+      ],
+      "progress_log": "### [2026-06-06 07:45] - none\n- Read the paper and extracted the NP-LoRA method: style V-space subspace extraction, hard projection, and soft projection with `mu = 0.5`.\n- Implemented the paper's actual projection computation and wired a deterministic scaled LoRA-matrix benchmark for a first compute-node run.\n- No milestone above `none` is claimed yet because the end-to-end job has not completed.\n\n### [2026-06-06 07:55] - none\n- Audited `method/`, `baseline/`, and `eval/`; the implementation contains the paper's actual NP-LoRA projection computation.\n- Fixed the evaluator to score the actual merged adapter contribution (`merged - style`) rather than trusting a separate projected-content field.\n- Resubmitting the CPU test job; no completed `scores.json` is available yet.\n\n### [2026-06-06 08:05] - core_claim\n- Job `2837aaa3-afc` completed successfully and wrote `scoring/scores.json`.\n- Direct merge retained essentially all content but removed no style-subspace interference (`style_interference_reduction` about 0).\n- Soft NP-LoRA at `mu=0.5` reduced style-subspace interference by `0.5556` while retaining `0.8851` of content update norm, matching the paper's soft-projection claim on the scaled LoRA benchmark.\n- Hard NP-LoRA reduced protected-subspace interference to zero with lower content retention (`0.7751`), confirming the paper's hard/soft trade-off.\n\n### [2026-06-06 08:15] - core_claim\n- Job `49be23d1-bc5` executed the expanded projection-strength sweep for `mu=0.1`, `mu=1`, and `mu=10`.\n- The method outputs showed the expected monotonic trade-off: larger `mu` removed more style-subspace interference and retained less content norm.\n- The job exited with validation errors because the new sweep method names were missing from `reference.json`; reference metadata has been fixed and a clean rerun is required before claiming `core_claim_plus`.\n\n### [2026-06-06 08:20] - core_claim_plus\n- Job `fb181e1f-ebc` completed successfully after the reference metadata fix.\n- The expanded sweep validated in-container for direct merge, NP-LoRA `mu=0.1`, `mu=0.5`, `mu=1`, `mu=10`, and hard projection.\n- The results confirm the paper's projection-strength behavior on the scaled benchmark: increasing `mu` monotonically lowers residual style-subspace energy while reducing content retention."
     }
   ],
   "components": {
@@ -123,7 +212,7 @@
     "has_reproduce_script": true,
     "has_method_script": true,
     "has_baseline": true,
-    "has_reference": false,
+    "has_reference": true,
     "has_data": true
   }
 }

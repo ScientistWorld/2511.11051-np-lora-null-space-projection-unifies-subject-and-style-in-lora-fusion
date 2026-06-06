@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: core_claim
-notes: "Rerun expanded NP-LoRA projection-strength sweep after adding reference entries for mu=0.1, 1, and 10; expect clean validation and core_claim_plus."
+action: done
+milestone: core_claim_plus
+notes: "NP-LoRA projection algorithm reproduced and validated end-to-end on a deterministic LoRA matrix benchmark, including additional mu sweep settings and hard projection. Full SDXL image/preference reproduction remains documented future work due missing exact LoRA resources and subjective judging requirements."

@@ -31,4 +31,4 @@
 - The results confirm the paper's projection-strength behavior on the scaled benchmark: increasing `mu` monotonically lowers residual style-subspace energy while reducing content retention.
 
 ## Stop Justification
-- Stopped at `core_claim_plus`: the actual NP-LoRA projection algorithm is implemented, validated end-to-end, and tested across multiple projection strengths on a non-trivial scaled LoRA benchmark. Full SDXL image-level reproduction remains beyond this packaged run because exact paper LoRA resources were not provided and preference evaluation would require subjective or paid-model judging.
+- Completed at milestone `core_claim_plus`.
