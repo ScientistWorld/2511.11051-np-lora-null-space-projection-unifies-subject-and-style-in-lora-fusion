@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "slice": "test",
+    "split": "fixed_stratified_heldout_pairs",
+    "pair_count": 16
+  },
+  "experiments": {
+    "projection_fusion_core": {
+      "results": {
+        "direct": {
+          "style_interference_reduction": 7.676845071094562e-09,
+          "content_retention_ratio": 1.0,
+          "residual_style_subspace_energy_ratio": 0.999999992323155,
+          "nonstyle_content_retention_ratio": 1.0000000036097767,
+          "content_alignment_cosine": 0.9999999990686774,
+          "projection_balance_hmean": 1.5353690024321224e-08
+        },
+        "np_lora": {
+          "style_interference_reduction": 0.5555555753448487,
+          "content_retention_ratio": 0.8845705229021641,
+          "residual_style_subspace_energy_ratio": 0.4444444246551512,
+          "nonstyle_content_retention_ratio": 1.0000000001277725,
+          "content_alignment_cosine": 0.9850883800536394,
+          "projection_balance_hmean": 0.6824792445358696
+        },
+        "np_lora_hard": {
+          "style_interference_reduction": 0.9999999999999944,
+          "content_retention_ratio": 0.7735950621860683,
+          "residual_style_subspace_energy_ratio": 5.579073944902952e-15,
+          "nonstyle_content_retention_ratio": 1.0000000006382668,
+          "content_alignment_cosine": 0.7735950727947056,
+          "projection_balance_hmean": 0.8723468830958083
+        },
+        "np_lora_mu_0_1": {
+          "style_interference_reduction": 0.17355372568802502,
+          "content_retention_ratio": 0.9658496337813813,
+          "residual_style_subspace_energy_ratio": 0.826446274311975,
+          "nonstyle_content_retention_ratio": 0.9999999977202803,
+          "content_alignment_cosine": 0.9990983093157411,
+          "projection_balance_hmean": 0.2942361034905728
+        },
+        "np_lora_mu_1": {
+          "style_interference_reduction": 0.7499999990406069,
+          "content_retention_ratio": 0.8388949907354499,
+          "residual_style_subspace_energy_ratio": 0.2500000009593931,
+          "nonstyle_content_retention_ratio": 1.0000000030048912,
+          "content_alignment_cosine": 0.9611832601949573,
+          "projection_balance_hmean": 0.7919607605225496
+        },
+        "np_lora_mu_10": {
+          "style_interference_reduction": 0.9917355418051436,
+          "content_retention_ratio": 0.7759152988397493,
+          "residual_style_subspace_energy_ratio": 0.008264458194856526,
+          "nonstyle_content_retention_ratio": 1.000000004578549,
+          "content_alignment_cosine": 0.8221827559173107,
+          "projection_balance_hmean": 0.8706502003630995
+        }
+      }
+    }
+  }
+}
