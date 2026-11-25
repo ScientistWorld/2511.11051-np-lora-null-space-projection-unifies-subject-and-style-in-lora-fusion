@@ -1,23 +1,14 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# Run the paper's direct-merge baseline (Delta W_m = Delta W_s + Delta W_c) on the
+# train and test LoRA pairs.
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   bash scripts/baseline.sh [OUTPUT_DIR]
 
 set -euo pipefail
 
 cd /home/user
 
-INPUT="${1:-data/benchmark/lora_pairs.npz}"
-OUTPUT="${2:-outputs/direct/results.npz}"
+OUTPUT_DIR="${1:-outputs/direct}"
 
-python baseline/direct_merge.py --input "$INPUT" --output "$OUTPUT"
+python baseline/direct_merge.py --inputs-dir data/benchmark --output-dir "$OUTPUT_DIR"

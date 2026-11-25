@@ -1,8 +1,12 @@
 #!/bin/bash
-# Evaluate the visible train slice of method artifacts.
+# Train-split evaluation. Runs with no arguments and scores every method on disk.
 #
-# This mirrors scripts/evaluate.sh: it is self-contained, method-agnostic, and
-# writes a scores JSON file under scoring/.
+# Every directory outputs/<method>/ is a method. Each is scored from its raw merged
+# updates in outputs/<method>/train_merged.npz against the visible train probe
+# statistics in data/benchmark/train_truth.npz, and written to
+# scoring/scores_train.json. Same measurement as the hidden test, different pairs.
+#
+# Optional flags: --outputs-root DIR --output FILE
 
 set -euo pipefail
 
@@ -10,4 +14,4 @@ cd /home/user
 
 mkdir -p scoring
 
-python eval/train/evaluate_lora_fusion_slice.py "$@"
+python eval/train/score_train.py "$@"

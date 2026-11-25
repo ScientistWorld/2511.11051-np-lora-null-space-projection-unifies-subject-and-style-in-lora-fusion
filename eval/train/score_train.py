@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Train-split scorer for the functional LoRA-fusion benchmark.
+
+Scores every method directory under ``outputs/`` from its raw merged updates
+(``outputs/<method>/train_merged.npz``, one ``pair{p:03d}_layer{l:02d}_merged``
+matrix per train pair and layer) against the visible train probe statistics in
+``data/benchmark/train_truth.npz``. Same measurement as the hidden test, on
+different pairs. Never imports method code.
+
+A method whose artifact is missing, malformed, has a wrong shape, contains a
+non-finite value, or produces a non-finite score is recorded as failed and gets
+the worst value (0) in every scored metric.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+EXPERIMENT = "functional_lora_fusion"
+METRICS = ("content_similarity", "style_similarity", "s_harm")
+WORST = {name: 0.0 for name in METRICS}
+ARTIFACT = "train_merged.npz"
+
+
+def load_truth(path: Path) -> dict[str, np.ndarray]:
+    with np.load(path, allow_pickle=False) as data:
+        return {key: np.asarray(data[key]) for key in data.files}
+
+
+def concept_terms(delta, m0, wg, g, nu, h, tau):
+    """Expected <delta x, y*>, E||delta x||^2 and E||y*||^2 over a concept's prompts.
+
+    Prompt activations: x = m0 + Wg z + G s, s = nu + tau * xi (z, xi standard normal).
+    True output change of the concept: y* = H s.
+    """
+    mu = m0 + g @ nu
+    d_mu = delta @ mu
+    d_g = delta @ g
+    cross = float(d_mu @ (h @ nu) + tau**2 * np.sum(d_g * h))
+    energy = float(d_mu @ d_mu + np.sum((delta @ wg) ** 2) + tau**2 * np.sum(d_g**2))
+    target = float(np.sum((h @ nu) ** 2) + tau**2 * np.sum(h**2))
+    return cross, energy, target
+
+
+def similarity(cross: float, energy: float, target: float) -> float:
+    """2<a,b>/(|a|^2+|b|^2) clipped to [0, 1]; equals 1 only when a == b."""
+    value = 2.0 * cross / (energy + target)
+    return float(min(max(value, 0.0), 1.0))
+
+
+def per_pair_similarities(truth, data):
+    """Return (content, style) similarity arrays of shape (pairs, layers).
+
+    ``data`` maps ``pair{p:03d}_layer{l:02d}_merged`` keys to merged update matrices.
+    """
+    n_pairs = int(truth["n_pairs"])
+    n_layers = int(truth["n_layers"])
+    dims = truth["layer_dims"]
+    tau = float(truth["tau"])
+    sims = np.zeros((2, n_pairs, n_layers))
+    for pair in range(n_pairs):
+        for layer in range(n_layers):
+            key = f"pair{pair:03d}_layer{layer:02d}_merged"
+            if key not in data:
+                raise KeyError(f"artifact lacks {key}")
+            delta = np.asarray(data[key], dtype=np.float64)
+            n, m = int(dims[layer][0]), int(dims[layer][1])
+            if delta.shape != (m, n):
+                raise ValueError(f"{key} has shape {delta.shape}, expected {(m, n)}")
+            if not np.all(np.isfinite(delta)):
+                raise ValueError(f"{key} contains non-finite values")
+            for idx, kind in enumerate(("content", "style")):
+                prefix = f"pair{pair:03d}_layer{layer:02d}_{kind}"
+                terms = concept_terms(delta, truth[f"layer{layer:02d}_m0"],
+                                      truth[f"layer{layer:02d}_Wg"], truth[f"{prefix}_G"],
+                                      truth[f"{prefix}_nu"], truth[f"{prefix}_H"], tau)
+                if not all(math.isfinite(v) for v in terms):
+                    raise ValueError(f"{key}: non-finite score terms")
+                sims[idx, pair, layer] = similarity(*terms)
+    return sims[0], sims[1]
+
+
+def aggregate(content, style) -> dict[str, float]:
+    c = content.mean(axis=1)
+    s = style.mean(axis=1)
+    denom = c + s
+    hm = np.where(denom > 0, 2.0 * c * s / np.where(denom > 0, denom, 1.0), 0.0)
+    metrics = {
+        "content_similarity": float(c.mean()),
+        "style_similarity": float(s.mean()),
+        "s_harm": float(hm.mean()),
+    }
+    for name, value in metrics.items():
+        if not math.isfinite(value) or not (0.0 <= value <= 1.0):
+            raise ValueError(f"impossible value {name}={value}")
+    return metrics
+
+
+def score_merged_mapping(truth, data) -> dict[str, float]:
+    return aggregate(*per_pair_similarities(truth, data))
+
+
+def score_merged(truth, artifact: Path) -> dict[str, float]:
+    if not artifact.is_file():
+        raise FileNotFoundError(f"missing {artifact}")
+    with np.load(artifact, allow_pickle=False) as data:
+        return score_merged_mapping(truth, data)
+
+
+def discover_methods(outputs_root: Path) -> list[str]:
+    if not outputs_root.is_dir():
+        return []
+    return sorted(p.name for p in outputs_root.iterdir()
+                  if p.is_dir() and not p.name.startswith((".", "_")))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--outputs-root", default="outputs")
+    parser.add_argument("--truth", default="data/benchmark/train_truth.npz")
+    parser.add_argument("--output", default="scoring/scores_train.json")
+    args = parser.parse_args()
+
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if output.exists():
+        output.unlink()
+
+    truth = load_truth(Path(args.truth))
+    results, status = {}, {}
+    for method in discover_methods(Path(args.outputs_root)):
+        artifact = Path(args.outputs_root) / method / ARTIFACT
+        try:
+            results[method] = score_merged(truth, artifact)
+            status[method] = {"status": "ok"}
+        except Exception as exc:
+            results[method] = dict(WORST)
+            status[method] = {"status": "failed", "reason": f"{type(exc).__name__}: {exc}"}
+
+    scores = {
+        "metadata": {
+            "slice": "train",
+            "pairs": int(truth["n_pairs"]),
+            "layers": int(truth["n_layers"]),
+            "artifact": ARTIFACT,
+        },
+        "experiments": {EXPERIMENT: {"results": results}},
+        "_status": status,
+    }
+    output.write_text(json.dumps(scores, indent=2, allow_nan=False) + "\n")
+    print(json.dumps(scores, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

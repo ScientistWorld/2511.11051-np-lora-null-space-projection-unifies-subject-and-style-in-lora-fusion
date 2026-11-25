@@ -1,17 +1,15 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
+# Run the paper's method (NP-LoRA soft projection, mu = 0.5, SVD style basis) on the
+# train and test LoRA pairs.
 #
 # Usage:
-#   bash scripts/method.sh
+#   bash scripts/method.sh [OUTPUT_DIR] [MU]
 
 set -euo pipefail
 
 cd /home/user
 
-INPUT="${1:-data/benchmark/lora_pairs.npz}"
-OUTPUT="${2:-outputs/np_lora/results.npz}"
-MU="${3:-0.5}"
+OUTPUT_DIR="${1:-outputs/np_lora}"
+MU="${2:-0.5}"
 
-python method/np_lora.py --input "$INPUT" --output "$OUTPUT" --mu "$MU" --svd
+python method/np_lora.py --inputs-dir data/benchmark --output-dir "$OUTPUT_DIR" --mu "$MU"

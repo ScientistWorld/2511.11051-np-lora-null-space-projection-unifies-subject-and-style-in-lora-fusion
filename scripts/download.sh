@@ -1,31 +1,22 @@
 #!/bin/bash
 # Download all data and models needed for this environment.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
 # Estimated total download size: 0 GB
 # Estimated disk usage after extraction: 0 GB
 #
-# This portability script must write only to workspace-local paths such
-# as data/downloads/ or checkpoints/, so a fresh clone can recover every
-# required external artifact without relying on machine-local caches.
+# Nothing is fetched from external sources. The benchmark is synthetic and its LoRA
+# pairs and train probe statistics are committed to git under data/benchmark/
+# (about 9 MB). This script only checks that they are present; it is idempotent and
+# writes nothing.
 
 set -euo pipefail
 
 cd /home/user
 
-mkdir -p data/downloads data/benchmark
-
-if [ ! -f data/benchmark/lora_pairs.npz ]; then
-  python data/generate_lora_benchmark.py --output data/benchmark/lora_pairs.npz
-else
-  echo "Synthetic LoRA benchmark already exists at data/benchmark/lora_pairs.npz"
-fi
-
-echo "No external downloads are required for the scaled LoRA-matrix benchmark."
+for f in data/benchmark/train_inputs.npz data/benchmark/train_truth.npz data/benchmark/test_inputs.npz; do
+  if [ ! -f "$f" ]; then
+    echo "missing $f: it is tracked in git; restore it with 'git checkout -- $f'" >&2
+    exit 1
+  fi
+done
+echo "benchmark files present in data/benchmark/ (no external downloads required)"

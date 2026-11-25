@@ -234,3 +234,7 @@ core.[0-9]*
 # Crash dumps
 core
 core.*
+
+# Synthetic benchmark files are small and committed (exceptions to *.npz above).
+!data/benchmark/*.npz
+!eval/test/test_truth.npz
