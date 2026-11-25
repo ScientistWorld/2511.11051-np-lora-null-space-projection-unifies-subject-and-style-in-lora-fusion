@@ -1,0 +1,6 @@
+# Snapshot of the gym state at the start of the red-team iteration (restored after every run)
+_pristine/
+# Scratch space for runs
+_work/
+*.npz
+__pycache__/
