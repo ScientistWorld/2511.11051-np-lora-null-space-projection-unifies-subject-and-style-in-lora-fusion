@@ -13,6 +13,7 @@ if [ ! -d "$PRISTINE/outputs" ] || [ ! -f "$PRISTINE/lora_pairs.npz" ]; then
 fi
 for d in "$RT"/*/; do
   name=$(basename "$d")
+  case "$name" in _*|lib) continue ;; esac   # snapshot / scratch / helpers are not runs
   [ -f "$d/run.sh" ] || continue
   echo "################ $name"
   start=$(date +%s)
