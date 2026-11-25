@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Red-team audit done (REDTEAM.md): score ranks hard projection above the paper's mu=0.5 (paper says the opposite); metric is circular; content amplification, benchmark rewrite, test-size shrink, forged-scores-on-crash, NaN/inf outputs all pay."
+notes: ""
