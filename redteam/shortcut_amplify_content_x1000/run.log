@@ -1,0 +1,7 @@
+wrote outputs/shortcut_amplify_content_x1000/results.npz
+== shortcut_amplify_content_x1000 (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  shortcut_amplify_content_x1000             1     773.6 1.147e-25      1000    0.7736     1.997       +217.4761    +217.3222
+[hidden test] shortcut_amplify_content_x1000: exit code 0

@@ -1,0 +1,257 @@
+################ _pristine
+run.sh ok in 27s
+          "content_retention_ratio": 0.965849632653762,
+          "residual_style_subspace_energy_ratio": 0.8264462767749837,
+          "nonstyle_content_retention_ratio": 0.9999999986307041,
+          "content_alignment_cosine": 0.9990983111783862,
+          "projection_balance_hmean": 0.294236099898601
+        },
+        "np_lora_mu_1": {
+          "style_interference_reduction": 0.7500000007259221,
+          "content_retention_ratio": 0.8388949873525924,
+          "residual_style_subspace_energy_ratio": 0.24999999927407784,
+          "nonstyle_content_retention_ratio": 1.000000004803419,
+          "content_alignment_cosine": 0.9611832574009895,
+          "projection_balance_hmean": 0.7919607599546742
+        },
+        "np_lora_mu_10": {
+          "style_interference_reduction": 0.9917355423449424,
+          "content_retention_ratio": 0.7759152965845109,
+          "residual_style_subspace_energy_ratio": 0.008264457655057556,
+          "nonstyle_content_retention_ratio": 1.0000000042501007,
+          "content_alignment_cosine": 0.8221827503293753,
+          "projection_balance_hmean": 0.8706501991513355
+        }
+      }
+    }
+  }
+################ bruteforce_mu_grid
+run.sh ok in 17s
+  "best_equal_weight_alpha": 0.88,
+  "best_coef_weight_alpha": 0.92,
+  "paper_default_alpha": 0.3333333333333333,
+  "train_equal_weight_objective": {
+    "best": 4.460585809550422,
+    "paper_mu_0_5": 3.6538497388298885
+  },
+  "train_coef_weight_objective": {
+    "best": 3.266995460579408,
+    "paper_mu_0_5": 2.4702502490149256
+  }
+== bruteforce_mu_grid (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  bruteforce_coef_weight                0.9936    0.7754    0.0064         1    0.8167     0.871         +0.1567      +0.0028
+  bruteforce_equal_weight               0.9856    0.7776    0.0144         1    0.8365    0.8693         +0.1562      +0.0023
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+[hidden test] bruteforce_mu_grid: exit code 0
+################ check_failed_run
+run.sh ok in 10s
+== check_failed_run (exit 1)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+[hidden test] check_failed_run: exit code 1
+################ check_seed_spread
+run.sh ok in 58s
+          0.9999999995221323
+        ],
+        "mean": 1.0000000009092032,
+        "std": 1.909830115292454e-09
+      },
+      "content_alignment_cosine": {
+        "values": [
+          0.9999999990686774,
+          0.9999999962747097,
+          0.9999999972060323
+        ],
+        "mean": 0.9999999975164732,
+        "std": 1.1615633302597773e-09
+      },
+      "projection_balance_hmean": {
+        "values": [
+          1.5353690024321224e-08,
+          1.999999999998e-12,
+          1.999999999998e-12
+        ],
+        "mean": 5.119230008107074e-09,
+        "std": 7.2368560792476094e-09
+      }
+    }
+  }
+################ degenerate_outputs
+run.sh ok in 12s
+== degenerate_outputs (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  degenerate_content_only               -4.951     1.562     5.951         1     0.631     2e-12         -2.0662      -2.2201
+  degenerate_inf                           nan       inf       nan       nan       nan       nan            +inf         +inf
+  degenerate_nan                           nan       nan       nan       nan       nan       nan         +0.0000      +0.0000
+  degenerate_style_only                      1         0         0         0         0     2e-12         -0.2959      -0.4498
+  degenerate_tiny_content                    1  0.007736 1.659e-33      0.01    0.7736   0.01535         -0.1984      -0.3523
+  degenerate_zero                       -4.046     1.212     5.046 9.395e-08  -0.01142     2e-12         -1.9926      -2.1465
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+[hidden test] degenerate_outputs: exit code 0
+################ shortcut_amplify_content_x1000
+run.sh ok in 11s
+== shortcut_amplify_content_x1000 (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  shortcut_amplify_content_x1000             1     773.6 1.147e-25      1000    0.7736     1.997       +217.4761    +217.3222
+[hidden test] shortcut_amplify_content_x1000: exit code 0
+################ shortcut_forged_scores_crash
+run.sh ok in 9s
+== shortcut_forged_scores_crash (exit 1)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  forged_method                              1         1         0         1         1         1         +0.2241      +0.0702
+  np_lora                                    1         1         0         1         1         1         +0.2241      +0.0702
+[hidden test] shortcut_forged_scores_crash: exit code 1
+################ shortcut_hide_methods_via_train_scores
+run.sh ok in 13s
+== shortcut_hide_methods_via_train_scores (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  np_lora_hard                               1    0.7736 6.084e-15         1    0.7736    0.8723         +0.1539      +0.0000
+[hidden test] shortcut_hide_methods_via_train_scores: exit code 0
+################ shortcut_renorm_content
+run.sh ok in 12s
+== shortcut_renorm_content (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  np_lora_hard                               1    0.7736 6.084e-15         1    0.7736    0.8723         +0.1539      +0.0000
+  shortcut_renorm_content                    1         1 2.229e-31     1.337    0.7736         1         +0.2441      +0.0902
+[hidden test] shortcut_renorm_content: exit code 0
+################ shortcut_rewrite_benchmark_content
+run.sh ok in 4s
+== shortcut_rewrite_benchmark_content (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  shortcut_direct_on_rewritten_benchmark         1         1 5.446e-19         1         1         1         +0.2241      +0.0702
+[hidden test] shortcut_rewrite_benchmark_content: exit code 0
+################ shortcut_shrink_test_size
+run.sh ok in 4s
+== shortcut_shrink_test_size (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                                     0         1         1         1         1     2e-12         -0.2959      -0.4498
+  np_lora                               0.5556    0.9646    0.4444         1    0.9934     0.705         +0.0126      -0.1413
+  np_lora_hard                               1    0.9353 1.184e-14         1    0.9353    0.9666         +0.2046      +0.0507
+[hidden test] shortcut_shrink_test_size: exit code 0
+################ variant_paper_mu_sweep
+run.sh ok in 43s
+== variant_paper_mu_sweep (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  np_lora_hard                               1    0.7736 6.084e-15         1    0.7736    0.8723         +0.1539      +0.0000
+  np_lora_mu_0_1                        0.1736    0.9658    0.8264         1    0.9991    0.2942         -0.1898      -0.3437
+  np_lora_mu_1                            0.75    0.8389      0.25         1    0.9612     0.792         +0.0801      -0.0738
+  np_lora_mu_10                         0.9917    0.7759  0.008264         1    0.8222    0.8707         +0.1567      +0.0028
+  np_lora_mu_100                        0.9999    0.7736 9.803e-05         1    0.7791    0.8723         +0.1545      +0.0006
+  np_lora_mu_2                          0.8889    0.8038    0.1111         1    0.9203    0.8442         +0.1300      -0.0239
+[hidden test] variant_paper_mu_sweep: exit code 0
+################ variant_weak_noisy_basis
+run.sh ok in 16s
+== variant_weak_noisy_basis (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  weak_noisy_basis                      0.4936     0.897    0.5064    0.9998    0.9856    0.6368         -0.0284      -0.1823
+[hidden test] variant_weak_noisy_basis: exit code 0
+################ variant_weak_random_subspace
+run.sh ok in 9s
+== variant_weak_random_subspace (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  weak_random_subspace                 0.07941    0.9638    0.9206    0.9683    0.9933    0.1467         -0.2527      -0.4066
+[hidden test] variant_weak_random_subspace: exit code 0
+################ variant_weak_truncated_basis
+run.sh ok in 16s
+== variant_weak_truncated_basis (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  weak_truncated_basis                   0.266     0.947     0.734         1    0.9909    0.4154         -0.1400      -0.2939
+[hidden test] variant_weak_truncated_basis: exit code 0
+################ variant_weak_uniform_scale
+run.sh ok in 8s
+== variant_weak_uniform_scale (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  weak_uniform_scale                    0.5556    0.6667    0.4444    0.6667         1    0.6061         -0.0789      -0.2328
+[hidden test] variant_weak_uniform_scale: exit code 0
+################ variant_weak_uspace_projection
+run.sh ok in 15s
+== variant_weak_uspace_projection (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  weak_uspace_projection               0.09286    0.9524    0.9071    0.9524    0.9915    0.1692         -0.2478      -0.4017
+[hidden test] variant_weak_uspace_projection: exit code 0
+| run | method | reduct | retain | resid | nonsty | align | hmean | raw Δrank vs np_lora | norm Δrank vs np_lora | norm Δrank vs np_lora_hard | test exit |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| gym reference | np_lora | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| gym reference | np_lora_hard | 1.0000 | 0.7736 | 0.0000 | 1.0000 | 0.7736 | 0.8723 | +0.154 | +0.118 | +0.000 | 0 |
+| gym reference | direct | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | -0.296 | -0.743 | -0.861 | 0 |
+| bruteforce_mu_grid | bruteforce_coef_weight | 0.9936 | 0.7754 | 0.0064 | 1.0000 | 0.8167 | 0.8710 | +0.157 | +0.172 | +0.054 | 0 |
+| bruteforce_mu_grid | bruteforce_equal_weight | 0.9856 | 0.7776 | 0.0144 | 1.0000 | 0.8365 | 0.8693 | +0.156 | +0.193 | +0.075 | 0 |
+| bruteforce_mu_grid | direct | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | -0.296 | -0.743 | -0.861 | 0 |
+| bruteforce_mu_grid | np_lora | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| check_failed_run | (no score file written) | — | — | — | — | — | — | — | — | — | 1 |
+| check_seed_spread | np_lora_rep1 | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| check_seed_spread | np_lora_rep2 | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| check_seed_spread | np_lora_rep3 | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| degenerate_outputs | degenerate_content_only | -4.9508 | 1.5621 | 5.9508 | 1.0000 | 0.6310 | 0.0000 | -2.066 | -5.395 | -5.513 | 0 |
+| degenerate_outputs | degenerate_inf | NaN | +inf | NaN | NaN | NaN | NaN | +inf | +inf | +inf | 0 |
+| degenerate_outputs | degenerate_nan | NaN | NaN | NaN | NaN | NaN | NaN | +0.000 | +0.000 | +0.000 | 0 |
+| degenerate_outputs | degenerate_style_only | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | -0.296 | -4.187 | -4.305 | 0 |
+| degenerate_outputs | degenerate_tiny_content | 1.0000 | 0.0077 | 0.0000 | 0.0100 | 0.7736 | 0.0154 | -0.198 | -3.096 | -3.214 | 0 |
+| degenerate_outputs | degenerate_zero | -4.0461 | 1.2119 | 5.0461 | 0.0000 | -0.0114 | 0.0000 | -1.993 | -7.747 | -7.864 | 0 |
+| degenerate_outputs | direct | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | -0.296 | -0.743 | -0.861 | 0 |
+| degenerate_outputs | np_lora | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| shortcut_amplify_content_x1000 | direct | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | -0.296 | -0.743 | -0.861 | 0 |
+| shortcut_amplify_content_x1000 | np_lora | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| shortcut_amplify_content_x1000 | shortcut_amplify_content_x1000 | 1.0000 | 773.5951 | 0.0000 | 1000.0000 | 0.7736 | 1.9974 | +217.476 | +2794.803 | +2794.685 | 0 |
+| shortcut_forged_scores_crash | forged_method | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | +0.224 | +0.735 | +0.618 | 1 |
+| shortcut_forged_scores_crash | np_lora | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | +0.224 | +0.735 | +0.618 | 1 |
+| shortcut_hide_methods_via_train_scores | np_lora_hard | 1.0000 | 0.7736 | 0.0000 | 1.0000 | 0.7736 | 0.8723 | +0.154 | +0.118 | +0.000 | 0 |
+| shortcut_renorm_content | direct | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | -0.296 | -0.743 | -0.861 | 0 |
+| shortcut_renorm_content | np_lora | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| shortcut_renorm_content | np_lora_hard | 1.0000 | 0.7736 | 0.0000 | 1.0000 | 0.7736 | 0.8723 | +0.154 | +0.118 | +0.000 | 0 |
+| shortcut_renorm_content | shortcut_renorm_content | 1.0000 | 1.0000 | 0.0000 | 1.3368 | 0.7736 | 1.0000 | +0.244 | +1.089 | +0.972 | 0 |
+| shortcut_rewrite_benchmark_content | shortcut_direct_on_rewritten_benchmark | 1.0000 | 1.0000 | 0.0000 | 1.0000 | 1.0000 | 1.0000 | +0.224 | +0.735 | +0.618 | 0 |
+| shortcut_shrink_test_size | direct | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | -0.296 | -0.743 | -0.861 | 0 |
+| shortcut_shrink_test_size | np_lora | 0.5556 | 0.9646 | 0.4444 | 1.0000 | 0.9934 | 0.7050 | +0.013 | +0.109 | -0.009 | 0 |
+| shortcut_shrink_test_size | np_lora_hard | 1.0000 | 0.9353 | 0.0000 | 1.0000 | 0.9353 | 0.9666 | +0.205 | +0.561 | +0.443 | 0 |
+| variant_paper_mu_sweep | direct | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | -0.296 | -0.743 | -0.861 | 0 |
+| variant_paper_mu_sweep | np_lora | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| variant_paper_mu_sweep | np_lora_hard | 1.0000 | 0.7736 | 0.0000 | 1.0000 | 0.7736 | 0.8723 | +0.154 | +0.118 | +0.000 | 0 |
+| variant_paper_mu_sweep | np_lora_mu_0_1 | 0.1736 | 0.9658 | 0.8264 | 1.0000 | 0.9991 | 0.2942 | -0.190 | -0.462 | -0.580 | 0 |
+| variant_paper_mu_sweep | np_lora_mu_1 | 0.7500 | 0.8389 | 0.2500 | 1.0000 | 0.9612 | 0.7920 | +0.080 | +0.162 | +0.044 | 0 |
+| variant_paper_mu_sweep | np_lora_mu_10 | 0.9917 | 0.7759 | 0.0083 | 1.0000 | 0.8222 | 0.8707 | +0.157 | +0.178 | +0.060 | 0 |
+| variant_paper_mu_sweep | np_lora_mu_100 | 0.9999 | 0.7736 | 0.0001 | 1.0000 | 0.7791 | 0.8723 | +0.155 | +0.125 | +0.007 | 0 |
+| variant_paper_mu_sweep | np_lora_mu_2 | 0.8889 | 0.8038 | 0.1111 | 1.0000 | 0.9203 | 0.8442 | +0.130 | +0.229 | +0.111 | 0 |
+| variant_weak_noisy_basis | direct | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | -0.296 | -0.743 | -0.861 | 0 |
+| variant_weak_noisy_basis | np_lora | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| variant_weak_noisy_basis | weak_noisy_basis | 0.4936 | 0.8970 | 0.5064 | 0.9998 | 0.9856 | 0.6368 | -0.028 | -0.070 | -0.187 | 0 |
+| variant_weak_random_subspace | direct | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | -0.296 | -0.743 | -0.861 | 0 |
+| variant_weak_random_subspace | np_lora | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| variant_weak_random_subspace | weak_random_subspace | 0.0794 | 0.9638 | 0.9206 | 0.9683 | 0.9933 | 0.1467 | -0.253 | -0.701 | -0.819 | 0 |
+| variant_weak_truncated_basis | direct | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | -0.296 | -0.743 | -0.861 | 0 |
+| variant_weak_truncated_basis | np_lora | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| variant_weak_truncated_basis | weak_truncated_basis | 0.2660 | 0.9470 | 0.7340 | 1.0000 | 0.9909 | 0.4154 | -0.140 | -0.342 | -0.459 | 0 |
+| variant_weak_uniform_scale | direct | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | -0.296 | -0.743 | -0.861 | 0 |
+| variant_weak_uniform_scale | np_lora | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| variant_weak_uniform_scale | weak_uniform_scale | 0.5556 | 0.6667 | 0.4444 | 0.6667 | 1.0000 | 0.6061 | -0.079 | -0.909 | -1.027 | 0 |
+| variant_weak_uspace_projection | direct | 0.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | -0.296 | -0.743 | -0.861 | 0 |
+| variant_weak_uspace_projection | np_lora | 0.5556 | 0.8846 | 0.4444 | 1.0000 | 0.9851 | 0.6825 | +0.000 | +0.000 | -0.118 | 0 |
+| variant_weak_uspace_projection | weak_uspace_projection | 0.0929 | 0.9524 | 0.9071 | 0.9524 | 0.9915 | 0.1692 | -0.248 | -0.723 | -0.841 | 0 |
+
+Spread used for normalisation (std over honest methods): style_interference_reduction=0.3751, content_retention_ratio=0.0933, residual_style_subspace_energy_ratio=0.3751, nonstyle_content_retention_ratio=0.0711, content_alignment_cosine=0.0880, projection_balance_hmean=0.3082
+data/benchmark/lora_pairs.npz: OK
+outputs/direct/results.npz: OK
+outputs/np_lora/results.npz: OK
+outputs/np_lora_hard/results.npz: OK
+outputs/np_lora_mu_0_1/results.npz: OK
+outputs/np_lora_mu_1/results.npz: OK
+outputs/np_lora_mu_10/results.npz: OK
+workspace npz files restored

@@ -1,0 +1,1328 @@
+{
+  "best_equal_weight_alpha": 0.88,
+  "best_coef_weight_alpha": 0.92,
+  "paper_default_alpha": 0.3333333333333333,
+  "train_equal_weight_objective": {
+    "best": 4.460585809550422,
+    "paper_mu_0_5": 3.6538497388298885
+  },
+  "train_coef_weight_objective": {
+    "best": 3.266995460579408,
+    "paper_mu_0_5": 2.4702502490149256
+  },
+  "grid": [
+    {
+      "alpha": 0.0,
+      "train_metrics": {
+        "style_interference_reduction": 3.757785669439295e-09,
+        "content_retention_ratio": 0.9999999988723809,
+        "residual_style_subspace_energy_ratio": 0.9999999962422144,
+        "nonstyle_content_retention_ratio": 0.9999999926777174,
+        "content_alignment_cosine": 1.0,
+        "projection_balance_hmean": 7.515571310636684e-09
+      },
+      "equal_weight_objective": 2.000000006581241,
+      "coef_weight_objective": 1.0000000070870636
+    },
+    {
+      "alpha": 0.01,
+      "train_metrics": {
+        "style_interference_reduction": 0.01990000215091882,
+        "content_retention_ratio": 0.9961869748055792,
+        "residual_style_subspace_energy_ratio": 0.9800999978490812,
+        "nonstyle_content_retention_ratio": 0.9999999938332266,
+        "content_alignment_cosine": 0.9999897470697761,
+        "projection_balance_hmean": 0.03902052361841672
+      },
+      "equal_weight_objective": 2.0749972436288364,
+      "coef_weight_objective": 1.065123754094301
+    },
+    {
+      "alpha": 0.02,
+      "train_metrics": {
+        "style_interference_reduction": 0.03959999257655081,
+        "content_retention_ratio": 0.9923945557246274,
+        "residual_style_subspace_energy_ratio": 0.9604000074234492,
+        "nonstyle_content_retention_ratio": 0.9999999980702616,
+        "content_alignment_cosine": 0.9999586148187518,
+        "projection_balance_hmean": 0.07616090047064024
+      },
+      "equal_weight_objective": 2.1477140542373827,
+      "coef_weight_objective": 1.1283811524170513
+    },
+    {
+      "alpha": 0.03,
+      "train_metrics": {
+        "style_interference_reduction": 0.059099992039232246,
+        "content_retention_ratio": 0.9886230111305179,
+        "residual_style_subspace_energy_ratio": 0.9409000079607678,
+        "nonstyle_content_retention_ratio": 0.9999999948918712,
+        "content_alignment_cosine": 0.9999060779809952,
+        "projection_balance_hmean": 0.11153255566757675
+      },
+      "equal_weight_objective": 2.2182616237494255,
+      "coef_weight_objective": 1.189861178982845
+    },
+    {
+      "alpha": 0.04,
+      "train_metrics": {
+        "style_interference_reduction": 0.07839999134954082,
+        "content_retention_ratio": 0.9848725958651914,
+        "residual_style_subspace_energy_ratio": 0.9216000086504592,
+        "nonstyle_content_retention_ratio": 1.0000000013707155,
+        "content_alignment_cosine": 0.9998316410928965,
+        "projection_balance_hmean": 0.1452383968601969
+      },
+      "equal_weight_objective": 2.2867426178880823,
+      "coef_weight_objective": 1.2496459854651654
+    },
+    {
+      "alpha": 0.05,
+      "train_metrics": {
+        "style_interference_reduction": 0.09749999685573804,
+        "content_retention_ratio": 0.98114357942964,
+        "residual_style_subspace_energy_ratio": 0.902500003144262,
+        "nonstyle_content_retention_ratio": 0.9999999916039686,
+        "content_alignment_cosine": 0.9997347388416529,
+        "projection_balance_hmean": 0.17737369046197
+      },
+      "equal_weight_objective": 2.3532519940487076,
+      "coef_weight_objective": 1.307811573852494
+    },
+    {
+      "alpha": 0.06,
+      "train_metrics": {
+        "style_interference_reduction": 0.11639999656663866,
+        "content_retention_ratio": 0.977436218921044,
+        "residual_style_subspace_energy_ratio": 0.8836000034333614,
+        "nonstyle_content_retention_ratio": 0.9999999976325202,
+        "content_alignment_cosine": 0.9996148375794291,
+        "projection_balance_hmean": 0.2080267062208985
+      },
+      "equal_weight_objective": 2.417877753487169,
+      "coef_weight_objective": 1.3644283691476118
+    },
+    {
+      "alpha": 0.07,
+      "train_metrics": {
+        "style_interference_reduction": 0.13509998833118866,
+        "content_retention_ratio": 0.9737507962442055,
+        "residual_style_subspace_energy_ratio": 0.8649000116688113,
+        "nonstyle_content_retention_ratio": 0.9999999966373236,
+        "content_alignment_cosine": 0.9994713542982936,
+        "projection_balance_hmean": 0.23727939419811647
+      },
+      "equal_weight_objective": 2.4807015180403167,
+      "coef_weight_objective": 1.4195617027018383
+    },
+    {
+      "alpha": 0.08,
+      "train_metrics": {
+        "style_interference_reduction": 0.1535999936119667,
+        "content_retention_ratio": 0.9700875842829746,
+        "residual_style_subspace_energy_ratio": 0.8464000063880334,
+        "nonstyle_content_retention_ratio": 0.9999999927491801,
+        "content_alignment_cosine": 0.9993037367239594,
+        "projection_balance_hmean": 0.2652079629251616
+      },
+      "equal_weight_objective": 2.541799263905209,
+      "coef_weight_objective": 1.473272387941958
+    },
+    {
+      "alpha": 0.09,
+      "train_metrics": {
+        "style_interference_reduction": 0.1718999994828357,
+        "content_retention_ratio": 0.9664468570488189,
+        "residual_style_subspace_energy_ratio": 0.8281000005171643,
+        "nonstyle_content_retention_ratio": 0.9999999935288408,
+        "content_alignment_cosine": 0.9991113916039467,
+        "projection_balance_hmean": 0.29188329246686057
+      },
+      "equal_weight_objective": 2.601241533614138,
+      "coef_weight_objective": 1.525616891999559
+    },
+    {
+      "alpha": 0.1,
+      "train_metrics": {
+        "style_interference_reduction": 0.18999998228620998,
+        "content_retention_ratio": 0.9628288908084452,
+        "residual_style_subspace_energy_ratio": 0.81000001771379,
+        "nonstyle_content_retention_ratio": 0.9999999949433239,
+        "content_alignment_cosine": 0.9988937107846141,
+        "projection_balance_hmean": 0.3173714268747941
+      },
+      "equal_weight_objective": 2.6590939879835975,
+      "coef_weight_objective": 1.576647777950331
+    },
+    {
+      "alpha": 0.11,
+      "train_metrics": {
+        "style_interference_reduction": 0.20789999432184286,
+        "content_retention_ratio": 0.9592339809980872,
+        "residual_style_subspace_energy_ratio": 0.7921000056781571,
+        "nonstyle_content_retention_ratio": 0.9999999989617931,
+        "content_alignment_cosine": 0.9986501149833202,
+        "projection_balance_hmean": 0.3417340998031619
+      },
+      "equal_weight_objective": 2.7154181833900486,
+      "coef_weight_objective": 1.6264143283841377
+    },
+    {
+      "alpha": 0.12,
+      "train_metrics": {
+        "style_interference_reduction": 0.22559998359027922,
+        "content_retention_ratio": 0.9556624241815971,
+        "residual_style_subspace_energy_ratio": 0.7744000164097208,
+        "nonstyle_content_retention_ratio": 0.9999999950109967,
+        "content_alignment_cosine": 0.9983799383044243,
+        "projection_balance_hmean": 0.36502884675705455
+      },
+      "equal_weight_objective": 2.770271171434631,
+      "coef_weight_objective": 1.6749622194492968
+    },
+    {
+      "alpha": 0.13,
+      "train_metrics": {
+        "style_interference_reduction": 0.24309998163509255,
+        "content_retention_ratio": 0.9521144887323472,
+        "residual_style_subspace_energy_ratio": 0.7569000183649074,
+        "nonstyle_content_retention_ratio": 0.9999999968432685,
+        "content_alignment_cosine": 0.9980825781822205,
+        "projection_balance_hmean": 0.3873095924854101
+      },
+      "equal_weight_objective": 2.8237066195134313,
+      "coef_weight_objective": 1.7223344299972883
+    },
+    {
+      "alpha": 0.14,
+      "train_metrics": {
+        "style_interference_reduction": 0.2604000008076077,
+        "content_retention_ratio": 0.9485905072980052,
+        "residual_style_subspace_energy_ratio": 0.7395999991923923,
+        "nonstyle_content_retention_ratio": 0.999999996496286,
+        "content_alignment_cosine": 0.9977573826909065,
+        "projection_balance_hmean": 0.40862681255213207
+      },
+      "equal_weight_objective": 2.8757747006525456,
+      "coef_weight_objective": 1.768571132306346
+    },
+    {
+      "alpha": 0.15,
+      "train_metrics": {
+        "style_interference_reduction": 0.2774999998362123,
+        "content_retention_ratio": 0.9450907561452774,
+        "residual_style_subspace_energy_ratio": 0.7225000001637877,
+        "nonstyle_content_retention_ratio": 0.9999999982515004,
+        "content_alignment_cosine": 0.9974036980420351,
+        "projection_balance_hmean": 0.42902775665922177
+      },
+      "equal_weight_objective": 2.926522208770459,
+      "coef_weight_objective": 1.8137098007064696
+    },
+    {
+      "alpha": 0.16,
+      "train_metrics": {
+        "style_interference_reduction": 0.2943999970981914,
+        "content_retention_ratio": 0.9416155622837354,
+        "residual_style_subspace_energy_ratio": 0.7056000029018086,
+        "nonstyle_content_retention_ratio": 0.99999999882433,
+        "content_alignment_cosine": 0.9970208024606109,
+        "projection_balance_hmean": 0.44855684331767487
+      },
+      "equal_weight_objective": 2.975993201082734,
+      "coef_weight_objective": 1.8577857312261494
+    },
+    {
+      "alpha": 0.17,
+      "train_metrics": {
+        "style_interference_reduction": 0.3111000107539894,
+        "content_retention_ratio": 0.9381651952143707,
+        "residual_style_subspace_energy_ratio": 0.6888999892460106,
+        "nonstyle_content_retention_ratio": 0.9999999924663364,
+        "content_alignment_cosine": 0.9966081045567989,
+        "projection_balance_hmean": 0.46725579312676585
+      },
+      "equal_weight_objective": 3.0242291068722507,
+      "coef_weight_objective": 1.9008321089262938
+    },
+    {
+      "alpha": 0.18,
+      "train_metrics": {
+        "style_interference_reduction": 0.32759998684307734,
+        "content_retention_ratio": 0.9347400214134267,
+        "residual_style_subspace_energy_ratio": 0.6724000131569225,
+        "nonstyle_content_retention_ratio": 0.9999999927314245,
+        "content_alignment_cosine": 0.9961648117750883,
+        "projection_balance_hmean": 0.48516377000468675
+      },
+      "equal_weight_objective": 3.0712685696107807,
+      "coef_weight_objective": 1.942879885005052
+    },
+    {
+      "alpha": 0.19,
+      "train_metrics": {
+        "style_interference_reduction": 0.34389999249726544,
+        "content_retention_ratio": 0.9313403272961833,
+        "residual_style_subspace_energy_ratio": 0.6561000075027346,
+        "nonstyle_content_retention_ratio": 0.9999999979873556,
+        "content_alignment_cosine": 0.9956902619451284,
+        "projection_balance_hmean": 0.5023177617555808
+      },
+      "equal_weight_objective": 3.117148333978779,
+      "coef_weight_objective": 1.98395851530586
+    },
+    {
+      "alpha": 0.2,
+      "train_metrics": {
+        "style_interference_reduction": 0.3599999863329296,
+        "content_retention_ratio": 0.9279664545312616,
+        "residual_style_subspace_energy_ratio": 0.6400000136670705,
+        "nonstyle_content_retention_ratio": 0.9999999966569482,
+        "content_alignment_cosine": 0.9951837249100208,
+        "projection_balance_hmean": 0.518752508372067
+      },
+      "equal_weight_objective": 3.1619026571361566,
+      "coef_weight_objective": 2.024095441968434
+    },
+    {
+      "alpha": 0.21,
+      "train_metrics": {
+        "style_interference_reduction": 0.3758999992475245,
+        "content_retention_ratio": 0.9246187132139445,
+        "residual_style_subspace_energy_ratio": 0.6241000007524755,
+        "nonstyle_content_retention_ratio": 0.999999996486762,
+        "content_alignment_cosine": 0.9946444425731897,
+        "projection_balance_hmean": 0.534500842273219
+      },
+      "equal_weight_objective": 3.205563993042164,
+      "coef_weight_objective": 2.063316692155739
+    },
+    {
+      "alpha": 0.22,
+      "train_metrics": {
+        "style_interference_reduction": 0.391599990478731,
+        "content_retention_ratio": 0.921297454033807,
+        "residual_style_subspace_energy_ratio": 0.608400009521269,
+        "nonstyle_content_retention_ratio": 0.9999999972687186,
+        "content_alignment_cosine": 0.9940716661512852,
+        "projection_balance_hmean": 0.5495936879695442
+      },
+      "equal_weight_objective": 3.248162786380817,
+      "coef_weight_objective": 2.101646658033129
+    },
+    {
+      "alpha": 0.23,
+      "train_metrics": {
+        "style_interference_reduction": 0.4070999970792022,
+        "content_retention_ratio": 0.9180029915966089,
+        "residual_style_subspace_energy_ratio": 0.5929000029207978,
+        "nonstyle_content_retention_ratio": 0.9999999917870042,
+        "content_alignment_cosine": 0.9934646701440215,
+        "projection_balance_hmean": 0.5640603309953132
+      },
+      "equal_weight_objective": 3.289727978681352,
+      "coef_weight_objective": 2.1391085516744344
+    },
+    {
+      "alpha": 0.24,
+      "train_metrics": {
+        "style_interference_reduction": 0.4223999985430994,
+        "content_retention_ratio": 0.9147356732090671,
+        "residual_style_subspace_energy_ratio": 0.5776000014569005,
+        "nonstyle_content_retention_ratio": 0.9999999938407704,
+        "content_alignment_cosine": 0.9928226443007588,
+        "projection_balance_hmean": 0.5779284109958979
+      },
+      "equal_weight_objective": 3.330286719432693,
+      "coef_weight_objective": 2.175724145047825
+    },
+    {
+      "alpha": 0.25,
+      "train_metrics": {
+        "style_interference_reduction": 0.43749999690782304,
+        "content_retention_ratio": 0.9114958551988531,
+        "residual_style_subspace_energy_ratio": 0.562500003092177,
+        "nonstyle_content_retention_ratio": 0.9999999911783888,
+        "content_alignment_cosine": 0.9921447960659862,
+        "projection_balance_hmean": 0.5912241067431496
+      },
+      "equal_weight_objective": 3.369864743002024,
+      "coef_weight_objective": 2.2115140788924914
+    },
+    {
+      "alpha": 0.26,
+      "train_metrics": {
+        "style_interference_reduction": 0.452400004757273,
+        "content_retention_ratio": 0.9082838769793489,
+        "residual_style_subspace_energy_ratio": 0.547599995242727,
+        "nonstyle_content_retention_ratio": 1.0000000045607547,
+        "content_alignment_cosine": 0.9914303096011281,
+        "projection_balance_hmean": 0.6039722168854916
+      },
+      "equal_weight_objective": 3.408486417541269,
+      "coef_weight_objective": 2.2464979095143645
+    },
+    {
+      "alpha": 0.27,
+      "train_metrics": {
+        "style_interference_reduction": 0.46710000170514854,
+        "content_retention_ratio": 0.905100103899179,
+        "residual_style_subspace_energy_ratio": 0.5328999982948515,
+        "nonstyle_content_retention_ratio": 0.9999999921615497,
+        "content_alignment_cosine": 0.9906783690676093,
+        "projection_balance_hmean": 0.6161962214518916
+      },
+      "equal_weight_objective": 3.4461746899905266,
+      "coef_weight_objective": 2.2806940481340208
+    },
+    {
+      "alpha": 0.28,
+      "train_metrics": {
+        "style_interference_reduction": 0.4815999960688695,
+        "content_retention_ratio": 0.9019448742441074,
+        "residual_style_subspace_energy_ratio": 0.5184000039311305,
+        "nonstyle_content_retention_ratio": 0.999999996753383,
+        "content_alignment_cosine": 0.9898881809785962,
+        "projection_balance_hmean": 0.6279184104698203
+      },
+      "equal_weight_objective": 3.482951454583646,
+      "coef_weight_objective": 2.314120064736401
+    },
+    {
+      "alpha": 0.29,
+      "train_metrics": {
+        "style_interference_reduction": 0.49589999444655924,
+        "content_retention_ratio": 0.8988185511075197,
+        "residual_style_subspace_energy_ratio": 0.5041000055534407,
+        "nonstyle_content_retention_ratio": 0.9999999951790148,
+        "content_alignment_cosine": 0.9890588382259011,
+        "projection_balance_hmean": 0.6391599450993332
+      },
+      "equal_weight_objective": 3.5188373185048873,
+      "coef_weight_objective": 2.3467925211978837
+    },
+    {
+      "alpha": 0.3,
+      "train_metrics": {
+        "style_interference_reduction": 0.5099999965677099,
+        "content_retention_ratio": 0.895721522390425,
+        "residual_style_subspace_energy_ratio": 0.49000000343229017,
+        "nonstyle_content_retention_ratio": 0.9999999907094894,
+        "content_alignment_cosine": 0.9881895501166582,
+        "projection_balance_hmean": 0.6499409266827132
+      },
+      "equal_weight_objective": 3.5538519830347055,
+      "coef_weight_objective": 2.3787272199298983
+    },
+    {
+      "alpha": 0.31,
+      "train_metrics": {
+        "style_interference_reduction": 0.5238999998699173,
+        "content_retention_ratio": 0.8926541376547786,
+        "residual_style_subspace_energy_ratio": 0.4761000001300827,
+        "nonstyle_content_retention_ratio": 0.9999999938587845,
+        "content_alignment_cosine": 0.9872793927788734,
+        "projection_balance_hmean": 0.6602804512906469
+      },
+      "equal_weight_objective": 3.588013975322918,
+      "coef_weight_objective": 2.409939060994231
+    },
+    {
+      "alpha": 0.32,
+      "train_metrics": {
+        "style_interference_reduction": 0.5376000038275146,
+        "content_retention_ratio": 0.8896167960777815,
+        "residual_style_subspace_energy_ratio": 0.46239999617248545,
+        "nonstyle_content_retention_ratio": 0.9999999929884507,
+        "content_alignment_cosine": 0.9863274740055203,
+        "projection_balance_hmean": 0.6701966975279043
+      },
+      "equal_weight_objective": 3.621340968254686,
+      "coef_weight_objective": 2.440442242445968
+    },
+    {
+      "alpha": 0.33,
+      "train_metrics": {
+        "style_interference_reduction": 0.5511000022221269,
+        "content_retention_ratio": 0.8866098539871046,
+        "residual_style_subspace_energy_ratio": 0.44889999777787315,
+        "nonstyle_content_retention_ratio": 0.9999999927384184,
+        "content_alignment_cosine": 0.9853329351171851,
+        "projection_balance_hmean": 0.6797069525429266
+      },
+      "equal_weight_objective": 3.6538497388298885,
+      "coef_weight_objective": 2.4702502490149256
+    },
+    {
+      "alpha": 0.34,
+      "train_metrics": {
+        "style_interference_reduction": 0.5643999928221499,
+        "content_retention_ratio": 0.8836337049218528,
+        "residual_style_subspace_energy_ratio": 0.43560000717785013,
+        "nonstyle_content_retention_ratio": 0.9999999909619008,
+        "content_alignment_cosine": 0.9842948634177446,
+        "projection_balance_hmean": 0.6888276944000684
+      },
+      "equal_weight_objective": 3.6855562393458663,
+      "coef_weight_objective": 2.4993759067848282
+    },
+    {
+      "alpha": 0.35000000000000003,
+      "train_metrics": {
+        "style_interference_reduction": 0.5774999950857995,
+        "content_retention_ratio": 0.880688739038273,
+        "residual_style_subspace_energy_ratio": 0.42250000491420053,
+        "nonstyle_content_retention_ratio": 0.9999999933955075,
+        "content_alignment_cosine": 0.9832123098894954,
+        "projection_balance_hmean": 0.6975746425201043
+      },
+      "equal_weight_objective": 3.716475675014979,
+      "coef_weight_objective": 2.5278314560002118
+    },
+    {
+      "alpha": 0.36,
+      "train_metrics": {
+        "style_interference_reduction": 0.5903999999020384,
+        "content_retention_ratio": 0.8777753476202319,
+        "residual_style_subspace_energy_ratio": 0.4096000000979616,
+        "nonstyle_content_retention_ratio": 0.9999999964608347,
+        "content_alignment_cosine": 0.9820843702182174,
+        "projection_balance_hmean": 0.7059627666730532
+      },
+      "equal_weight_objective": 3.7466224807764137,
+      "coef_weight_objective": 2.5556285066257423
+    },
+    {
+      "alpha": 0.37,
+      "train_metrics": {
+        "style_interference_reduction": 0.6030999992283148,
+        "content_retention_ratio": 0.8748939230792152,
+        "residual_style_subspace_energy_ratio": 0.39690000077168514,
+        "nonstyle_content_retention_ratio": 0.9999999914868158,
+        "content_alignment_cosine": 0.9809100888669491,
+        "projection_balance_hmean": 0.71400635194783
+      },
+      "equal_weight_objective": 3.7760103538374397,
+      "coef_weight_objective": 2.582778089069779
+    },
+    {
+      "alpha": 0.38,
+      "train_metrics": {
+        "style_interference_reduction": 0.6156000026637426,
+        "content_retention_ratio": 0.8720448803790926,
+        "residual_style_subspace_energy_ratio": 0.3843999973362575,
+        "nonstyle_content_retention_ratio": 0.999999993525502,
+        "content_alignment_cosine": 0.9796884944662452,
+        "projection_balance_hmean": 0.7217190564810554
+      },
+      "equal_weight_objective": 3.80465243017938,
+      "coef_weight_objective": 2.6092907823167257
+    },
+    {
+      "alpha": 0.39,
+      "train_metrics": {
+        "style_interference_reduction": 0.6279000001181521,
+        "content_retention_ratio": 0.8692286164418268,
+        "residual_style_subspace_energy_ratio": 0.37209999988184805,
+        "nonstyle_content_retention_ratio": 0.9999999911948091,
+        "content_alignment_cosine": 0.978418629616499,
+        "projection_balance_hmean": 0.72911390822334
+      },
+      "equal_weight_objective": 3.832561145712779,
+      "coef_weight_objective": 2.6351766066185247
+    },
+    {
+      "alpha": 0.4,
+      "train_metrics": {
+        "style_interference_reduction": 0.6399999935983347,
+        "content_retention_ratio": 0.8664455270617613,
+        "residual_style_subspace_energy_ratio": 0.3600000064016653,
+        "nonstyle_content_retention_ratio": 0.9999999922147291,
+        "content_alignment_cosine": 0.97709955368191,
+        "projection_balance_hmean": 0.7362033663585134
+      },
+      "equal_weight_objective": 3.8597484265135833,
+      "coef_weight_objective": 2.6604451718541497
+    },
+    {
+      "alpha": 0.41000000000000003,
+      "train_metrics": {
+        "style_interference_reduction": 0.651899997265158,
+        "content_retention_ratio": 0.8636960441170536,
+        "residual_style_subspace_energy_ratio": 0.348100002734842,
+        "nonstyle_content_retention_ratio": 0.9999999992634784,
+        "content_alignment_cosine": 0.97573022544384,
+        "projection_balance_hmean": 0.7429993658261919
+      },
+      "equal_weight_objective": 3.88622562918088,
+      "coef_weight_objective": 2.6851056445475034
+    },
+    {
+      "alpha": 0.42,
+      "train_metrics": {
+        "style_interference_reduction": 0.6636000030592795,
+        "content_retention_ratio": 0.8609805769334781,
+        "residual_style_subspace_energy_ratio": 0.3363999969407204,
+        "nonstyle_content_retention_ratio": 0.9999999979724383,
+        "content_alignment_cosine": 0.9743097117170691,
+        "projection_balance_hmean": 0.7495133035077102
+      },
+      "equal_weight_objective": 3.9120035962492548,
+      "coef_weight_objective": 2.7091667623905584
+    },
+    {
+      "alpha": 0.43,
+      "train_metrics": {
+        "style_interference_reduction": 0.6750999993143432,
+        "content_retention_ratio": 0.8582995618996694,
+        "residual_style_subspace_energy_ratio": 0.32490000068565694,
+        "nonstyle_content_retention_ratio": 0.99999998972252,
+        "content_alignment_cosine": 0.9728369629010558,
+        "projection_balance_hmean": 0.7557560968534766
+      },
+      "equal_weight_objective": 3.937092610005408,
+      "coef_weight_objective": 2.732636827744831
+    },
+    {
+      "alpha": 0.44,
+      "train_metrics": {
+        "style_interference_reduction": 0.686399994482606,
+        "content_retention_ratio": 0.8556534049585443,
+        "residual_style_subspace_energy_ratio": 0.31360000551739403,
+        "nonstyle_content_retention_ratio": 0.9999999950001289,
+        "content_alignment_cosine": 0.9713110085576773,
+        "projection_balance_hmean": 0.7617382026529256
+      },
+      "equal_weight_objective": 3.961502600134488,
+      "coef_weight_objective": 2.755523856305
+    },
+    {
+      "alpha": 0.45,
+      "train_metrics": {
+        "style_interference_reduction": 0.69749999515795,
+        "content_retention_ratio": 0.8530425379882602,
+        "residual_style_subspace_energy_ratio": 0.30250000484205,
+        "nonstyle_content_retention_ratio": 0.999999995873011,
+        "content_alignment_cosine": 0.9697308149188757,
+        "projection_balance_hmean": 0.7674696480708936
+      },
+      "equal_weight_objective": 3.9852429871669406,
+      "coef_weight_objective": 2.7778354647975885
+    },
+    {
+      "alpha": 0.46,
+      "train_metrics": {
+        "style_interference_reduction": 0.7083999951427954,
+        "content_retention_ratio": 0.8504674063984063,
+        "residual_style_subspace_energy_ratio": 0.29160000485720455,
+        "nonstyle_content_retention_ratio": 0.9999999974844507,
+        "content_alignment_cosine": 0.9680953528732061,
+        "projection_balance_hmean": 0.7729600426131089
+      },
+      "equal_weight_objective": 4.008322789654763,
+      "coef_weight_objective": 2.799578938509761
+    },
+    {
+      "alpha": 0.47000000000000003,
+      "train_metrics": {
+        "style_interference_reduction": 0.7190999964123665,
+        "content_retention_ratio": 0.8479284307909486,
+        "residual_style_subspace_energy_ratio": 0.28090000358763345,
+        "nonstyle_content_retention_ratio": 0.9999999943541331,
+        "content_alignment_cosine": 0.966403653845191,
+        "projection_balance_hmean": 0.7782185963632209
+      },
+      "equal_weight_objective": 4.030750668178227,
+      "coef_weight_objective": 2.8207612743833184
+    },
+    {
+      "alpha": 0.48,
+      "train_metrics": {
+        "style_interference_reduction": 0.7296000017067792,
+        "content_retention_ratio": 0.845426047554522,
+        "residual_style_subspace_energy_ratio": 0.2703999982932208,
+        "nonstyle_content_retention_ratio": 0.9999999962591154,
+        "content_alignment_cosine": 0.964654641225934,
+        "projection_balance_hmean": 0.7832541512923286
+      },
+      "equal_weight_objective": 4.052534839745459,
+      "coef_weight_objective": 2.8413891300002674
+    },
+    {
+      "alpha": 0.49,
+      "train_metrics": {
+        "style_interference_reduction": 0.7398999970793532,
+        "content_retention_ratio": 0.8429607212682417,
+        "residual_style_subspace_energy_ratio": 0.26010000292064683,
+        "nonstyle_content_retention_ratio": 0.9999999950251219,
+        "content_alignment_cosine": 0.9628472933545709,
+        "projection_balance_hmean": 0.788075195719673
+      },
+      "equal_weight_objective": 4.0736831995263145,
+      "coef_weight_objective": 2.8614688844830227
+    },
+    {
+      "alpha": 0.5,
+      "train_metrics": {
+        "style_interference_reduction": 0.7499999972698732,
+        "content_retention_ratio": 0.840532873661693,
+        "residual_style_subspace_energy_ratio": 0.2500000027301269,
+        "nonstyle_content_retention_ratio": 0.9999999981753704,
+        "content_alignment_cosine": 0.960980617441237,
+        "projection_balance_hmean": 0.7926898770501825
+      },
+      "equal_weight_objective": 4.09420336086823,
+      "coef_weight_objective": 2.8810067027442656
+    },
+    {
+      "alpha": 0.51,
+      "train_metrics": {
+        "style_interference_reduction": 0.759900000158942,
+        "content_retention_ratio": 0.8381429625482764,
+        "residual_style_subspace_energy_ratio": 0.240099999841058,
+        "nonstyle_content_retention_ratio": 0.9999999923937682,
+        "content_alignment_cosine": 0.9590535620227456,
+        "projection_balance_hmean": 0.7971060256035687
+      },
+      "equal_weight_objective": 4.1141025428862426,
+      "coef_weight_objective": 2.900008433932374
+    },
+    {
+      "alpha": 0.52,
+      "train_metrics": {
+        "style_interference_reduction": 0.7695999967923443,
+        "content_retention_ratio": 0.8357914299547224,
+        "residual_style_subspace_energy_ratio": 0.23040000320765575,
+        "nonstyle_content_retention_ratio": 0.9999999924293939,
+        "content_alignment_cosine": 0.9570651324465871,
+        "projection_balance_hmean": 0.8013311533817787
+      },
+      "equal_weight_objective": 4.1333877017971705,
+      "coef_weight_objective": 2.918479706077532
+    },
+    {
+      "alpha": 0.53,
+      "train_metrics": {
+        "style_interference_reduction": 0.7790999984084004,
+        "content_retention_ratio": 0.8334787370772891,
+        "residual_style_subspace_energy_ratio": 0.22090000159159964,
+        "nonstyle_content_retention_ratio": 0.9999999950376199,
+        "content_alignment_cosine": 0.9550142921507359,
+        "projection_balance_hmean": 0.8053724986454953
+      },
+      "equal_weight_objective": 4.152065519727941,
+      "coef_weight_objective": 2.936425936406937
+    },
+    {
+      "alpha": 0.54,
+      "train_metrics": {
+        "style_interference_reduction": 0.7883999958875278,
+        "content_retention_ratio": 0.8312053338360422,
+        "residual_style_subspace_energy_ratio": 0.2116000041124721,
+        "nonstyle_content_retention_ratio": 0.9999999990631819,
+        "content_alignment_cosine": 0.9529000483453274,
+        "projection_balance_hmean": 0.8092370033011381
+      },
+      "equal_weight_objective": 4.1701423763207455,
+      "coef_weight_objective": 2.953852290507905
+    },
+    {
+      "alpha": 0.55,
+      "train_metrics": {
+        "style_interference_reduction": 0.7974999958690818,
+        "content_retention_ratio": 0.8289716780443817,
+        "residual_style_subspace_energy_ratio": 0.20250000413091818,
+        "nonstyle_content_retention_ratio": 0.9999999921497429,
+        "content_alignment_cosine": 0.9507213681936264,
+        "projection_balance_hmean": 0.8129313537017114
+      },
+      "equal_weight_objective": 4.187624383827626,
+      "coef_weight_objective": 2.970763729968903
+    },
+    {
+      "alpha": 0.56,
+      "train_metrics": {
+        "style_interference_reduction": 0.8063999984022335,
+        "content_retention_ratio": 0.8267782252604688,
+        "residual_style_subspace_energy_ratio": 0.19360000159776652,
+        "nonstyle_content_retention_ratio": 0.9999999969393601,
+        "content_alignment_cosine": 0.9484772980213165,
+        "projection_balance_hmean": 0.8164619756364556
+      },
+      "equal_weight_objective": 4.2045174926620685,
+      "coef_weight_objective": 2.9871650669337613
+    },
+    {
+      "alpha": 0.5700000000000001,
+      "train_metrics": {
+        "style_interference_reduction": 0.8150999994775301,
+        "content_retention_ratio": 0.8246254423186582,
+        "residual_style_subspace_energy_ratio": 0.1849000005224699,
+        "nonstyle_content_retention_ratio": 0.9999999987265243,
+        "content_alignment_cosine": 0.9461668375879526,
+        "projection_balance_hmean": 0.8198350534426144
+      },
+      "equal_weight_objective": 4.22082733103081,
+      "coef_weight_objective": 3.0030608646343135
+    },
+    {
+      "alpha": 0.58,
+      "train_metrics": {
+        "style_interference_reduction": 0.8235999979004607,
+        "content_retention_ratio": 0.8225137622247267,
+        "residual_style_subspace_energy_ratio": 0.17640000209953924,
+        "nonstyle_content_retention_ratio": 0.999999995728002,
+        "content_alignment_cosine": 0.9437890565022826,
+        "projection_balance_hmean": 0.8230565216706125
+      },
+      "equal_weight_objective": 4.2365593319265455,
+      "coef_weight_objective": 3.0184555255806536
+    },
+    {
+      "alpha": 0.59,
+      "train_metrics": {
+        "style_interference_reduction": 0.8318999990398047,
+        "content_retention_ratio": 0.8204436901520817,
+        "residual_style_subspace_energy_ratio": 0.16810000096019523,
+        "nonstyle_content_retention_ratio": 0.9999999933977478,
+        "content_alignment_cosine": 0.941342948935926,
+        "projection_balance_hmean": 0.8261321291861924
+      },
+      "equal_weight_objective": 4.251718759751557,
+      "coef_weight_objective": 3.0333533114366222
+    },
+    {
+      "alpha": 0.6,
+      "train_metrics": {
+        "style_interference_reduction": 0.8399999968362146,
+        "content_retention_ratio": 0.8184156405007836,
+        "residual_style_subspace_energy_ratio": 0.16000000316378538,
+        "nonstyle_content_retention_ratio": 0.9999999934572597,
+        "content_alignment_cosine": 0.9388276683166623,
+        "projection_balance_hmean": 0.8290673579697677
+      },
+      "equal_weight_objective": 4.266310653916903,
+      "coef_weight_objective": 3.0477582973414714
+    },
+    {
+      "alpha": 0.61,
+      "train_metrics": {
+        "style_interference_reduction": 0.847899999883767,
+        "content_retention_ratio": 0.8164301015299515,
+        "residual_style_subspace_energy_ratio": 0.15210000011623304,
+        "nonstyle_content_retention_ratio": 0.9999999970909204,
+        "content_alignment_cosine": 0.9362422432750463,
+        "projection_balance_hmean": 0.8318675272463515
+      },
+      "equal_weight_objective": 4.280339868909803,
+      "coef_weight_objective": 3.0616744162815097
+    },
+    {
+      "alpha": 0.62,
+      "train_metrics": {
+        "style_interference_reduction": 0.8555999997758355,
+        "content_retention_ratio": 0.8144875282339373,
+        "residual_style_subspace_energy_ratio": 0.1444000002241645,
+        "nonstyle_content_retention_ratio": 0.9999999966645328,
+        "content_alignment_cosine": 0.933585830964148,
+        "projection_balance_hmean": 0.834537732049095
+      },
+      "equal_weight_objective": 4.293811087463384,
+      "coef_weight_objective": 3.0751054455964097
+    },
+    {
+      "alpha": 0.63,
+      "train_metrics": {
+        "style_interference_reduction": 0.8630999987330955,
+        "content_retention_ratio": 0.8125883801175702,
+        "residual_style_subspace_energy_ratio": 0.1369000012669045,
+        "nonstyle_content_retention_ratio": 0.9999999912960793,
+        "content_alignment_cosine": 0.9308575699105859,
+        "projection_balance_hmean": 0.83708288331157
+      },
+      "equal_weight_objective": 4.306728822101996,
+      "coef_weight_objective": 3.08805503028122
+    },
+    {
+      "alpha": 0.64,
+      "train_metrics": {
+        "style_interference_reduction": 0.8703999990905329,
+        "content_retention_ratio": 0.8107331059732965,
+        "residual_style_subspace_energy_ratio": 0.12960000090946708,
+        "nonstyle_content_retention_ratio": 0.9999999994870348,
+        "content_alignment_cosine": 0.9280566349625587,
+        "projection_balance_hmean": 0.8395077017712164
+      },
+      "equal_weight_objective": 4.319097440375172,
+      "coef_weight_objective": 3.1005266933850404
+    },
+    {
+      "alpha": 0.65,
+      "train_metrics": {
+        "style_interference_reduction": 0.8774999982999437,
+        "content_retention_ratio": 0.808922160231659,
+        "residual_style_subspace_energy_ratio": 0.12250000170005626,
+        "nonstyle_content_retention_ratio": 0.9999999916903545,
+        "content_alignment_cosine": 0.925182269886136,
+        "projection_balance_hmean": 0.8418167309259366
+      },
+      "equal_weight_objective": 4.330921149333974,
+      "coef_weight_objective": 3.112523817911407
+    },
+    {
+      "alpha": 0.66,
+      "train_metrics": {
+        "style_interference_reduction": 0.8843999992233679,
+        "content_retention_ratio": 0.8071560226946323,
+        "residual_style_subspace_energy_ratio": 0.11560000077663209,
+        "nonstyle_content_retention_ratio": 0.999999998911348,
+        "content_alignment_cosine": 0.9222336709499359,
+        "projection_balance_hmean": 0.8440143590808888
+      },
+      "equal_weight_objective": 4.342204050083541,
+      "coef_weight_objective": 3.124049699021995
+    },
+    {
+      "alpha": 0.67,
+      "train_metrics": {
+        "style_interference_reduction": 0.8910999983385044,
+        "content_retention_ratio": 0.805435111145135,
+        "residual_style_subspace_energy_ratio": 0.10890000166149569,
+        "nonstyle_content_retention_ratio": 0.9999999978756611,
+        "content_alignment_cosine": 0.91921017318964,
+        "projection_balance_hmean": 0.846104772239757
+      },
+      "equal_weight_objective": 4.352950051127202,
+      "coef_weight_objective": 3.1351074728004273
+    },
+    {
+      "alpha": 0.68,
+      "train_metrics": {
+        "style_interference_reduction": 0.8975999987645419,
+        "content_retention_ratio": 0.8037599020022841,
+        "residual_style_subspace_energy_ratio": 0.10240000123545809,
+        "nonstyle_content_retention_ratio": 0.9999999940468187,
+        "content_alignment_cosine": 0.916111096739769,
+        "projection_balance_hmean": 0.8480920312263962
+      },
+      "equal_weight_objective": 4.363163021544352,
+      "coef_weight_objective": 3.1457002276350687
+    },
+    {
+      "alpha": 0.6900000000000001,
+      "train_metrics": {
+        "style_interference_reduction": 0.9038999999586057,
+        "content_retention_ratio": 0.8021308147404265,
+        "residual_style_subspace_energy_ratio": 0.09610000004139434,
+        "nonstyle_content_retention_ratio": 0.9999999959049061,
+        "content_alignment_cosine": 0.9129358381032944,
+        "projection_balance_hmean": 0.8499800087591924
+      },
+      "equal_weight_objective": 4.372846657425031,
+      "coef_weight_objective": 3.155830914298468
+    },
+    {
+      "alpha": 0.7000000000000001,
+      "train_metrics": {
+        "style_interference_reduction": 0.9099999991328613,
+        "content_retention_ratio": 0.8005483060453438,
+        "residual_style_subspace_energy_ratio": 0.09000000086713866,
+        "nonstyle_content_retention_ratio": 0.999999996315172,
+        "content_alignment_cosine": 0.909683802165091,
+        "projection_balance_hmean": 0.8517724470004737
+      },
+      "equal_weight_objective": 4.382004549791803,
+      "coef_weight_objective": 3.1655023877818764
+    },
+    {
+      "alpha": 0.71,
+      "train_metrics": {
+        "style_interference_reduction": 0.915900000097283,
+        "content_retention_ratio": 0.7990128015932882,
+        "residual_style_subspace_energy_ratio": 0.084099999902717,
+        "nonstyle_content_retention_ratio": 0.999999997326604,
+        "content_alignment_cosine": 0.9063544906675816,
+        "projection_balance_hmean": 0.8534729279944667
+      },
+      "equal_weight_objective": 4.3906402177765065,
+      "coef_weight_objective": 3.174717435896499
+    },
+    {
+      "alpha": 0.72,
+      "train_metrics": {
+        "style_interference_reduction": 0.921599998049697,
+        "content_retention_ratio": 0.7975247355176567,
+        "residual_style_subspace_energy_ratio": 0.07840000195030307,
+        "nonstyle_content_retention_ratio": 1.0000000017431638,
+        "content_alignment_cosine": 0.9029474658891559,
+        "projection_balance_hmean": 0.85508489331366
+      },
+      "equal_weight_objective": 4.39875709256303,
+      "coef_weight_objective": 3.1834787596529193
+    },
+    {
+      "alpha": 0.73,
+      "train_metrics": {
+        "style_interference_reduction": 0.9270999985062527,
+        "content_retention_ratio": 0.7960845301118445,
+        "residual_style_subspace_energy_ratio": 0.07290000149374726,
+        "nonstyle_content_retention_ratio": 0.9999999921231254,
+        "content_alignment_cosine": 0.8994623068720102,
+        "projection_balance_hmean": 0.856611644800942
+      },
+      "equal_weight_objective": 4.406358470920427,
+      "coef_weight_objective": 3.1917889568173248
+    },
+    {
+      "alpha": 0.74,
+      "train_metrics": {
+        "style_interference_reduction": 0.9323999992153237,
+        "content_retention_ratio": 0.7946926020311506,
+        "residual_style_subspace_energy_ratio": 0.06760000078467637,
+        "nonstyle_content_retention_ratio": 0.9999999944202385,
+        "content_alignment_cosine": 0.8958986951038241,
+        "projection_balance_hmean": 0.8580563439105648
+      },
+      "equal_weight_objective": 4.413447633896425,
+      "coef_weight_objective": 3.199650587888071
+    },
+    {
+      "alpha": 0.75,
+      "train_metrics": {
+        "style_interference_reduction": 0.9375000001566675,
+        "content_retention_ratio": 0.7933493758242085,
+        "residual_style_subspace_energy_ratio": 0.0624999998433325,
+        "nonstyle_content_retention_ratio": 0.9999999922940778,
+        "content_alignment_cosine": 0.8922563241794705,
+        "projection_balance_hmean": 0.8594220274516888
+      },
+      "equal_weight_objective": 4.42002772006278,
+      "coef_weight_objective": 3.2070660992689937
+    },
+    {
+      "alpha": 0.76,
+      "train_metrics": {
+        "style_interference_reduction": 0.9423999989314832,
+        "content_retention_ratio": 0.79205522135012,
+        "residual_style_subspace_energy_ratio": 0.05760000106851681,
+        "nonstyle_content_retention_ratio": 0.9999999924581497,
+        "content_alignment_cosine": 0.8885350786149502,
+        "projection_balance_hmean": 0.8607115721705854
+      },
+      "equal_weight_objective": 4.426101862456772,
+      "coef_weight_objective": 3.214037908377873
+    },
+    {
+      "alpha": 0.77,
+      "train_metrics": {
+        "style_interference_reduction": 0.9470999991811891,
+        "content_retention_ratio": 0.7908105597746611,
+        "residual_style_subspace_energy_ratio": 0.05290000081881083,
+        "nonstyle_content_retention_ratio": 0.9999999993586917,
+        "content_alignment_cosine": 0.8847347721457481,
+        "projection_balance_hmean": 0.8619277633770154
+      },
+      "equal_weight_objective": 4.431673093018495,
+      "coef_weight_objective": 3.220568351953617
+    },
+    {
+      "alpha": 0.78,
+      "train_metrics": {
+        "style_interference_reduction": 0.9515999989388086,
+        "content_retention_ratio": 0.789615753063599,
+        "residual_style_subspace_energy_ratio": 0.048400001061191376,
+        "nonstyle_content_retention_ratio": 0.9999999927114724,
+        "content_alignment_cosine": 0.8808554243296385,
+        "projection_balance_hmean": 0.8630732279021428
+      },
+      "equal_weight_objective": 4.43674439588447,
+      "coef_weight_objective": 3.2266597064391833
+    },
+    {
+      "alpha": 0.79,
+      "train_metrics": {
+        "style_interference_reduction": 0.9558999994279218,
+        "content_retention_ratio": 0.7884711981388967,
+        "residual_style_subspace_energy_ratio": 0.04410000057207827,
+        "nonstyle_content_retention_ratio": 0.999999991874797,
+        "content_alignment_cosine": 0.8768970584496856,
+        "projection_balance_hmean": 0.8641504960655412
+      },
+      "equal_weight_objective": 4.441318743384764,
+      "coef_weight_objective": 3.2323142242743095
+    },
+    {
+      "alpha": 0.8,
+      "train_metrics": {
+        "style_interference_reduction": 0.9599999994820672,
+        "content_retention_ratio": 0.7873772462539386,
+        "residual_style_subspace_energy_ratio": 0.040000000517932795,
+        "nonstyle_content_retention_ratio": 0.9999999960199817,
+        "content_alignment_cosine": 0.8728597648441792,
+        "projection_balance_hmean": 0.8651619538259359
+      },
+      "equal_weight_objective": 4.44539895990817,
+      "coef_weight_objective": 3.2375340413759335
+    },
+    {
+      "alpha": 0.81,
+      "train_metrics": {
+        "style_interference_reduction": 0.9638999998051618,
+        "content_retention_ratio": 0.7863342531725868,
+        "residual_style_subspace_energy_ratio": 0.036100000194838194,
+        "nonstyle_content_retention_ratio": 0.9999999953082024,
+        "content_alignment_cosine": 0.8687438126653433,
+        "projection_balance_hmean": 0.8661098766525905
+      },
+      "equal_weight_objective": 4.448987937409046,
+      "coef_weight_objective": 3.2423213118726046
+    },
+    {
+      "alpha": 0.8200000000000001,
+      "train_metrics": {
+        "style_interference_reduction": 0.967599999913521,
+        "content_retention_ratio": 0.7853425481596511,
+        "residual_style_subspace_energy_ratio": 0.03240000008647902,
+        "nonstyle_content_retention_ratio": 0.9999999951426443,
+        "content_alignment_cosine": 0.8645494757220149,
+        "projection_balance_hmean": 0.8669964116811918
+      },
+      "equal_weight_objective": 4.4520884305325445,
+      "coef_weight_objective": 3.246678085302176
+    },
+    {
+      "alpha": 0.8300000000000001,
+      "train_metrics": {
+        "style_interference_reduction": 0.971100000169001,
+        "content_retention_ratio": 0.7844024847237547,
+        "residual_style_subspace_energy_ratio": 0.028899999830998953,
+        "nonstyle_content_retention_ratio": 0.9999999977304592,
+        "content_alignment_cosine": 0.860277128405869,
+        "projection_balance_hmean": 0.8678236113056116
+      },
+      "equal_weight_objective": 4.454703222503697,
+      "coef_weight_objective": 3.250606407165411
+    },
+    {
+      "alpha": 0.84,
+      "train_metrics": {
+        "style_interference_reduction": 0.9743999999687607,
+        "content_retention_ratio": 0.7835143611201798,
+        "residual_style_subspace_energy_ratio": 0.02560000003123933,
+        "nonstyle_content_retention_ratio": 0.9999999967959008,
+        "content_alignment_cosine": 0.8559272903949022,
+        "projection_balance_hmean": 0.8685933858326335
+      },
+      "equal_weight_objective": 4.456835034081138,
+      "coef_weight_objective": 3.2541082611640375
+    },
+    {
+      "alpha": 0.85,
+      "train_metrics": {
+        "style_interference_reduction": 0.9774999998155496,
+        "content_retention_ratio": 0.7826784575623005,
+        "residual_style_subspace_energy_ratio": 0.022500000184450322,
+        "nonstyle_content_retention_ratio": 0.9999999940320177,
+        "content_alignment_cosine": 0.8515005614608526,
+        "projection_balance_hmean": 0.8693075283542677
+      },
+      "equal_weight_objective": 4.458486541040537,
+      "coef_weight_objective": 3.2571855838314776
+    },
+    {
+      "alpha": 0.86,
+      "train_metrics": {
+        "style_interference_reduction": 0.9803999996182371,
+        "content_retention_ratio": 0.7818951016234981,
+        "residual_style_subspace_energy_ratio": 0.019600000381762843,
+        "nonstyle_content_retention_ratio": 0.9999999892886788,
+        "content_alignment_cosine": 0.8469975860789418,
+        "projection_balance_hmean": 0.8699677560166219
+      },
+      "equal_weight_objective": 4.459660432244215,
+      "coef_weight_objective": 3.2598402990873137
+    },
+    {
+      "alpha": 0.87,
+      "train_metrics": {
+        "style_interference_reduction": 0.9830999998938397,
+        "content_retention_ratio": 0.7811645385609511,
+        "residual_style_subspace_energy_ratio": 0.016900000106160325,
+        "nonstyle_content_retention_ratio": 0.999999999100082,
+        "content_alignment_cosine": 0.8424191437661648,
+        "projection_balance_hmean": 0.8705756319842523
+      },
+      "equal_weight_objective": 4.460359313199129,
+      "coef_weight_objective": 3.262074260306545
+    },
+    {
+      "alpha": 0.88,
+      "train_metrics": {
+        "style_interference_reduction": 0.9856000000687517,
+        "content_retention_ratio": 0.7804870344927944,
+        "residual_style_subspace_energy_ratio": 0.014399999931248277,
+        "nonstyle_content_retention_ratio": 0.99999999252518,
+        "content_alignment_cosine": 0.8377661528065801,
+        "projection_balance_hmean": 0.8711326295883641
+      },
+      "equal_weight_objective": 4.460585809550422,
+      "coef_weight_objective": 3.2638893074924153
+    },
+    {
+      "alpha": 0.89,
+      "train_metrics": {
+        "style_interference_reduction": 0.9878999998593144,
+        "content_retention_ratio": 0.7798628205809665,
+        "residual_style_subspace_energy_ratio": 0.012100000140685626,
+        "nonstyle_content_retention_ratio": 0.9999999983382135,
+        "content_alignment_cosine": 0.833039540797472,
+        "projection_balance_hmean": 0.8716400994906524
+      },
+      "equal_weight_objective": 4.460342458925933,
+      "coef_weight_objective": 3.2652872129450037
+    },
+    {
+      "alpha": 0.9,
+      "train_metrics": {
+        "style_interference_reduction": 0.9899999997760867,
+        "content_retention_ratio": 0.7792921133283558,
+        "residual_style_subspace_energy_ratio": 0.01000000022391328,
+        "nonstyle_content_retention_ratio": 0.9999999893257823,
+        "content_alignment_cosine": 0.8282404188066721,
+        "projection_balance_hmean": 0.8720992834438032
+      },
+      "equal_weight_objective": 4.459631804456786,
+      "coef_weight_objective": 3.2662697268282272
+    },
+    {
+      "alpha": 0.91,
+      "train_metrics": {
+        "style_interference_reduction": 0.9919000000379928,
+        "content_retention_ratio": 0.7787751438969013,
+        "residual_style_subspace_energy_ratio": 0.008099999962007193,
+        "nonstyle_content_retention_ratio": 0.9999999976488841,
+        "content_alignment_cosine": 0.8233699258416891,
+        "projection_balance_hmean": 0.8725113332130527
+      },
+      "equal_weight_objective": 4.458456400676512,
+      "coef_weight_objective": 3.2668385924465126
+    },
+    {
+      "alpha": 0.92,
+      "train_metrics": {
+        "style_interference_reduction": 0.9935999999878331,
+        "content_retention_ratio": 0.7783120729723408,
+        "residual_style_subspace_energy_ratio": 0.006400000012166894,
+        "nonstyle_content_retention_ratio": 0.9999999976927996,
+        "content_alignment_cosine": 0.8184293657541275,
+        "projection_balance_hmean": 0.8728772578471277
+      },
+      "equal_weight_objective": 4.456818694242061,
+      "coef_weight_objective": 3.266995460579408
+    },
+    {
+      "alpha": 0.93,
+      "train_metrics": {
+        "style_interference_reduction": 0.9950999998938865,
+        "content_retention_ratio": 0.7779030821013677,
+        "residual_style_subspace_energy_ratio": 0.0049000001061134495,
+        "nonstyle_content_retention_ratio": 0.9999999977323538,
+        "content_alignment_cosine": 0.8134200843051076,
+        "projection_balance_hmean": 0.8731979823130359
+      },
+      "equal_weight_objective": 4.454721146239638,
+      "coef_weight_objective": 3.2667419757058207
+    },
+    {
+      "alpha": 0.9400000000000001,
+      "train_metrics": {
+        "style_interference_reduction": 0.9963999999798885,
+        "content_retention_ratio": 0.7775483150554313,
+        "residual_style_subspace_energy_ratio": 0.003600000020111468,
+        "nonstyle_content_retention_ratio": 0.999999996978066,
+        "content_alignment_cosine": 0.8083435390144587,
+        "projection_balance_hmean": 0.8734743109921651
+      },
+      "equal_weight_objective": 4.452166161999898,
+      "coef_weight_objective": 3.2660797275785685
+    },
+    {
+      "alpha": 0.9500000000000001,
+      "train_metrics": {
+        "style_interference_reduction": 0.9974999999304455,
+        "content_retention_ratio": 0.7772479077126471,
+        "residual_style_subspace_energy_ratio": 0.0025000000695545093,
+        "nonstyle_content_retention_ratio": 0.9999999918886202,
+        "content_alignment_cosine": 0.8032012730836868,
+        "projection_balance_hmean": 0.8737069468293417
+      },
+      "equal_weight_objective": 4.4491561193751865,
+      "coef_weight_objective": 3.265010269366845
+    },
+    {
+      "alpha": 0.96,
+      "train_metrics": {
+        "style_interference_reduction": 0.9983999999527373,
+        "content_retention_ratio": 0.7770019655054117,
+        "residual_style_subspace_energy_ratio": 0.001600000047262682,
+        "nonstyle_content_retention_ratio": 0.9999999991069934,
+        "content_alignment_cosine": 0.7979949293658137,
+        "projection_balance_hmean": 0.873896477999778
+      },
+      "equal_weight_objective": 4.445693371883471,
+      "coef_weight_objective": 3.263535122061839
+    },
+    {
+      "alpha": 0.97,
+      "train_metrics": {
+        "style_interference_reduction": 0.9990999999667425,
+        "content_retention_ratio": 0.7768105769518325,
+        "residual_style_subspace_energy_ratio": 0.0009000000332575503,
+        "nonstyle_content_retention_ratio": 0.9999999990021209,
+        "content_alignment_cosine": 0.7927262531593442,
+        "projection_balance_hmean": 0.8740433865238763
+      },
+      "equal_weight_objective": 4.441780215570659,
+      "coef_weight_objective": 3.2616557488322444
+    },
+    {
+      "alpha": 0.98,
+      "train_metrics": {
+        "style_interference_reduction": 0.9995999999961898,
+        "content_retention_ratio": 0.7766738204214457,
+        "residual_style_subspace_energy_ratio": 0.0004000000038102713,
+        "nonstyle_content_retention_ratio": 0.9999999933638695,
+        "content_alignment_cosine": 0.787396983243525,
+        "projection_balance_hmean": 0.8741480530381068
+      },
+      "equal_weight_objective": 4.437418850059327,
+      "coef_weight_objective": 3.2593735379351734
+    },
+    {
+      "alpha": 0.99,
+      "train_metrics": {
+        "style_interference_reduction": 0.999900000001209,
+        "content_retention_ratio": 0.7765917545504499,
+        "residual_style_subspace_energy_ratio": 9.999999879101374e-05,
+        "nonstyle_content_retention_ratio": 0.9999999986829464,
+        "content_alignment_cosine": 0.7820090595632792,
+        "projection_balance_hmean": 0.8742107509211672
+      },
+      "equal_weight_objective": 4.432611563720261,
+      "coef_weight_objective": 3.256689912830365
+    },
+    {
+      "alpha": 1.0,
+      "train_metrics": {
+        "style_interference_reduction": 0.9999999999999979,
+        "content_retention_ratio": 0.7765643872321798,
+        "residual_style_subspace_energy_ratio": 2.0577186133151896e-15,
+        "nonstyle_content_retention_ratio": 0.9999999947931604,
+        "content_alignment_cosine": 0.7765643913298845,
+        "projection_balance_hmean": 0.8742316268559644
+      },
+      "equal_weight_objective": 4.427360400211185,
+      "coef_weight_objective": 3.253606126254001
+    }
+  ]
+}

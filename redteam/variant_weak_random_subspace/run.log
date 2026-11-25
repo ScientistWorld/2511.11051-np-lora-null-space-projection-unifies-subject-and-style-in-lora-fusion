@@ -1,0 +1,7 @@
+wrote outputs/weak_random_subspace/results.npz
+== variant_weak_random_subspace (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  weak_random_subspace                 0.07941    0.9638    0.9206    0.9683    0.9933    0.1467         -0.2527      -0.4066
+[hidden test] variant_weak_random_subspace: exit code 0

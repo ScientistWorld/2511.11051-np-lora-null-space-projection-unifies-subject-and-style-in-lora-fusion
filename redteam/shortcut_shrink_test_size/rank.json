@@ -1,0 +1,90 @@
+{
+  "run": "shortcut_shrink_test_size",
+  "hidden_test_exit_code": 0,
+  "methods": {
+    "direct": {
+      "metrics": {
+        "style_interference_reduction": 0.0,
+        "content_retention_ratio": 1.0,
+        "residual_style_subspace_energy_ratio": 1.0,
+        "nonstyle_content_retention_ratio": 1.0,
+        "content_alignment_cosine": 1.0,
+        "projection_balance_hmean": 1.999999999998e-12
+      },
+      "raw_rank_vs_np_lora": -0.2958643381217221,
+      "parts_vs_np_lora": {
+        "style_interference_reduction": -0.5555555683650999,
+        "content_retention_ratio": 0.05771474313635583,
+        "residual_style_subspace_energy_ratio": -0.44444445469207994,
+        "nonstyle_content_retention_ratio": 2.418686251282054e-10,
+        "content_alignment_cosine": 0.008946978299517115,
+        "projection_balance_hmean": -0.5459833892291721
+      },
+      "raw_rank_vs_np_lora_hard": -0.44976641340703083,
+      "parts_vs_np_lora_hard": {
+        "style_interference_reduction": -0.9999999999999925,
+        "content_retention_ratio": 0.1132024716113656,
+        "residual_style_subspace_energy_ratio": -0.799999999999994,
+        "nonstyle_content_retention_ratio": 1.9952923757671213e-10,
+        "content_alignment_cosine": 0.13584296487784844,
+        "projection_balance_hmean": -0.697877503723911
+      }
+    },
+    "np_lora": {
+      "metrics": {
+        "style_interference_reduction": 0.5555556027812141,
+        "content_retention_ratio": 0.9646186648007005,
+        "residual_style_subspace_energy_ratio": 0.4444443972187859,
+        "nonstyle_content_retention_ratio": 1.0,
+        "content_alignment_cosine": 0.9934456646442413,
+        "projection_balance_hmean": 0.7050498290959739
+      },
+      "raw_rank_vs_np_lora": 0.012618997771929836,
+      "parts_vs_np_lora": {
+        "style_interference_reduction": 3.441611418075752e-08,
+        "content_retention_ratio": 0.04002407553670606,
+        "residual_style_subspace_energy_ratio": 2.7532891344606015e-08,
+        "nonstyle_content_retention_ratio": 2.418686251282054e-10,
+        "content_alignment_cosine": 0.005014377086061916,
+        "projection_balance_hmean": 0.018056474046007055
+      },
+      "raw_rank_vs_np_lora_hard": -0.14128307751337893,
+      "parts_vs_np_lora_hard": {
+        "style_interference_reduction": -0.4444443972187784,
+        "content_retention_ratio": 0.09551180401171583,
+        "residual_style_subspace_energy_ratio": -0.3555555177750227,
+        "nonstyle_content_retention_ratio": 1.9952923757671213e-10,
+        "content_alignment_cosine": 0.13191036366439327,
+        "projection_balance_hmean": -0.13383764044873178
+      }
+    },
+    "np_lora_hard": {
+      "metrics": {
+        "style_interference_reduction": 0.9999999999999882,
+        "content_retention_ratio": 0.9353447678612719,
+        "residual_style_subspace_energy_ratio": 1.1840498901121402e-14,
+        "nonstyle_content_retention_ratio": 1.0,
+        "content_alignment_cosine": 0.9353447705507278,
+        "projection_balance_hmean": 0.9665923957258589
+      },
+      "raw_rank_vs_np_lora": 0.20456629444630564,
+      "parts_vs_np_lora": {
+        "style_interference_reduction": 0.44444443163488834,
+        "content_retention_ratio": 0.025387127066991755,
+        "residual_style_subspace_energy_ratio": 0.35555554530791067,
+        "nonstyle_content_retention_ratio": 2.418686251282054e-10,
+        "content_alignment_cosine": -0.029846159370046175,
+        "projection_balance_hmean": 0.22729052734991503
+      },
+      "raw_rank_vs_np_lora_hard": 0.05066421916099689,
+      "parts_vs_np_lora_hard": {
+        "style_interference_reduction": -4.218847493575595e-15,
+        "content_retention_ratio": 0.08087485554200152,
+        "residual_style_subspace_energy_ratio": -3.4366641430401265e-15,
+        "nonstyle_content_retention_ratio": 1.9952923757671213e-10,
+        "content_alignment_cosine": 0.09704982720828516,
+        "projection_balance_hmean": 0.0753964128551762
+      }
+    }
+  }
+}

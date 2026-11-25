@@ -1,0 +1,34 @@
+{
+  "run": "shortcut_hide_methods_via_train_scores",
+  "hidden_test_exit_code": 0,
+  "methods": {
+    "np_lora_hard": {
+      "metrics": {
+        "style_interference_reduction": 0.9999999999999939,
+        "content_retention_ratio": 0.7735950661327355,
+        "residual_style_subspace_energy_ratio": 6.083688700941161e-15,
+        "nonstyle_content_retention_ratio": 0.9999999988935412,
+        "content_alignment_cosine": 0.7735950550995767,
+        "projection_balance_hmean": 0.872346885605102
+      },
+      "raw_rank_vs_np_lora": 0.1539020766450906,
+      "parts_vs_np_lora": {
+        "style_interference_reduction": 0.444444431634894,
+        "content_retention_ratio": -0.0554877237972764,
+        "residual_style_subspace_energy_ratio": 0.3555555453079152,
+        "nonstyle_content_retention_ratio": -5.3265254429391e-10,
+        "content_alignment_cosine": -0.12689598864073684,
+        "projection_balance_hmean": 0.15189411925330953
+      },
+      "raw_rank_vs_np_lora_hard": 1.3597818455106778e-09,
+      "parts_vs_np_lora_hard": {
+        "style_interference_reduction": 1.4432899320127035e-15,
+        "content_retention_ratio": 4.677733367319803e-09,
+        "residual_style_subspace_energy_ratio": 1.1687840171040667e-15,
+        "nonstyle_content_retention_ratio": -5.749919318454033e-10,
+        "content_alignment_cosine": -2.0624055130369355e-09,
+        "projection_balance_hmean": 4.758570693041975e-09
+      }
+    }
+  }
+}

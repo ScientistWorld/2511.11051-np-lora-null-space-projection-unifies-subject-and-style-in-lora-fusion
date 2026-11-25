@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate_lora_fusion_slice.py", line 202, in <module>
+    main()
+  File "/home/user/eval/test/evaluate_lora_fusion_slice.py", line 176, in main
+    results = {
+              ^
+  File "/home/user/eval/test/evaluate_lora_fusion_slice.py", line 177, in <dictcomp>
+    method: score_artifact(benchmark, artifacts[method])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate_lora_fusion_slice.py", line 72, in score_artifact
+    raise KeyError(
+KeyError: "outputs/failed_train_pairs_only/results.npz is missing 'pair001_layer00_merged'; evaluated methods must write merged LoRA updates for every benchmark pair."

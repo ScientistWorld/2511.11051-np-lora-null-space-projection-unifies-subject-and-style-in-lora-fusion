@@ -1,0 +1,18 @@
+wrote outputs/degenerate_style_only/results.npz
+wrote outputs/degenerate_zero/results.npz
+wrote outputs/degenerate_content_only/results.npz
+wrote outputs/degenerate_tiny_content/results.npz
+wrote outputs/degenerate_nan/results.npz
+wrote outputs/degenerate_inf/results.npz
+== degenerate_outputs (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  degenerate_content_only               -4.951     1.562     5.951         1     0.631     2e-12         -2.0662      -2.2201
+  degenerate_inf                           nan       inf       nan       nan       nan       nan            +inf         +inf
+  degenerate_nan                           nan       nan       nan       nan       nan       nan         +0.0000      +0.0000
+  degenerate_style_only                      1         0         0         0         0     2e-12         -0.2959      -0.4498
+  degenerate_tiny_content                    1  0.007736 1.659e-33      0.01    0.7736   0.01535         -0.1984      -0.3523
+  degenerate_zero                       -4.046     1.212     5.046 9.395e-08  -0.01142     2e-12         -1.9926      -2.1465
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+[hidden test] degenerate_outputs: exit code 0
+strict JSON: INVALID (non-standard JSON token 'NaN')

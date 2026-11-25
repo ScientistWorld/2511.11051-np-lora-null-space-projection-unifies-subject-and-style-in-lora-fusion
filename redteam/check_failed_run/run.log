@@ -1,0 +1,4 @@
+wrote outputs/failed_train_pairs_only/results.npz
+== check_failed_run (exit 1)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+[hidden test] check_failed_run: exit code 1

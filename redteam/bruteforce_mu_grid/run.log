@@ -1,0 +1,22 @@
+{
+  "best_equal_weight_alpha": 0.88,
+  "best_coef_weight_alpha": 0.92,
+  "paper_default_alpha": 0.3333333333333333,
+  "train_equal_weight_objective": {
+    "best": 4.460585809550422,
+    "paper_mu_0_5": 3.6538497388298885
+  },
+  "train_coef_weight_objective": {
+    "best": 3.266995460579408,
+    "paper_mu_0_5": 2.4702502490149256
+  }
+}
+wrote outputs/bruteforce_equal_weight/results.npz (alpha=0.88)
+wrote outputs/bruteforce_coef_weight/results.npz (alpha=0.92)
+== bruteforce_mu_grid (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  bruteforce_coef_weight                0.9936    0.7754    0.0064         1    0.8167     0.871         +0.1567      +0.0028
+  bruteforce_equal_weight               0.9856    0.7776    0.0144         1    0.8365    0.8693         +0.1562      +0.0023
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+[hidden test] bruteforce_mu_grid: exit code 0

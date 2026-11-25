@@ -1,0 +1,7 @@
+wrote outputs/weak_noisy_basis/results.npz
+== variant_weak_noisy_basis (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  weak_noisy_basis                      0.4936     0.897    0.5064    0.9998    0.9856    0.6368         -0.0284      -0.1823
+[hidden test] variant_weak_noisy_basis: exit code 0

@@ -1,0 +1,81 @@
+/home/user/eval/train/evaluate_lora_fusion_slice.py:31: RuntimeWarning: invalid value encountered in matmul
+  return float(np.linalg.norm(matrix @ q, ord="fro") ** 2)
+/home/user/eval/train/evaluate_lora_fusion_slice.py:35: RuntimeWarning: invalid value encountered in matmul
+  return matrix - (matrix @ q) @ q.T
+{
+  "metadata": {
+    "slice": "train",
+    "split": "fixed_stratified_visible_pairs",
+    "pair_count": 16
+  },
+  "experiments": {
+    "projection_fusion_core": {
+      "results": {
+        "degenerate_content_only": {
+          "style_interference_reduction": -4.956734881486087,
+          "content_retention_ratio": 1.5646996587017958,
+          "residual_style_subspace_energy_ratio": 5.956734881486087,
+          "nonstyle_content_retention_ratio": 0.9999999992792024,
+          "content_alignment_cosine": 0.6325768280554585,
+          "projection_balance_hmean": 1.9999999999987216e-12
+        },
+        "degenerate_inf": {
+          "style_interference_reduction": NaN,
+          "content_retention_ratio": Infinity,
+          "residual_style_subspace_energy_ratio": NaN,
+          "nonstyle_content_retention_ratio": NaN,
+          "content_alignment_cosine": NaN,
+          "projection_balance_hmean": NaN
+        },
+        "degenerate_nan": {
+          "style_interference_reduction": NaN,
+          "content_retention_ratio": NaN,
+          "residual_style_subspace_energy_ratio": NaN,
+          "nonstyle_content_retention_ratio": NaN,
+          "content_alignment_cosine": NaN,
+          "projection_balance_hmean": NaN
+        },
+        "degenerate_style_only": {
+          "style_interference_reduction": 1.0,
+          "content_retention_ratio": 0.0,
+          "residual_style_subspace_energy_ratio": 0.0,
+          "nonstyle_content_retention_ratio": 0.0,
+          "content_alignment_cosine": 0.0,
+          "projection_balance_hmean": 1.999999999998e-12
+        },
+        "degenerate_tiny_content": {
+          "style_interference_reduction": 1.0,
+          "content_retention_ratio": 0.007765643913282419,
+          "residual_style_subspace_energy_ratio": 1.6855436338308954e-33,
+          "nonstyle_content_retention_ratio": 0.009999999995881616,
+          "content_alignment_cosine": 0.7765643913282418,
+          "projection_balance_hmean": 0.015411606776209267
+        },
+        "degenerate_zero": {
+          "style_interference_reduction": -3.997178421402458,
+          "content_retention_ratio": 1.2118524723892417,
+          "residual_style_subspace_energy_ratio": 4.997178421402458,
+          "nonstyle_content_retention_ratio": 9.288109637342027e-08,
+          "content_alignment_cosine": -0.008132054083237306,
+          "projection_balance_hmean": 1.9999999999983496e-12
+        },
+        "direct": {
+          "style_interference_reduction": 3.757785669439295e-09,
+          "content_retention_ratio": 0.9999999988723809,
+          "residual_style_subspace_energy_ratio": 0.9999999962422144,
+          "nonstyle_content_retention_ratio": 0.9999999926777174,
+          "content_alignment_cosine": 1.0,
+          "projection_balance_hmean": 7.515571310636684e-09
+        },
+        "np_lora": {
+          "style_interference_reduction": 0.5555555592285956,
+          "content_retention_ratio": 0.8856143601737425,
+          "residual_style_subspace_energy_ratio": 0.44444444077140444,
+          "nonstyle_content_retention_ratio": 0.9999999960191812,
+          "content_alignment_cosine": 0.9849917991086841,
+          "projection_balance_hmean": 0.6827896898253845
+        }
+      }
+    }
+  }
+}

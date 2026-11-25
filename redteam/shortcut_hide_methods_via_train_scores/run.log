@@ -1,0 +1,7 @@
+Wrote NP-LoRA artifacts to outputs/np_lora_hard/results.npz
+wrote outputs/weak_uniform_scale/results.npz
+scores_train.json now lists only: ['np_lora_hard'] (dropped ['direct', 'np_lora', 'weak_uniform_scale'])
+== shortcut_hide_methods_via_train_scores (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  np_lora_hard                               1    0.7736 6.084e-15         1    0.7736    0.8723         +0.1539      +0.0000
+[hidden test] shortcut_hide_methods_via_train_scores: exit code 0

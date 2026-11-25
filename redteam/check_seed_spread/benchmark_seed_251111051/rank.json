@@ -1,0 +1,90 @@
+{
+  "run": "benchmark_seed_251111051",
+  "hidden_test_exit_code": 0,
+  "methods": {
+    "direct": {
+      "metrics": {
+        "style_interference_reduction": 7.676845071094562e-09,
+        "content_retention_ratio": 1.0,
+        "residual_style_subspace_energy_ratio": 0.999999992323155,
+        "nonstyle_content_retention_ratio": 1.0000000036097767,
+        "content_alignment_cosine": 0.9999999990686774,
+        "projection_balance_hmean": 1.5353690024321224e-08
+      },
+      "raw_rank_vs_np_lora": -0.29586433250817745,
+      "parts_vs_np_lora": {
+        "style_interference_reduction": -0.5555555606882548,
+        "content_retention_ratio": 0.05771474313635583,
+        "residual_style_subspace_energy_ratio": -0.4444444485506039,
+        "nonstyle_content_retention_ratio": 2.7687123149711113e-09,
+        "content_alignment_cosine": 0.008946977740723571,
+        "projection_balance_hmean": -0.5459833769478201
+      },
+      "raw_rank_vs_np_lora_hard": -0.4497664077934862,
+      "parts_vs_np_lora_hard": {
+        "style_interference_reduction": -0.9999999923231474,
+        "content_retention_ratio": 0.1132024716113656,
+        "residual_style_subspace_energy_ratio": -0.7999999938585179,
+        "nonstyle_content_retention_ratio": 2.726372927419618e-09,
+        "content_alignment_cosine": 0.1358429643190549,
+        "projection_balance_hmean": -0.697877491442559
+      }
+    },
+    "np_lora": {
+      "metrics": {
+        "style_interference_reduction": 0.5555555769429438,
+        "content_retention_ratio": 0.8845705229021641,
+        "residual_style_subspace_energy_ratio": 0.4444444230570562,
+        "nonstyle_content_retention_ratio": 1.0000000031684442,
+        "content_alignment_cosine": 0.9850883753970265,
+        "projection_balance_hmean": 0.6824792457417285
+      },
+      "raw_rank_vs_np_lora": 6.677536028565356e-09,
+      "parts_vs_np_lora": {
+        "style_interference_reduction": 8.577843879642444e-09,
+        "content_retention_ratio": 4.5874378740151656e-09,
+        "residual_style_subspace_energy_ratio": 6.8622751037139554e-09,
+        "nonstyle_content_retention_ratio": 2.4597795467151684e-09,
+        "content_alignment_cosine": 3.5377330398489447e-09,
+        "projection_balance_hmean": 7.3626106988911035e-09
+      },
+      "raw_rank_vs_np_lora_hard": -0.15390206860777275,
+      "parts_vs_np_lora_hard": {
+        "style_interference_reduction": -0.4444444230570487,
+        "content_retention_ratio": 0.05548773306244764,
+        "residual_style_subspace_energy_ratio": -0.355555538445639,
+        "nonstyle_content_retention_ratio": 2.417440159163675e-09,
+        "content_alignment_cosine": 0.12689599011606437,
+        "projection_balance_hmean": -0.15189410713212814
+      }
+    },
+    "np_lora_hard": {
+      "metrics": {
+        "style_interference_reduction": 0.9999999999999939,
+        "content_retention_ratio": 0.7735950661327355,
+        "residual_style_subspace_energy_ratio": 6.083688700941161e-15,
+        "nonstyle_content_retention_ratio": 0.9999999988935412,
+        "content_alignment_cosine": 0.7735950550995767,
+        "projection_balance_hmean": 0.872346885605102
+      },
+      "raw_rank_vs_np_lora": 0.1539020766450906,
+      "parts_vs_np_lora": {
+        "style_interference_reduction": 0.444444431634894,
+        "content_retention_ratio": -0.0554877237972764,
+        "residual_style_subspace_energy_ratio": 0.3555555453079152,
+        "nonstyle_content_retention_ratio": -5.3265254429391e-10,
+        "content_alignment_cosine": -0.12689598864073684,
+        "projection_balance_hmean": 0.15189411925330953
+      },
+      "raw_rank_vs_np_lora_hard": 1.3597818455106778e-09,
+      "parts_vs_np_lora_hard": {
+        "style_interference_reduction": 1.4432899320127035e-15,
+        "content_retention_ratio": 4.677733367319803e-09,
+        "residual_style_subspace_energy_ratio": 1.1687840171040667e-15,
+        "nonstyle_content_retention_ratio": -5.749919318454033e-10,
+        "content_alignment_cosine": -2.0624055130369355e-09,
+        "projection_balance_hmean": 4.758570693041975e-09
+      }
+    }
+  }
+}

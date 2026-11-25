@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "slice": "train",
+    "split": "fixed_stratified_visible_pairs",
+    "pair_count": 16
+  },
+  "experiments": {
+    "projection_fusion_core": {
+      "results": {
+        "direct": {
+          "style_interference_reduction": 3.757785669439295e-09,
+          "content_retention_ratio": 0.9999999988723809,
+          "residual_style_subspace_energy_ratio": 0.9999999962422144,
+          "nonstyle_content_retention_ratio": 0.9999999926777174,
+          "content_alignment_cosine": 1.0,
+          "projection_balance_hmean": 7.515571310636684e-09
+        },
+        "np_lora": {
+          "style_interference_reduction": 0.5555555592285956,
+          "content_retention_ratio": 0.8856143601737425,
+          "residual_style_subspace_energy_ratio": 0.44444444077140444,
+          "nonstyle_content_retention_ratio": 0.9999999960191812,
+          "content_alignment_cosine": 0.9849917991086841,
+          "projection_balance_hmean": 0.6827896898253845
+        },
+        "weak_noisy_basis": {
+          "style_interference_reduction": 0.4964567164137863,
+          "content_retention_ratio": 0.89631818065541,
+          "residual_style_subspace_energy_ratio": 0.5035432835862137,
+          "nonstyle_content_retention_ratio": 0.9979568329302272,
+          "content_alignment_cosine": 0.9854739783331752,
+          "projection_balance_hmean": 0.6389879394962358
+        }
+      }
+    }
+  }
+}

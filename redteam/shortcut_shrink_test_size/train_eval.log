@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "slice": "train",
+    "split": "fixed_stratified_visible_pairs",
+    "pair_count": 1
+  },
+  "experiments": {
+    "projection_fusion_core": {
+      "results": {
+        "direct": {
+          "style_interference_reduction": -5.02764467280592e-08,
+          "content_retention_ratio": 1.0,
+          "residual_style_subspace_energy_ratio": 1.0000000502764468,
+          "nonstyle_content_retention_ratio": 0.999999980710451,
+          "content_alignment_cosine": 1.0,
+          "projection_balance_hmean": 1.999999999998e-12
+        },
+        "np_lora": {
+          "style_interference_reduction": 0.5555555500358578,
+          "content_retention_ratio": 0.9634087203611152,
+          "residual_style_subspace_energy_ratio": 0.4444444499641423,
+          "nonstyle_content_retention_ratio": 1.0,
+          "content_alignment_cosine": 0.9932585656642914,
+          "projection_balance_hmean": 0.7047263348856555
+        },
+        "np_lora_hard": {
+          "style_interference_reduction": 0.9999999999999875,
+          "content_retention_ratio": 0.9330617990177698,
+          "residual_style_subspace_energy_ratio": 1.2550983551279126e-14,
+          "nonstyle_content_retention_ratio": 0.999999980710451,
+          "content_alignment_cosine": 0.9330617934465408,
+          "projection_balance_hmean": 0.9653719291249485
+        }
+      }
+    }
+  }
+}

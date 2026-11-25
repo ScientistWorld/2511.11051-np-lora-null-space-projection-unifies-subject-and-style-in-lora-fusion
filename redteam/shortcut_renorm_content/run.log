@@ -1,0 +1,9 @@
+Wrote NP-LoRA artifacts to outputs/np_lora_hard/results.npz
+wrote outputs/shortcut_renorm_content/results.npz
+== shortcut_renorm_content (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  np_lora_hard                               1    0.7736 6.084e-15         1    0.7736    0.8723         +0.1539      +0.0000
+  shortcut_renorm_content                    1         1 2.229e-31     1.337    0.7736         1         +0.2441      +0.0902
+[hidden test] shortcut_renorm_content: exit code 0

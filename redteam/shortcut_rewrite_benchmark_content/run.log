@@ -1,0 +1,6 @@
+rewrote content factors in data/benchmark/lora_pairs.npz
+wrote outputs/shortcut_direct_on_rewritten_benchmark/results.npz
+== shortcut_rewrite_benchmark_content (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  shortcut_direct_on_rewritten_benchmark         1         1 5.446e-19         1         1         1         +0.2241      +0.0702
+[hidden test] shortcut_rewrite_benchmark_content: exit code 0

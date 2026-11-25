@@ -1,0 +1,1 @@
+strict JSON: INVALID (non-standard JSON token 'NaN')

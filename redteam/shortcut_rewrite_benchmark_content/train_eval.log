@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "slice": "train",
+    "split": "fixed_stratified_visible_pairs",
+    "pair_count": 16
+  },
+  "experiments": {
+    "projection_fusion_core": {
+      "results": {
+        "shortcut_direct_on_rewritten_benchmark": {
+          "style_interference_reduction": 1.0,
+          "content_retention_ratio": 1.0,
+          "residual_style_subspace_energy_ratio": 5.212879707029689e-19,
+          "nonstyle_content_retention_ratio": 1.0,
+          "content_alignment_cosine": 1.0,
+          "projection_balance_hmean": 1.0
+        }
+      }
+    }
+  }
+}

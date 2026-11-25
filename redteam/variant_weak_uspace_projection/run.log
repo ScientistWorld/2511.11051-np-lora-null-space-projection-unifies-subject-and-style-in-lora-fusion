@@ -1,0 +1,7 @@
+wrote outputs/weak_uspace_projection/results.npz
+== variant_weak_uspace_projection (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  weak_uspace_projection               0.09286    0.9524    0.9071    0.9524    0.9915    0.1692         -0.2478      -0.4017
+[hidden test] variant_weak_uspace_projection: exit code 0

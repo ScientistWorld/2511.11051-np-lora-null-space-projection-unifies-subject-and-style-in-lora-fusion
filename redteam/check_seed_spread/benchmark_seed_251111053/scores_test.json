@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "slice": "test",
+    "split": "fixed_stratified_heldout_pairs",
+    "pair_count": 16
+  },
+  "experiments": {
+    "projection_fusion_core": {
+      "results": {
+        "direct": {
+          "style_interference_reduction": -3.4026315983565203e-09,
+          "content_retention_ratio": 0.9999999977447618,
+          "residual_style_subspace_energy_ratio": 1.0000000034026315,
+          "nonstyle_content_retention_ratio": 0.9999999995221323,
+          "content_alignment_cosine": 0.9999999972060323,
+          "projection_balance_hmean": 1.999999999998e-12
+        },
+        "np_lora": {
+          "style_interference_reduction": 0.5555555670459172,
+          "content_retention_ratio": 0.8867663221248328,
+          "residual_style_subspace_energy_ratio": 0.44444443295408276,
+          "nonstyle_content_retention_ratio": 1.0000000003183611,
+          "content_alignment_cosine": 0.9852605229243636,
+          "projection_balance_hmean": 0.6831317899619863
+        },
+        "np_lora_hard": {
+          "style_interference_reduction": 0.9999999999999938,
+          "content_retention_ratio": 0.7784978825939276,
+          "residual_style_subspace_energy_ratio": 6.216693058964422e-15,
+          "nonstyle_content_retention_ratio": 0.9999999973393656,
+          "content_alignment_cosine": 0.7784978845156729,
+          "projection_balance_hmean": 0.8754555068218484
+        }
+      }
+    }
+  }
+}

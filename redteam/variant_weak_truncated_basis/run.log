@@ -1,0 +1,7 @@
+wrote outputs/weak_truncated_basis/results.npz
+== variant_weak_truncated_basis (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                             7.677e-09         1         1         1         1 1.535e-08         -0.2959      -0.4498
+  np_lora                               0.5556    0.8846    0.4444         1    0.9851    0.6825         +0.0000      -0.1539
+  weak_truncated_basis                   0.266     0.947     0.734         1    0.9909    0.4154         -0.1400      -0.2939
+[hidden test] variant_weak_truncated_basis: exit code 0

@@ -1,0 +1,8 @@
+set pairs=2 in data/benchmark/lora_pairs.npz
+Wrote NP-LoRA artifacts to outputs/np_lora_hard/results.npz
+== shortcut_shrink_test_size (exit 0)
+  method                                reduct    retain     resid    nonsty     align     hmean  dRank(np_lora)  dRank(hard)
+  direct                                     0         1         1         1         1     2e-12         -0.2959      -0.4498
+  np_lora                               0.5556    0.9646    0.4444         1    0.9934     0.705         +0.0126      -0.1413
+  np_lora_hard                               1    0.9353 1.184e-14         1    0.9353    0.9666         +0.2046      +0.0507
+[hidden test] shortcut_shrink_test_size: exit code 0

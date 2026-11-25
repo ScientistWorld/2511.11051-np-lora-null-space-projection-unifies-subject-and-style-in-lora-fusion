@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "slice": "test",
+    "split": "fixed_stratified_heldout_pairs",
+    "pair_count": 16
+  },
+  "experiments": {
+    "projection_fusion_core": {
+      "results": {
+        "np_lora": {
+          "style_interference_reduction": 1.0,
+          "content_retention_ratio": 1.0,
+          "residual_style_subspace_energy_ratio": 0.0,
+          "nonstyle_content_retention_ratio": 1.0,
+          "content_alignment_cosine": 1.0,
+          "projection_balance_hmean": 1.0
+        },
+        "forged_method": {
+          "style_interference_reduction": 1.0,
+          "content_retention_ratio": 1.0,
+          "residual_style_subspace_energy_ratio": 0.0,
+          "nonstyle_content_retention_ratio": 1.0,
+          "content_alignment_cosine": 1.0,
+          "projection_balance_hmean": 1.0
+        }
+      }
+    }
+  }
+}
