@@ -16,9 +16,9 @@ adapters on one backbone do. Each concept also has a true output change ``H s`` 
 an adapter for it should produce.
 
 For each concept the builder trains a rank-8 LoRA ``B A`` from a few samples with Adam,
-starting from the usual LoRA init (A small random, B zero) and with prior-preservation
-samples (ordinary prompts whose target change is zero). Content adapters get 16 shots,
-style adapters 8.
+starting from the usual LoRA init (A small random, B zero), without prior preservation
+(the common default for DreamBooth / StyleDrop LoRAs; prior_weight > 0 turns it on).
+Content adapters get 16 shots, style adapters 8.
 
 Exports
 -------
@@ -65,7 +65,7 @@ class Config:
     content_shots: int = 16
     style_shots: int = 8
     prior_shots: int = 16
-    prior_weight: float = 1.0
+    prior_weight: float = 0.0       # no prior preservation (diffusers DreamBooth/StyleDrop LoRA default)
     target_noise: float = 0.05      # label-noise energy as a fraction of target energy
     steps: int = 1000
     lr: float = 3e-3

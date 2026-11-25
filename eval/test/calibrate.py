@@ -73,7 +73,8 @@ def main() -> None:
         "content_dominant": replace(base, content_energy=(1.5, 3.0)),
         "low_overlap": replace(base, overlap=(0.05, 0.4)),
         "high_overlap": replace(base, overlap=(0.7, 0.95)),
-        "more_shots": replace(base, content_shots=48, style_shots=32, prior_shots=48),
+        "with_prior_preservation": replace(base, prior_weight=1.0),
+        "more_shots": replace(base, content_shots=32, style_shots=16),
     }
     report = {}
     for name, cfg in configs.items():
@@ -86,8 +87,8 @@ def main() -> None:
         print(f"[{name}] oracle per-pair alpha s_harm={r['oracle_per_pair_alpha_s_harm']:.4f}; "
               f"adapters alone: content {r['content_lora_alone_content_similarity']:.3f}, "
               f"style {r['style_lora_alone_style_similarity']:.3f}; train residual {r['lora_train_residual']:.3f}")
-        print(f"[{name}] best alpha share: {json.dumps(r['best_alpha_share'])}")
-    (HERE / "calibration.json").write_text(json.dumps(report, indent=2) + "\n")
+        print(f"[{name}] best alpha share: {json.dumps(r['best_alpha_share'])}", flush=True)
+        (HERE / "calibration.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":
