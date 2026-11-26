@@ -9,34 +9,34 @@
     "functional_lora_fusion": {
       "results": {
         "direct": {
-          "content_similarity": 0.5982268699845958,
-          "style_similarity": 0.500439636859724,
-          "s_harm": 0.5361059412343833
+          "content_similarity": 0.827877625022156,
+          "style_similarity": 0.8111339284571908,
+          "s_harm": 0.8175565974268226
         },
         "np_lora": {
-          "content_similarity": 0.5854470490002751,
-          "style_similarity": 0.5146118250965115,
-          "s_harm": 0.5391598154171992
+          "content_similarity": 0.8259422418508165,
+          "style_similarity": 0.820269674099035,
+          "s_harm": 0.8211954756312462
         },
         "np_lora_hard": {
-          "content_similarity": 0.5416838065811389,
-          "style_similarity": 0.5285646435558704,
-          "s_harm": 0.5265737276006998
+          "content_similarity": 0.7924063881664292,
+          "style_similarity": 0.8066764850123191,
+          "s_harm": 0.7969559198974496
         },
         "np_lora_mu_0_1": {
-          "content_similarity": 0.5953279848113636,
-          "style_similarity": 0.5047033636516188,
-          "s_harm": 0.5374957298040989
+          "content_similarity": 0.828137485715531,
+          "style_similarity": 0.8146242122702998,
+          "s_harm": 0.8194682261383938
         },
         "np_lora_mu_1": {
-          "content_similarity": 0.5767909752945762,
-          "style_similarity": 0.5200419371248031,
-          "s_harm": 0.5384549973396313
+          "content_similarity": 0.821638257787304,
+          "style_similarity": 0.8208594373785831,
+          "s_harm": 0.8192632217358695
         },
         "np_lora_mu_10": {
-          "content_similarity": 0.5490635222837505,
-          "style_similarity": 0.5279290506527466,
-          "s_harm": 0.5298479447169786
+          "content_similarity": 0.7996684578503213,
+          "style_similarity": 0.810913771959995,
+          "s_harm": 0.8028596713171771
         }
       }
     }
