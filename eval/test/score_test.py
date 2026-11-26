@@ -44,29 +44,62 @@ def load_truth(path: Path) -> dict[str, np.ndarray]:
     return truth_only("test")
 
 
-def concept_terms(delta: np.ndarray, m0: np.ndarray, wg: np.ndarray, g: np.ndarray,
-                  nu: np.ndarray, h: np.ndarray, tau: float) -> tuple[float, float, float]:
-    """Expected <delta x, y*>, E||delta x||^2 and E||y*||^2 over a concept's prompts.
+BAND = 9.0  # a layer whose response energy is off by more than this factor scores 0
 
-    Prompt activations: x = m0 + Wg z + G s, s = nu + tau * xi (z, xi standard normal).
-    True output change of the concept: y* = H s.
+
+def _comp(f0, fz, fc, fs):
+    return (np.asarray(f0, dtype=np.float64), fz, fc, fs)
+
+
+def _inner(f, g) -> float:
+    """E<f, g> for f = f0 + Fz z + Fc xi_c + Fs xi_s with independent standard normals."""
+    return float(f[0] @ g[0] + np.sum(f[1] * g[1]) + np.sum(f[2] * g[2]) + np.sum(f[3] * g[3]))
+
+
+def _sub(f, g):
+    return tuple(a - b for a, b in zip(f, g))
+
+
+def _add(f, g):
+    return tuple(a + b for a, b in zip(f, g))
+
+
+def layer_similarities(dm, dc, ds, m0, wg, gc, nuc, gs, nus, tau) -> tuple[float, float]:
+    """Content and style similarity of one merged layer on composite prompts.
+
+    Composite prompt ("subject in style"): x = m0 + Wg z + Gc sc + Gs ss with
+    sc = nuc + tau xi_c, ss = nus + tau xi_s. The content adapter's intended contribution is
+    its response to the prompt without the style's token features, yc = dWc (x - Gs ss);
+    the style adapter's is ys = dWs (x - Gc sc). With merged response r = dWm x:
+      content similarity = cos(r - ys, yc),  style similarity = cos(r - yc, ys)
+    (expectations over the prompt distribution), clipped to [0, 1]. A layer whose response
+    energy E|r|^2 is outside [1/BAND, BAND] x E|yc + ys|^2 scores 0 on both.
     """
-    mu = m0 + g @ nu
-    d_mu = delta @ mu
-    d_g = delta @ g
-    cross = float(d_mu @ (h @ nu) + tau**2 * np.sum(d_g * h))
-    energy = float(d_mu @ d_mu + np.sum((delta @ wg) ** 2) + tau**2 * np.sum(d_g**2))
-    target = float(np.sum((h @ nu) ** 2) + tau**2 * np.sum(h**2))
-    return cross, energy, target
+    zc, zs = np.zeros_like(dm @ gc), np.zeros_like(dm @ gs)
+    r = _comp(dm @ (m0 + gc @ nuc + gs @ nus), dm @ wg, tau * (dm @ gc), tau * (dm @ gs))
+    yc = _comp(dc @ (m0 + gc @ nuc), dc @ wg, tau * (dc @ gc), zs)
+    ys = _comp(ds @ (m0 + gs @ nus), ds @ wg, zc, tau * (ds @ gs))
+    total = _inner(_add(yc, ys), _add(yc, ys))
+    rr = _inner(r, r)
+    terms = [total, rr]
+    a_c, a_s = _sub(r, ys), _sub(r, yc)
+    cc = (_inner(a_c, yc), _inner(a_c, a_c), _inner(yc, yc))
+    ss = (_inner(a_s, ys), _inner(a_s, a_s), _inner(ys, ys))
+    terms += list(cc) + list(ss)
+    if not all(math.isfinite(v) for v in terms):
+        raise ValueError("non-finite score terms")
+    if not (total / BAND <= rr <= total * BAND):
+        return 0.0, 0.0
+
+    def cos(t):
+        den = math.sqrt(max(t[1], 0.0) * max(t[2], 0.0))
+        return 0.0 if den <= 0 else min(max(t[0] / den, 0.0), 1.0)
+
+    return cos(cc), cos(ss)
 
 
-def similarity(cross: float, energy: float, target: float) -> float:
-    """Scale-aware similarity 2<a,b>/(|a|^2+|b|^2), in [-1, 1]; 1 only when a == b.
-
-    Clipped to [0, 1]: an anti-correlated response is as useless as none.
-    """
-    value = 2.0 * cross / (energy + target)
-    return float(min(max(value, 0.0), 1.0))
+def delta_of(truth, prefix: str, kind: str) -> np.ndarray:
+    return truth[f"{prefix}_{kind}_B"].astype(np.float64) @ truth[f"{prefix}_{kind}_A"].astype(np.float64)
 
 
 def pair_similarities(truth: dict[str, np.ndarray], data) -> tuple[np.ndarray, np.ndarray]:
@@ -87,15 +120,12 @@ def pair_similarities(truth: dict[str, np.ndarray], data) -> tuple[np.ndarray, n
                 raise ValueError(f"{key} has shape {delta.shape}, expected {(m, n)}")
             if not np.all(np.isfinite(delta)):
                 raise ValueError(f"{key} contains non-finite values")
-            m0 = truth[f"layer{layer:02d}_m0"]
-            wg = truth[f"layer{layer:02d}_Wg"]
-            for idx, kind in enumerate(("content", "style")):
-                prefix = f"pair{pair:03d}_layer{layer:02d}_{kind}"
-                terms = concept_terms(delta, m0, wg, truth[f"{prefix}_G"], truth[f"{prefix}_nu"],
-                                      truth[f"{prefix}_H"], tau)
-                if not all(math.isfinite(v) for v in terms):
-                    raise ValueError(f"{key}: non-finite score terms")
-                sims[idx, pair, layer] = similarity(*terms)
+            prefix = f"pair{pair:03d}_layer{layer:02d}"
+            m0, wg = truth[f"layer{layer:02d}_m0"], truth[f"layer{layer:02d}_Wg"]
+            sims[0, pair, layer], sims[1, pair, layer] = layer_similarities(
+                delta, delta_of(truth, prefix, "content"), delta_of(truth, prefix, "style"), m0, wg,
+                truth[f"{prefix}_content_G"], truth[f"{prefix}_content_nu"],
+                truth[f"{prefix}_style_G"], truth[f"{prefix}_style_nu"], tau)
     return sims[0], sims[1]
 
 

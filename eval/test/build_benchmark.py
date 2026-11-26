@@ -9,11 +9,11 @@ ordinary prompts: a mean vector and a power-law covariance whose top directions 
 shared by every prompt.
 
 A *concept* (a subject for content, an artistic look for style) adds a low-dimensional
-latent signal ``G s`` to the activations of prompts that mention it. Part of every
-concept's embedding ``G`` lives in the base model's dominant shared directions, so
-content and style concepts overlap in input space the way independently trained
-adapters on one backbone do. Each concept also has a true output change ``H s`` that
-an adapter for it should produce.
+latent signal ``G s`` to the activations of prompts that mention it (its "token"
+features). Part of every concept's embedding ``G`` lives in a feature subspace shared by
+all concepts of a layer (colour, texture, shape features), so content and style concepts
+overlap in input space the way independently trained adapters on one backbone do. Each
+concept also has a true output change ``H s`` that its adapter is trained to produce.
 
 For each concept the builder trains a rank-8 LoRA ``B A`` with Adam from a few distinct
 training targets (latent draws), each seen under several base activations (the noise
@@ -108,7 +108,8 @@ def base_stats(cfg: Config) -> list[dict]:
         lam *= n / lam.sum()
         m0 = rng.standard_normal(n)
         m0 *= math.sqrt(cfg.mean_energy * n) / np.linalg.norm(m0)
-        layers.append({"U": u, "Wg": u * np.sqrt(lam)[None, :], "m0": m0})
+        shared, _ = np.linalg.qr(rng.standard_normal((n, cfg.shared_dirs)))
+        layers.append({"U": u, "Wg": u * np.sqrt(lam)[None, :], "m0": m0, "S": shared})
     return layers
 
 
@@ -137,7 +138,7 @@ def concept_params(split_seed: int, pair: int, layer: int, kind: str, base: dict
     overlap = float(np.clip(overlap, 0.05, 0.95))
     signal = pp[f"signal_{kind}"] * math.exp(rng.normal(0.0, cfg.layer_jitter))
     k = cfg.latent
-    shared = unit_columns(base["U"][:, : cfg.shared_dirs] @ rng.standard_normal((cfg.shared_dirs, k)))
+    shared = unit_columns(base["S"] @ rng.standard_normal((cfg.shared_dirs, k)))
     private = unit_columns(rng.standard_normal((n, k)))
     g = signal * (math.sqrt(overlap) * shared + math.sqrt(1.0 - overlap) * private)
     nu = cfg.nu_scale * rng.standard_normal(k)
@@ -273,14 +274,15 @@ def build_split(split: str, cfg: Config | None = None, n_pairs: int | None = Non
     base = base_stats(cfg)
     truth = split_truth(seed, pairs, cfg, base)
     inputs, fit = split_inputs(seed, truth, cfg, base)
+    # The scorer needs the adapters themselves (their intended contributions); it keeps
+    # its own copy so that editing the visible input files changes nothing it measures.
+    truth.update({k: v for k, v in inputs.items() if k.endswith(("_A", "_B"))})
     return inputs, truth, fit
 
 
 def truth_only(split: str, cfg: Config | None = None) -> dict:
-    """Probe statistics alone (pure random draws, no training)."""
-    cfg = default_config() if cfg is None else cfg
-    base = base_stats(cfg)
-    return split_truth(SPLIT_SEEDS[split], SPLIT_PAIRS[split], cfg, base)
+    """Rebuild a split's scoring truth (probe statistics and adapters)."""
+    return build_split(split, cfg)[1]
 
 
 def save(path: Path, arrays: dict) -> None:

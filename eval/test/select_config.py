@@ -38,16 +38,14 @@ SELECT_PAIRS = 32
 COEF = {"content_similarity": 0.7, "style_similarity": 0.7, "s_harm": 1.0}
 
 CANDIDATES = [
-    ("images_5x2_spi32_mean025", dict(content_images=5, style_images=2, samples_per_image=32)),
-    ("targets_16x8_spi8_mean025", dict(content_images=16, style_images=8, samples_per_image=8)),
+    ("images_5x2_spi32", dict(content_images=5, style_images=2, samples_per_image=32)),
+    ("images_5x2_spi32_ratio05_2", dict(content_images=5, style_images=2, samples_per_image=32,
+                                        content_energy=(0.5, 2.0))),
+    ("targets_16x8_spi8", dict(content_images=16, style_images=8, samples_per_image=8)),
+    ("images_5x2_spi32_high_overlap", dict(content_images=5, style_images=2, samples_per_image=32,
+                                           overlap=(0.5, 0.95))),
     ("targets_16x8_spi8_mean005", dict(content_images=16, style_images=8, samples_per_image=8,
                                        mean_energy=0.05)),
-    ("targets_32x16_spi4_mean005", dict(content_images=32, style_images=16, samples_per_image=4,
-                                        mean_energy=0.05)),
-    ("targets_16x8_spi8_mean005_ratio05_2", dict(content_images=16, style_images=8, samples_per_image=8,
-                                                 mean_energy=0.05, content_energy=(0.5, 2.0))),
-    ("targets_16x8_spi8_mean005_strongsig", dict(content_images=16, style_images=8, samples_per_image=8,
-                                                 mean_energy=0.05, signal_scale=(2.5, 4.0))),
 ]
 
 
