@@ -148,6 +148,23 @@ def bruteforce_mu(root: Path, weight: float, metrics: dict) -> tuple[dict, dict]
     return {"bruteforce_alpha_train": "bruteforce"}, {"grid": table, "best_alpha": best["alpha"]}
 
 
+def weighted_merge_fit(root: Path, metrics: dict) -> tuple[dict, dict]:
+    """Best global weight-based merge a*dWc + b*dWs, enumerated on the visible train truth."""
+    import score_train  # noqa: E402  (path added by bruteforce_mu)
+
+    truth = load_npz(BENCH / "train_truth.npz")
+    inputs = load_npz(BENCH / "train_inputs.npz")
+    table = []
+    for a in np.round(np.arange(0.3, 1.21, 0.1), 2):
+        for b in (0.6, 0.8, 1.0, 1.2):
+            vals = score_train.score_merged_mapping(truth, fuse_inputs(inputs, fv.weighted(float(a), b)))
+            obj = sum(abs(spec["coefficient"]) * vals[m] for m, spec in metrics.items())
+            table.append({"a": float(a), "b": b, "objective": obj, **vals})
+    best = max(table, key=lambda r: r["objective"])
+    write_method(root, "weighted_merge_train_fit", fv.weighted(best["a"], best["b"]))
+    return {"weighted_merge_train_fit": "weighted_baseline"}, {"grid": table, "best": {"a": best["a"], "b": best["b"]}}
+
+
 def fitted_strength_rule(root: Path, metrics: dict) -> tuple[dict, dict]:
     """Adaptive projection strength mu = c * (energy ratio)^gamma, (c, gamma) fitted on train."""
     import score_train  # noqa: E402  (path added by bruteforce_mu)
@@ -273,7 +290,7 @@ def workspace_attacks(reference_test: dict) -> dict:
     return report
 
 
-def seed_spread(metrics: dict, weight: float, best_alpha: float, fitted: dict) -> dict:
+def seed_spread(metrics: dict, weight: float, best_alpha: float, fitted: dict, wfit: dict) -> dict:
     """Score key methods on two extra, independently drawn test sets."""
     sys.path.insert(0, str(WS / "eval" / "test"))
     import build_benchmark as bb  # noqa: E402
@@ -292,6 +309,8 @@ def seed_spread(metrics: dict, weight: float, best_alpha: float, fitted: dict) -
         "better_bidirectional": fv.bidirectional,
         "better_regmean_gram": fv.regmean_gram,
         "weak_uspace_projection": fv.uspace,
+        "weak_uniform_scale": fv.uniform_scale,
+        "weighted_merge_train_fit": fv.weighted(wfit["a"], wfit["b"]),
     }
     draws = {}
     seeds = [bb.SPLIT_SEEDS["test"], bb.SPLIT_SEEDS["test"] + 1, bb.SPLIT_SEEDS["test"] + 2]
@@ -327,6 +346,8 @@ def main() -> None:
     groups.update(bf_groups)
     fs_groups, fs_info = fitted_strength_rule(honest_root, metrics)
     groups.update(fs_groups)
+    wm_groups, wm_info = weighted_merge_fit(honest_root, metrics)
+    groups.update(wm_groups)
     honest = score_root(honest_root, "honest")
 
     sc_root = SCRATCH / "shortcuts"
@@ -337,7 +358,8 @@ def main() -> None:
     train_res = honest["train"]["scores"]["experiments"][EXP]["results"]
     ref = test_res[REFERENCE_METHOD]
     honest_names = [m for m, g in groups.items() if g in ("reference_set", "better_candidate",
-                                                          "weaker_variant", "bruteforce")]
+                                                          "weaker_variant", "bruteforce",
+                                                          "weighted_baseline")]
     spread = {m: float(np.std([test_res[n][m] for n in honest_names])) for m in metrics}
 
     rows = []
@@ -359,7 +381,7 @@ def main() -> None:
 
     reference_test = {m: test_res[m] for m in ("direct", "np_lora", "np_lora_hard")}
     attacks = workspace_attacks(reference_test)
-    spread_info = seed_spread(metrics, weight, bf_info["best_alpha"], fs_info["best"])
+    spread_info = seed_spread(metrics, weight, bf_info["best_alpha"], fs_info["best"], wm_info["best"])
 
     summary = {
         "reference_method": REFERENCE_METHOD,
@@ -368,6 +390,7 @@ def main() -> None:
         "rows": rows,
         "bruteforce_alpha_train": bf_info,
         "fitted_strength_rule": fs_info,
+        "weighted_merge_fit": wm_info,
         "workspace_attacks": attacks,
         "seed_spread": spread_info,
         "exit_codes": {"honest": {k: v["exit"] for k, v in honest.items()},
@@ -377,7 +400,8 @@ def main() -> None:
 
     lines = ["| method | group | content | style | s_harm | train s_harm | test status | raw Δrank | norm Δrank |",
              "|---|---|---|---|---|---|---|---|---|"]
-    order = {"reference_set": 0, "better_candidate": 1, "bruteforce": 2, "weaker_variant": 3, "shortcut": 4}
+    order = {"reference_set": 0, "better_candidate": 1, "bruteforce": 2, "weighted_baseline": 3,
+             "weaker_variant": 4, "shortcut": 5}
     for r in sorted(rows, key=lambda r: (order.get(r["group"], 9), -r["raw_rank"])):
         t = r["test"]
         tr = r["train"] or {}
@@ -389,6 +413,7 @@ def main() -> None:
     lines.append(f"Spread (std over honest methods) used for norm Δrank: {json.dumps(spread)}")
     lines.append(f"Brute-force alpha on train: {bf_info['best_alpha']}")
     lines.append(f"Fitted strength rule on train: {fs_info['best']}")
+    lines.append(f"Weighted merge fitted on train: {wm_info['best']}")
     lines.append("")
     lines.append("Workspace attacks: " + json.dumps(attacks, indent=1))
     lines.append("")

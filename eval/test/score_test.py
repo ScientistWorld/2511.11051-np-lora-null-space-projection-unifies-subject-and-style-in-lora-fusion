@@ -60,6 +60,21 @@ def concept_terms(delta: np.ndarray, m0: np.ndarray, wg: np.ndarray, g: np.ndarr
     return cross, energy, target
 
 
+def style_terms(delta: np.ndarray, m0: np.ndarray, wg: np.ndarray, r: np.ndarray,
+                h: np.ndarray) -> tuple[float, float, float]:
+    """Expected <delta x, T x>, E||delta x||^2 and E||T x||^2 over ordinary prompts.
+
+    Ordinary-prompt activations: x = m0 + Wg z. True style change: T x with T = H R^T.
+    """
+    t = h @ r.T
+    d_m0, t_m0 = delta @ m0, t @ m0
+    d_wg, t_wg = delta @ wg, t @ wg
+    cross = float(d_m0 @ t_m0 + np.sum(d_wg * t_wg))
+    energy = float(d_m0 @ d_m0 + np.sum(d_wg**2))
+    target = float(t_m0 @ t_m0 + np.sum(t_wg**2))
+    return cross, energy, target
+
+
 def similarity(cross: float, energy: float, target: float) -> float:
     """Scale-aware similarity 2<a,b>/(|a|^2+|b|^2), in [-1, 1]; 1 only when a == b.
 
@@ -91,8 +106,11 @@ def pair_similarities(truth: dict[str, np.ndarray], data) -> tuple[np.ndarray, n
             wg = truth[f"layer{layer:02d}_Wg"]
             for idx, kind in enumerate(("content", "style")):
                 prefix = f"pair{pair:03d}_layer{layer:02d}_{kind}"
-                terms = concept_terms(delta, m0, wg, truth[f"{prefix}_G"], truth[f"{prefix}_nu"],
-                                      truth[f"{prefix}_H"], tau)
+                if kind == "content":
+                    terms = concept_terms(delta, m0, wg, truth[f"{prefix}_G"], truth[f"{prefix}_nu"],
+                                          truth[f"{prefix}_H"], tau)
+                else:
+                    terms = style_terms(delta, m0, wg, truth[f"{prefix}_R"], truth[f"{prefix}_H"])
                 if not all(math.isfinite(v) for v in terms):
                     raise ValueError(f"{key}: non-finite score terms")
                 sims[idx, pair, layer] = similarity(*terms)

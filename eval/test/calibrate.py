@@ -40,6 +40,9 @@ def merged(inputs: dict, alpha: float, which: str = "merge") -> dict:
             if which == "style_only":
                 out[f"{p}_merged"] = ds
                 continue
+            if which == "scale_content":
+                out[f"{p}_merged"] = ds + alpha * dc
+                continue
             _, _, vt = np.linalg.svd(ds, full_matrices=False)
             q = vt[: g("style_A").shape[0]].T
             out[f"{p}_merged"] = ds + dc - alpha * (dc @ q) @ q.T
@@ -55,6 +58,9 @@ def evaluate(cfg: bb.Config, n_pairs: int = 24) -> dict:
         res[name] = st.aggregate(c, s)
         cp, sp = c.mean(axis=1), s.mean(axis=1)
         per_pair[name] = 2 * cp * sp / np.maximum(cp + sp, 1e-12)
+    for scale in (0.5, 0.67, 0.8):
+        c, s = st.pair_similarities(truth, merged(inputs, scale, "scale_content"))
+        res[f"weighted_content_x{scale}"] = st.aggregate(c, s)
     stack = np.stack([per_pair[k] for k in ALPHAS])
     res["oracle_per_pair_alpha_s_harm"] = float(stack.max(axis=0).mean())
     res["best_alpha_share"] = {k: float(np.mean(stack.argmax(axis=0) == i)) for i, k in enumerate(ALPHAS)}
@@ -75,6 +81,7 @@ def main() -> None:
         "low_overlap": replace(base, overlap=(0.05, 0.4)),
         "high_overlap": replace(base, overlap=(0.7, 0.95)),
         "with_prior_preservation": replace(base, prior_shots=32, prior_weight=1.0),
+        "few_samples_per_image": replace(base, samples_per_image=8),
         "more_images": replace(base, content_images=10, style_images=4),
     }
     report = {}
@@ -85,6 +92,8 @@ def main() -> None:
         print(f"[{name}] s_harm: {row}")
         print(f"[{name}] content/style: " + "  ".join(
             f"{k}=({r[k]['content_similarity']:.3f},{r[k]['style_similarity']:.3f})" for k in ALPHAS))
+        print(f"[{name}] weighted merges s_harm: " + "  ".join(
+            f"{k}={r[k]['s_harm']:.4f}" for k in r if k.startswith("weighted_content")))
         print(f"[{name}] oracle per-pair alpha s_harm={r['oracle_per_pair_alpha_s_harm']:.4f}; "
               f"adapters alone: content {r['content_lora_alone_content_similarity']:.3f}, "
               f"style {r['style_lora_alone_style_similarity']:.3f}; train residual {r['lora_train_residual']:.3f}")

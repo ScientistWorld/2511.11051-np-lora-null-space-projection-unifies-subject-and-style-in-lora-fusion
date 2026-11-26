@@ -172,3 +172,10 @@ def strength_mu(c: float, gamma: float):
         q = right_basis(ds, a_s.shape[0])
         return ds + dc - mu_to_alpha(mu) * (dc @ q) @ q.T
     return fuse
+
+
+def weighted(a: float, b: float):
+    """Weight-based merge a * Delta W_c + b * Delta W_s (Eq. 5 of the paper)."""
+    def fuse(bc, ac, bs, a_s, **_):
+        return a * (bc @ ac) + b * (bs @ a_s)
+    return fuse
