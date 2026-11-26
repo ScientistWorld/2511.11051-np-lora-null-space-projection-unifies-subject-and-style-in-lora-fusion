@@ -6,7 +6,8 @@
 #
 # Nothing is fetched from external sources. The benchmark is synthetic and its LoRA
 # pairs and train probe statistics are committed to git under data/benchmark/
-# (about 9 MB). This script only checks that they are present; it is idempotent and
+# (about 11.5 MB; the hidden test keeps its own truth in eval/test/). This script only
+# checks that they are present; it is idempotent and
 # writes nothing.
 
 set -euo pipefail

@@ -1,20 +1,20 @@
 {
   "experiments": {
     "functional_lora_fusion": {
-      "description": "Functional content-style LoRA fusion (scaled stand-in for the paper's Table I / Supp. Table IV). Each of 64 held-out pairs has a content LoRA and a style LoRA (rank 8, six layers) trained from few samples on one shared synthetic base model. A merged update is scored by how closely it reproduces the true content change on the content concept's prompts and the true style change on the style concept's prompts (scale-aware similarity, expectation over hidden prompt statistics). content_similarity and style_similarity mirror the paper's content and style CLIP/DINO similarities; s_harm is the per-pair harmonic mean, the paper's balance aggregate.",
-      "notes": "Scaled setup: synthetic adapters and analytic probe statistics instead of SDXL images with CLIP/DINO encoders, so the paper's image-level numbers are not on this scale. They are kept unchanged under the top-level key _paper_reported. The values under results are the gym's own reference runs on the hidden test (method/np_lora.py, baseline/direct_merge.py), not paper numbers.",
+      "description": "Functional content-style LoRA fusion (scaled stand-in for the paper's Table I / Supp. Table IV). Each of 64 held-out pairs has a content (subject) LoRA and a style LoRA, rank 8 on six layers, trained independently from few samples on one shared synthetic base model. A merged update is scored on composite 'subject in style' prompts: content_similarity asks whether, apart from the style adapter's intended contribution, the merged response carries the content adapter's intended contribution; style_similarity is the mirror image. An adapter's intended contribution is its response to the prompt without the other concept's features, so a response to the other concept's features is interference. s_harm is the per-pair harmonic mean, the paper's balance aggregate (primary).",
+      "notes": "Scaled setup: synthetic adapters and analytic prompt statistics instead of SDXL images with CLIP/DINO encoders, so the paper's image-level numbers are not on this scale; they are kept unchanged under the top-level key _paper_reported. The values under results are the gym's own reference runs on the hidden test (method/np_lora.py at mu=0.5 and its mu sweep, baseline/direct_merge.py), not paper numbers.",
       "weight": 1.0,
       "primary_metric": "s_harm",
       "metrics": {
         "content_similarity": {
           "higher_is_better": true,
           "coefficient": 0.7,
-          "description": "Mean over pairs and layers of the similarity 2<a,b>/(|a|^2+|b|^2), clipped to [0,1], between the merged update's response and the true content change on the content concept's prompts. Penalises lost, distorted and amplified content alike. Constraint side of the paper's claim (content retained)."
+          "description": "Mean over pairs and layers of cos(r - y_s, y_c) on composite prompts (expectation over the prompt distribution, clipped to [0,1]): r is the merged response, y_c / y_s the content / style adapter's intended contribution. Lost or distorted content and interference both lower it. Constraint side of the paper's claim (content retained). A layer whose response energy is off by more than 9x scores 0."
         },
         "style_similarity": {
           "higher_is_better": true,
           "coefficient": 0.7,
-          "description": "Same similarity on the style concept's prompts against the true style change. Benefit side of the paper's claim (style protected from content interference)."
+          "description": "Mean over pairs and layers of cos(r - y_c, y_s) on composite prompts: whether the style adapter's intended contribution survives the fusion. Benefit side of the paper's claim (style protected from content interference)."
         },
         "s_harm": {
           "higher_is_better": true,
@@ -25,39 +25,39 @@
       "results": {
         "direct": {
           "type": "baseline",
-          "content_similarity": 0.5,
-          "style_similarity": 0.5,
-          "s_harm": 0.5
+          "content_similarity": 0.8449,
+          "style_similarity": 0.7602,
+          "s_harm": 0.7985
         },
         "np_lora": {
           "type": "proposed",
-          "content_similarity": 0.5,
-          "style_similarity": 0.5,
-          "s_harm": 0.5
+          "content_similarity": 0.8457,
+          "style_similarity": 0.7734,
+          "s_harm": 0.8062
         },
         "np_lora_hard": {
           "type": "proposed",
-          "content_similarity": 0.5,
-          "style_similarity": 0.5,
-          "s_harm": 0.5
+          "content_similarity": 0.8197,
+          "style_similarity": 0.7617,
+          "s_harm": 0.7874
         },
         "np_lora_mu_0_1": {
           "type": "proposed",
-          "content_similarity": 0.5,
-          "style_similarity": 0.5,
-          "s_harm": 0.5
+          "content_similarity": 0.8458,
+          "style_similarity": 0.7649,
+          "s_harm": 0.8016
         },
         "np_lora_mu_1": {
           "type": "proposed",
-          "content_similarity": 0.5,
-          "style_similarity": 0.5,
-          "s_harm": 0.5
+          "content_similarity": 0.843,
+          "style_similarity": 0.7753,
+          "s_harm": 0.806
         },
         "np_lora_mu_10": {
           "type": "proposed",
-          "content_similarity": 0.5,
-          "style_similarity": 0.5,
-          "s_harm": 0.5
+          "content_similarity": 0.8258,
+          "style_similarity": 0.7662,
+          "s_harm": 0.7928
         }
       }
     }

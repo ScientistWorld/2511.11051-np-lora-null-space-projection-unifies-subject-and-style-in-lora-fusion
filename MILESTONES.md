@@ -40,3 +40,7 @@
 ### [2026-06-06 08:37] - core_claim_plus
 - Final verification refreshed main/train/test score files with all current metrics, including non-style content retention.
 - `python validate.py --compare --post-reproducer` passes, method/eval separation remains intact, and the scaled-benchmark limitation is documented.
+
+### [2026-11-26] - core_claim_plus (hardening, iteration 11)
+- Replaced the circular matrix-energy score with a functional fusion benchmark: few-shot rank-8 content/style LoRAs on a shared synthetic base, scored on composite prompts by whether each adapter's intended contribution survives (content/style similarity, per-pair harmonic mean). Test truth lives only in `eval/test/`.
+- On the hidden test the paper's comparisons hold in its direction: NP-LoRA mu=0.5 (s_harm 0.8062) > direct (0.7985) > hard (0.7874); mu=0.5 best in the sweep; beats train-fitted weight-based merging, U-space and reverse-direction projection. Three honest improvements score above the reference consistently. See HARDENING.md.

@@ -56,3 +56,11 @@ Job `a39a7f25-a48` reran the full reproduction after the evaluator was tightened
 - The paper evaluates generated SDXL images from DreamBooth/StyleDrop LoRA pairs using CLIP/DINO and preference metrics. This first reproduction uses a deterministic low-rank LoRA matrix benchmark instead of SDXL image generation because exact LoRA/model resources are not specified and a fast core-claim run is needed first.
 - The method itself is not replaced: the code implements the paper's actual NP-LoRA projection equations, including QR-based right-subspace extraction from `A_s.T`, soft projection at `mu = 0.5`, and hard projection ablation.
 - The paper's soft projection equations are notationally inconsistent: Eq. 20/21 place the projection on the left, while Eq. 10/11 and the supplementary QR derivation place it on the right. The implementation uses right multiplication by the style right-singular subspace projector, which is dimensionally consistent for `Delta W = B A` and matches the hard projection plus supplement.
+
+## Iteration 11 (hardening)
+
+- The old score was circular and ranked hard projection above the paper's soft projection; every REDTEAM.md shortcut paid. Replaced it with the `functional_lora_fusion` benchmark (details and all numbers in HARDENING.md).
+- Hidden test: `eval/test/score_test.py` scores every `outputs/*/test_merged.npz` against `eval/test/test_truth.npz`; failures and impossible values get the worst value; never reads `data/` or `scores_train.json`.
+- Reference (hidden test): np_lora content 0.8457, style 0.7734, s_harm 0.8062; direct 0.7985; hard 0.7874.
+- Generator setup chosen on a separate selection split by pre-declared paper criteria (`eval/test/select_config.py`); sensitivity in `eval/test/calibrate.py`; hardening evidence in `notes/hardening/`.
+- Deviation: synthetic layer-level stand-in, no SDXL images; paper image-level numbers kept under `_paper_reported` in `scoring/reference.json`.

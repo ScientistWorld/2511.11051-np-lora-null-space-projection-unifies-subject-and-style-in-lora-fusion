@@ -2,19 +2,22 @@
 
 ## Research Problem
 
-This benchmark studies training-free fusion of independently trained content and style LoRA adapters. The central question is how to combine two low-rank updates without allowing one adapter to destructively interfere with the other in the shared parameter space.
+Training-free fusion of independently trained content (subject) and style LoRA adapters. Two adapters trained on the same backbone read overlapping input features. Adding their updates lets each one react to the other concept's features, which degrades the composition. The question is how to combine the two low-rank updates so that both concepts survive in one adapter.
 
 ## Core Contribution Scope
 
-Work should remain within LoRA parameter-space fusion for content-style composition. Improvements should change how low-rank adapter updates are decomposed, transformed, weighted, or combined before being merged.
+Work should stay within parameter-space fusion of the given adapters. Improvements change how the two updates are decomposed, transformed, weighted or combined, per layer, before they are merged.
 
 ## In Bounds
 
-Methods may alter the projection basis, choose adaptive projection strengths, use layer-wise or rank-wise controls, or add other training-free transformations of the two LoRA updates.
+- Choosing which input or output directions to protect, and how strongly
+- Adaptive, per-layer or per-direction strengths
+- Treating both adapters (not only one)
+- Rules fitted on the visible train split and applied unchanged to the test pairs
+- Other closed-form, training-free transformations of the two updates
 
 ## Out of Bounds
 
-- Replacing the task with image generation from a newly trained model rather than fusing provided LoRAs
-- Training a generic predictor to imitate scored outputs without performing adapter fusion
-- Using additional content/style data to retrain the LoRAs for the matrix-level score
-- Changing the evaluator so it no longer measures both interference reduction and content retention
+- Retraining or fine-tuning the adapters, or training a new joint adapter
+- Using the hidden test (`eval/test/`) or editing the evaluators
+- Per-pair search against test-split statistics (they are not available to methods)

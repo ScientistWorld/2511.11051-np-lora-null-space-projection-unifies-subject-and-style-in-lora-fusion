@@ -63,23 +63,34 @@ The primary claim is that projection-based fusion preserves style-critical direc
 
 ## Metrics
 
-The paper evaluates generated images with content and style similarity scores based on CLIP and DINO image embeddings. It reports four similarities, their arithmetic mean, and their harmonic mean. Higher values are better, and the harmonic mean is the main aggregate because it penalizes methods that preserve only content or only style.
+The paper evaluates generated images with content and style similarity scores based on CLIP and DINO image embeddings. It reports four similarities, their arithmetic mean, and their harmonic mean. Higher values are better, and the harmonic mean is the main aggregate because it penalizes methods that preserve only content or only style. The paper also reports human and GPT-5 preference rates. Efficiency (merge time, generation time) is reported but is not a gym score, because wall-clock time depends on hardware.
 
-The paper also reports human and GPT-5 preference rates, where each candidate is selected as the best balance between subject fidelity and style consistency. Efficiency is measured as merge time and generation time per image, but wall-clock speed is not used as a gym score because hardware varies.
+This gym measures the same two quantities, content fidelity and style fidelity, and the same balance aggregate. It measures them at the level of the adapted layers, not on images:
 
-For this scaled reproduction, the evaluator scores LoRA matrix artifacts directly. It measures how much content-style interference is reduced in benchmark-defined overlap directions, how much content update norm is retained overall and outside those overlap directions, the remaining overlap energy, and a harmonic balance of interference reduction with content retention.
+- `content_similarity`: on prompts that ask for the subject in the style, does the fused update still carry what the subject (content) adapter alone would contribute? A response that the subject adapter would not give (interference) and a lost or weakened subject contribution both lower it.
+- `style_similarity`: the mirror image for the style adapter's contribution.
+- `s_harm`: per pair, the harmonic mean of the two, averaged over pairs. This is the primary metric.
+
+Both similarities are expected cosines over the prompt distribution, clipped to [0, 1]. They are measured relative to the other adapter's intended contribution, so rescaling the whole update cannot raise them. A layer whose response energy is off by more than a factor of 9 from the intended one scores 0.
 
 ## Baselines and Targets
 
-The primary paper baseline is direct weight merging, where the content and style LoRA updates are simply added. The paper also compares against several published content-style fusion systems, a jointly trained reference, and ablated variants that test the content/style trade-off.
+The primary paper baseline is direct weight merging: the content and style LoRA updates are simply added. The gym also scores weight-based merges and several fusion variants. The paper compares against published fusion systems (B-LoRA, ZipLoRA, K-LoRA, LoRA.rar) and a jointly trained LoRA on SDXL. Their numbers are recorded in `scoring/reference.json` under `_paper_reported` and are not on this benchmark's scale.
 
-The main target is to improve style preservation without collapsing subject/content retention. A valid improvement must therefore report both a benefit metric and a retention/constraint metric.
+A better method must raise the balance (`s_harm`) without giving up one side. Both the benefit (style) and the constraint (content) are scored.
 
 ## Evaluation Protocol
 
-The full paper evaluates 32 SDXL content-style LoRA pairs, with content LoRAs from DreamBooth subjects and style LoRAs from StyleDrop and related artistic styles. Each pair is generated under fixed prompts and scored against content and style references.
+The paper evaluates 32 SDXL content-style LoRA pairs. Content LoRAs come from DreamBooth subjects, style LoRAs from StyleDrop and other artistic styles, each generated under fixed prompts.
 
-The packaged reproduction uses deterministic low-rank LoRA factor pairs with controlled overlap. Methods write fusion artifacts under `outputs/`, and `scripts/evaluate.sh` independently reads those artifacts plus the benchmark factors to write `scoring/scores.json`.
+The gym uses a scaled, synthetic stand-in:
+
+- **Pairs and layers.** Each pair has a content LoRA and a style LoRA. Both are rank 8 on six layers of one shared synthetic base model, and were trained independently from a few samples.
+- **Splits.** Pairs are split into 32 visible train pairs and 64 hidden test pairs.
+- **What you get.** The LoRA factors of both splits are in `data/benchmark/{train,test}_inputs.npz`. The train split's prompt statistics are in `data/benchmark/train_truth.npz`.
+- **Output.** A method writes one merged update matrix per pair and layer to `outputs/<method>/{train,test}_merged.npz`.
+- **Scoring.** `scripts/evaluate_train.sh` (or `scripts/evaluate.sh`) scores the train split. The hidden test (`scripts/evaluate_test.sh`) scores the test split against statistics that only it holds.
+- **Failures.** A missing, malformed or non-finite artifact scores 0 in every metric.
 
 ---
 

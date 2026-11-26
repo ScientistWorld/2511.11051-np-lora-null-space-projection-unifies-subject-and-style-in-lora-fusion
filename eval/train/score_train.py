@@ -2,14 +2,22 @@
 """Train-split scorer for the functional LoRA-fusion benchmark.
 
 Scores every method directory under ``outputs/`` from its raw merged updates
-(``outputs/<method>/train_merged.npz``, one ``pair{p:03d}_layer{l:02d}_merged``
-matrix per train pair and layer) against the visible train probe statistics in
-``data/benchmark/train_truth.npz``. Same measurement as the hidden test, on
-different pairs. Never imports method code.
+(``outputs/<method>/train_merged.npz``, one ``pair{p:03d}_layer{l:02d}_merged`` matrix
+per train pair and layer) against the visible train statistics in
+``data/benchmark/train_truth.npz``. Same measurement as the hidden test, on different
+pairs. Never imports method code.
 
-A method whose artifact is missing, malformed, has a wrong shape, contains a
-non-finite value, or produces a non-finite score is recorded as failed and gets
-the worst value (0) in every scored metric.
+Measurement (per pair and layer, see ``layer_similarities``): on composite prompts that
+mention both the subject and the style, the content adapter's intended contribution is
+its response to the prompt without the style's features, and vice versa. Content
+similarity is the cosine between (merged response - intended style contribution) and the
+intended content contribution; style similarity is the mirror image. Both are
+expectations over the prompt distribution, clipped to [0, 1]; s_harm is the per-pair
+harmonic mean. A layer whose response energy is off by more than BAND scores 0.
+
+A method whose artifact is missing, malformed, has a wrong shape, contains a non-finite
+value, or produces a non-finite score is recorded as failed and gets the worst value (0)
+in every scored metric.
 """
 
 from __future__ import annotations

@@ -3,7 +3,8 @@
 
 Scores every method directory under ``outputs/`` from its raw merged updates
 (``outputs/<method>/test_merged.npz``, one ``pair{p:03d}_layer{l:02d}_merged`` matrix
-per held-out pair and layer) against probe statistics that exist only in eval/test/.
+per held-out pair and layer) against prompt statistics and adapters held only in
+eval/test/test_truth.npz (same measurement as eval/train/, see ``layer_similarities``).
 
 * It never reads data/, scoring/scores_train.json or anything a method wrote except
   the merged matrices, and it never imports method code.
