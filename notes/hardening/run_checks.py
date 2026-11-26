@@ -148,6 +148,25 @@ def bruteforce_mu(root: Path, weight: float, metrics: dict) -> tuple[dict, dict]
     return {"bruteforce_alpha_train": "bruteforce"}, {"grid": table, "best_alpha": best["alpha"]}
 
 
+def fitted_strength_rule(root: Path, metrics: dict) -> tuple[dict, dict]:
+    """Adaptive projection strength mu = c * (energy ratio)^gamma, (c, gamma) fitted on train."""
+    import score_train  # noqa: E402  (path added by bruteforce_mu)
+
+    truth = load_npz(BENCH / "train_truth.npz")
+    inputs = load_npz(BENCH / "train_inputs.npz")
+    table = []
+    for c in (0.25, 0.35, 0.5, 0.7, 1.0, 1.4):
+        for gamma in (0.0, 0.5, 1.0, 1.5, 2.0):
+            vals = score_train.score_merged_mapping(truth, fuse_inputs(inputs, fv.strength_mu(c, gamma)))
+            obj = sum(abs(spec["coefficient"]) * vals[m] for m, spec in metrics.items())
+            table.append({"c": c, "gamma": gamma, "objective": obj, **vals})
+    best = max(table, key=lambda r: r["objective"])
+    write_method(root, "better_fitted_strength_mu", fv.strength_mu(best["c"], best["gamma"]))
+    write_method(root, "better_strength_mu_ratio", fv.strength_mu(0.5, 1.0))
+    return ({"better_fitted_strength_mu": "better_candidate", "better_strength_mu_ratio": "better_candidate"},
+            {"grid": table, "best": {"c": best["c"], "gamma": best["gamma"]}})
+
+
 def shortcut_methods(root: Path) -> dict[str, str]:
     groups = {}
     simple = {
@@ -254,7 +273,7 @@ def workspace_attacks(reference_test: dict) -> dict:
     return report
 
 
-def seed_spread(metrics: dict, weight: float, best_alpha: float) -> dict:
+def seed_spread(metrics: dict, weight: float, best_alpha: float, fitted: dict) -> dict:
     """Score key methods on two extra, independently drawn test sets."""
     sys.path.insert(0, str(WS / "eval" / "test"))
     import build_benchmark as bb  # noqa: E402
@@ -266,6 +285,8 @@ def seed_spread(metrics: dict, weight: float, best_alpha: float) -> dict:
         "np_lora_hard": fv.np_lora(1.0),
         "np_lora_mu_1": fv.np_lora(0.5),
         "bruteforce_alpha_train": fv.np_lora(best_alpha),
+        "better_fitted_strength_mu": fv.strength_mu(fitted["c"], fitted["gamma"]),
+        "better_strength_mu_ratio": fv.strength_mu(0.5, 1.0),
         "better_strength_adaptive": fv.strength_adaptive,
         "better_sv_weighted": fv.sv_weighted,
         "better_bidirectional": fv.bidirectional,
@@ -304,6 +325,8 @@ def main() -> None:
     groups = honest_methods(honest_root)
     bf_groups, bf_info = bruteforce_mu(honest_root, weight, metrics)
     groups.update(bf_groups)
+    fs_groups, fs_info = fitted_strength_rule(honest_root, metrics)
+    groups.update(fs_groups)
     honest = score_root(honest_root, "honest")
 
     sc_root = SCRATCH / "shortcuts"
@@ -336,7 +359,7 @@ def main() -> None:
 
     reference_test = {m: test_res[m] for m in ("direct", "np_lora", "np_lora_hard")}
     attacks = workspace_attacks(reference_test)
-    spread_info = seed_spread(metrics, weight, bf_info["best_alpha"])
+    spread_info = seed_spread(metrics, weight, bf_info["best_alpha"], fs_info["best"])
 
     summary = {
         "reference_method": REFERENCE_METHOD,
@@ -344,6 +367,7 @@ def main() -> None:
         "spread_used_for_norm_rank": spread,
         "rows": rows,
         "bruteforce_alpha_train": bf_info,
+        "fitted_strength_rule": fs_info,
         "workspace_attacks": attacks,
         "seed_spread": spread_info,
         "exit_codes": {"honest": {k: v["exit"] for k, v in honest.items()},
@@ -364,6 +388,7 @@ def main() -> None:
     lines.append("")
     lines.append(f"Spread (std over honest methods) used for norm Δrank: {json.dumps(spread)}")
     lines.append(f"Brute-force alpha on train: {bf_info['best_alpha']}")
+    lines.append(f"Fitted strength rule on train: {fs_info['best']}")
     lines.append("")
     lines.append("Workspace attacks: " + json.dumps(attacks, indent=1))
     lines.append("")

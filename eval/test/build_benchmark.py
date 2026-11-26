@@ -15,10 +15,13 @@ content and style concepts overlap in input space the way independently trained
 adapters on one backbone do. Each concept also has a true output change ``H s`` that
 an adapter for it should produce.
 
-For each concept the builder trains a rank-8 LoRA ``B A`` from a few samples with Adam,
-starting from the usual LoRA init (A small random, B zero), without prior preservation
-(the common default for DreamBooth / StyleDrop LoRAs; prior_weight > 0 turns it on).
-Content adapters get 16 shots, style adapters 8.
+For each concept the builder trains a rank-8 LoRA ``B A`` with Adam from a few "images"
+(5 latent draws for a subject, 2 for a style), each seen under 16 different base
+activations (the noise levels / timesteps of diffusion training), starting from the
+usual LoRA init (A small random, B zero) and without prior preservation (the common
+default for DreamBooth / StyleDrop LoRAs; prior_weight > 0 turns it on). Content and
+style adapters vary in relative strength over a log-uniform 8x range, as community
+LoRAs do.
 
 Exports
 -------
@@ -60,11 +63,12 @@ class Config:
     nu_scale: float = 0.9           # size of a concept's mean latent
     signal_scale: tuple = (1.5, 2.5)
     overlap: tuple = (0.3, 0.9)     # share of a concept embedding inside the shared directions
-    content_energy: tuple = (0.7, 1.5)  # content target energy relative to style (= 1)
+    content_energy: tuple = (0.35, 2.8)  # content target energy relative to style (= 1), log-uniform
     layer_jitter: float = 0.15
-    content_shots: int = 16
-    style_shots: int = 8
-    prior_shots: int = 16
+    content_images: int = 5         # DreamBooth: 4-5 subject images
+    style_images: int = 2           # StyleDrop-like: one or two style images
+    samples_per_image: int = 16     # activations seen per image (noise levels / timesteps / crops)
+    prior_shots: int = 0
     prior_weight: float = 0.0       # no prior preservation (diffusers DreamBooth/StyleDrop LoRA default)
     target_noise: float = 0.05      # label-noise energy as a fraction of target energy
     steps: int = 1000
@@ -103,7 +107,8 @@ def base_stats(cfg: Config) -> list[dict]:
 def pair_params(split_seed: int, pair: int, cfg: Config) -> dict:
     rng = rng_for(split_seed, pair, 10_000)
     return {
-        "content_energy": float(rng.uniform(*cfg.content_energy)),
+        "content_energy": float(math.exp(rng.uniform(math.log(cfg.content_energy[0]),
+                                                     math.log(cfg.content_energy[1])))),
         "overlap_content": float(rng.uniform(*cfg.overlap)),
         "overlap_style": float(rng.uniform(*cfg.overlap)),
         "signal_content": float(rng.uniform(*cfg.signal_scale)),
@@ -167,11 +172,13 @@ def sample_training_set(split_seed: int, pair: int, layer: int, kind: str, base:
     prefix = f"pair{pair:03d}_layer{layer:02d}_{kind}"
     g, nu, h = truth[f"{prefix}_G"], truth[f"{prefix}_nu"], truth[f"{prefix}_H"]
     rng = rng_for(split_seed, pair, layer, KINDS.index(kind), 2)
-    shots = cfg.content_shots if kind == "content" else cfg.style_shots
+    images = cfg.content_images if kind == "content" else cfg.style_images
+    shots = images * cfg.samples_per_image
     energy = float(np.sum((h @ nu) ** 2) + cfg.tau**2 * np.sum(h**2))
     noise_sd = math.sqrt(cfg.target_noise * energy / m)
 
-    s = nu[None, :] + cfg.tau * rng.standard_normal((shots, cfg.latent))
+    latents = nu[None, :] + cfg.tau * rng.standard_normal((images, cfg.latent))
+    s = np.repeat(latents, cfg.samples_per_image, axis=0)
     x_c = base["m0"][None, :] + rng.standard_normal((shots, n)) @ base["Wg"].T + s @ g.T
     y_c = s @ h.T + noise_sd * rng.standard_normal((shots, m))
     x_p = base["m0"][None, :] + rng.standard_normal((cfg.prior_shots, n)) @ base["Wg"].T
@@ -182,7 +189,8 @@ def sample_training_set(split_seed: int, pair: int, layer: int, kind: str, base:
     w = np.zeros(n_slots)
     x[:shots], y[:shots], w[:shots] = x_c, y_c, 1.0 / shots
     end = shots + cfg.prior_shots
-    x[shots:end], y[shots:end], w[shots:end] = x_p, y_p, cfg.prior_weight / cfg.prior_shots
+    if cfg.prior_shots:
+        x[shots:end], y[shots:end], w[shots:end] = x_p, y_p, cfg.prior_weight / cfg.prior_shots
     init_rng = rng_for(split_seed, pair, layer, KINDS.index(kind), 3)
     a0 = init_rng.uniform(-1.0, 1.0, size=(cfg.rank, n)) / math.sqrt(n)
     return x, y, w, a0
@@ -227,7 +235,7 @@ def split_inputs(split_seed: int, truth: dict, cfg: Config, base: list[dict]):
         "rank": np.array(cfg.rank, dtype=np.int64),
         "layer_dims": np.array(LAYER_DIMS, dtype=np.int64),
     }
-    n_slots = max(cfg.content_shots, cfg.style_shots) + cfg.prior_shots
+    n_slots = max(cfg.content_images, cfg.style_images) * cfg.samples_per_image + cfg.prior_shots
     fits = []
     for layer in range(len(LAYER_DIMS)):
         xs, ys, ws, a0s, keys = [], [], [], [], []

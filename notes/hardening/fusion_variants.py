@@ -161,3 +161,14 @@ def wrong_shape(bc, ac, bs, a_s, **_):
 
 def direct(bc, ac, bs, a_s, **_):
     return bc @ ac + bs @ a_s
+
+
+def strength_mu(c: float, gamma: float):
+    """NP-LoRA with a per-layer mu that grows with the content/style energy ratio:
+    mu = c * (|Delta W_c|_F^2 / |Delta W_s|_F^2) ** gamma (gamma = 0 is the fixed-mu method)."""
+    def fuse(bc, ac, bs, a_s, **_):
+        dc, ds = deltas(bc, ac, bs, a_s)
+        mu = c * (np.sum(dc**2) / np.sum(ds**2)) ** gamma
+        q = right_basis(ds, a_s.shape[0])
+        return ds + dc - mu_to_alpha(mu) * (dc @ q) @ q.T
+    return fuse

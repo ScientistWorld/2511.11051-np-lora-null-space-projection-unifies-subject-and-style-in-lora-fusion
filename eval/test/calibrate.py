@@ -69,12 +69,13 @@ def main() -> None:
     base = bb.Config()
     configs = {
         "default": base,
-        "style_dominant": replace(base, content_energy=(0.4, 0.8)),
-        "content_dominant": replace(base, content_energy=(1.5, 3.0)),
+        "narrow_strength": replace(base, content_energy=(0.7, 1.5)),
+        "style_dominant": replace(base, content_energy=(0.25, 0.6)),
+        "content_dominant": replace(base, content_energy=(1.5, 4.0)),
         "low_overlap": replace(base, overlap=(0.05, 0.4)),
         "high_overlap": replace(base, overlap=(0.7, 0.95)),
-        "with_prior_preservation": replace(base, prior_weight=1.0),
-        "more_shots": replace(base, content_shots=32, style_shots=16),
+        "with_prior_preservation": replace(base, prior_shots=32, prior_weight=1.0),
+        "more_images": replace(base, content_images=10, style_images=4),
     }
     report = {}
     for name, cfg in configs.items():
