@@ -1,0 +1,11 @@
+{
+  "chosen": "images_5x2_spi32_mean025",
+  "status": "no candidate passed all criteria; using the largest worst-case margin",
+  "overrides": {
+    "content_images": 5,
+    "style_images": 2,
+    "samples_per_image": 32
+  },
+  "selection_seed": 271828,
+  "selection_pairs": 32
+}

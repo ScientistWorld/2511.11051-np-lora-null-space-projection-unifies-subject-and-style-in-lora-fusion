@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Style-as-rerendering benchmark: rebuild, reproduce, hidden test, hardening checks incl. weighted-merge baselines, calibration"
+notes: "Select generator setup on selection split (paper criteria), rebuild, reproduce, hidden test, hardening checks, calibration"
