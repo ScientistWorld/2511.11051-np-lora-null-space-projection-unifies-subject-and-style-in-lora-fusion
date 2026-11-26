@@ -1,10 +1,11 @@
 {
-  "chosen": "targets_16x8_spi8",
-  "status": "first candidate passing all criteria",
+  "chosen": "targets_16x8_spi8_mean005",
+  "status": "no candidate passed all criteria; using the largest worst-case margin",
   "overrides": {
     "content_images": 16,
     "style_images": 8,
-    "samples_per_image": 8
+    "samples_per_image": 8,
+    "mean_energy": 0.05
   },
   "selection_seed": 271828,
   "selection_pairs": 32

@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Composite-prompt measurement: select setup on selection split, rebuild, reproduce, hidden test, hardening checks, calibration"
+notes: "Final build: content-dominant strengths, selection with C1-C4, reproduce, hidden test, hardening checks, calibration"
