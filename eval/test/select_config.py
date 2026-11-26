@@ -11,7 +11,9 @@ criteria taken from the paper's own claims:
       S_harm by at least 0.002 (Table I, Supp. Table IV);
   C2  it beats every global weight-based merge a*dWc + b*dWs on the gym's rank objective
       (Prop. 1: weighted merging cannot remove the interference);
-  C3  it beats direct merging and hard projection on the rank objective.
+  C3  it beats direct merging and hard projection on the rank objective;
+  C4  projecting content into the style's null space beats the reverse direction (style
+      into the content's null space) on the rank objective (Sec. V-D, Fig. 7).
 
 Candidates are tried in the order listed (most realistic first); the first that passes
 all three is written to eval/test/benchmark_config.json. If none passes, the one with
@@ -46,6 +48,8 @@ CANDIDATES = [
                                            overlap=(0.5, 0.95))),
     ("targets_16x8_spi8_mean005", dict(content_images=16, style_images=8, samples_per_image=8,
                                        mean_energy=0.05)),
+    ("targets_16x8_spi8_ratio1_3", dict(content_images=16, style_images=8, samples_per_image=8,
+                                        content_energy=(1.0, 3.0))),
 ]
 
 
@@ -72,6 +76,14 @@ def np_lora(alpha: float):
     return rule
 
 
+def reverse_direction(alpha: float):
+    def rule(dc, ds, k):
+        _, _, vt = np.linalg.svd(dc, full_matrices=False)
+        q = vt[:k].T
+        return dc + ds - alpha * (ds @ q) @ q.T
+    return rule
+
+
 def weighted(a: float, b: float):
     return lambda dc, ds, k: a * dc + b * ds
 
@@ -87,6 +99,8 @@ def evaluate(cfg: bb.Config) -> dict:
         for b in (0.6, 0.8, 1.0, 1.2):
             vals = st.score_mapping(truth, fuse(inputs, weighted(float(a), b)))
             res["weighted"][f"a{a:.1f}_b{b:.1f}"] = {**vals, "objective": objective(vals)}
+    vals = st.score_mapping(truth, fuse(inputs, reverse_direction(1 / 3)))
+    res["reverse_direction"] = {**vals, "objective": objective(vals)}
     proj, wts = res["projection"], res["weighted"]
     ref = proj["mu_0.5"]
     best_w = max(wts.values(), key=lambda v: v["objective"])
@@ -96,6 +110,7 @@ def evaluate(cfg: bb.Config) -> dict:
         "C2_vs_best_weighted_objective": ref["objective"] - best_w["objective"],
         "C3_vs_direct_objective": ref["objective"] - proj["direct"]["objective"],
         "C3_vs_hard_objective": ref["objective"] - proj["hard"]["objective"],
+        "C4_vs_reverse_direction_objective": ref["objective"] - res["reverse_direction"]["objective"],
     }
     res["margins"] = margins
     res["passes"] = all(v > 0 for v in margins.values())

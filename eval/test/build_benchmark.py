@@ -19,9 +19,9 @@ For each concept the builder trains a rank-8 LoRA ``B A`` with Adam from a few d
 training targets (latent draws), each seen under several base activations (the noise
 levels / timesteps of diffusion training), starting from the
 usual LoRA init (A small random, B zero) and without prior preservation (the common
-default for DreamBooth / StyleDrop LoRAs; prior_weight > 0 turns it on). Content and
-style adapters vary in relative strength over a log-uniform 8x range, as community
-LoRAs do.
+default for DreamBooth / StyleDrop LoRAs; prior_weight > 0 turns it on). Content
+adapters are usually the stronger ones (the paper's Sec. V-D), with relative strength
+varying over a log-uniform ~6x range, as community LoRAs do.
 
 Exports
 -------
@@ -63,7 +63,8 @@ class Config:
     nu_scale: float = 0.9           # size of a concept's mean latent
     signal_scale: tuple = (1.5, 2.5)
     overlap: tuple = (0.3, 0.9)     # share of a concept embedding inside the shared directions
-    content_energy: tuple = (0.35, 2.8)  # content target energy relative to style (= 1), log-uniform
+    content_energy: tuple = (0.7, 4.0)  # content target energy / style's (log-uniform, median ~1.7):
+                                        # direct merges favour content (paper Table I, Sec. V-D)
     layer_jitter: float = 0.15
     content_images: int = 5         # DreamBooth: 4-5 subject images
     style_images: int = 2           # StyleDrop-like: one or two style images
