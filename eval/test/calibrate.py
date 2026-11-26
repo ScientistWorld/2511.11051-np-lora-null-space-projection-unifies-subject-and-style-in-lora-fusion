@@ -72,7 +72,7 @@ def evaluate(cfg: bb.Config, n_pairs: int = 24) -> dict:
 
 
 def main() -> None:
-    base = bb.Config()
+    base = bb.default_config()
     configs = {
         "default": base,
         "narrow_strength": replace(base, content_energy=(0.7, 1.5)),
@@ -81,8 +81,10 @@ def main() -> None:
         "low_overlap": replace(base, overlap=(0.05, 0.4)),
         "high_overlap": replace(base, overlap=(0.7, 0.95)),
         "with_prior_preservation": replace(base, prior_shots=32, prior_weight=1.0),
-        "few_samples_per_image": replace(base, samples_per_image=8),
-        "more_images": replace(base, content_images=10, style_images=4),
+        "fewer_samples_per_target": replace(base, samples_per_image=max(1, base.samples_per_image // 4)),
+        "more_targets": replace(base, content_images=2 * base.content_images,
+                                style_images=2 * base.style_images),
+        "higher_mean_activation": replace(base, mean_energy=4 * base.mean_energy),
     }
     report = {}
     for name, cfg in configs.items():

@@ -319,7 +319,7 @@ def seed_spread(metrics: dict, weight: float, best_alpha: float, fitted: dict, w
             inputs = load_npz(BENCH / "test_inputs.npz")
             truth = score_test.load_truth(score_test.DEFAULT_TRUTH)
         else:
-            inputs, truth, _ = bb.build_split("test", bb.Config(), split_seed=seed)
+            inputs, truth, _ = bb.build_split("test", split_seed=seed)
         draws[str(seed)] = {name: score_test.score_mapping(truth, fuse_inputs(inputs, fn))
                             for name, fn in methods.items()}
     summary = {}
