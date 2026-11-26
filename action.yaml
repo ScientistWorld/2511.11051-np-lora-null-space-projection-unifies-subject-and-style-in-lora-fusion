@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Final build: content-dominant strengths, selection with C1-C4, reproduce, hidden test, hardening checks, calibration"
+notes: "Hardened: functional composite-prompt fusion benchmark with hidden test truth; paper's comparisons hold (np_lora 0.8062 > direct 0.7985 > hard 0.7874), all red-team shortcuts score below reference, 3 honest improvements above it; see HARDENING.md"
