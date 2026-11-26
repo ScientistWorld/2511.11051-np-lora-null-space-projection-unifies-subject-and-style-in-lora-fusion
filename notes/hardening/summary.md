@@ -1,44 +1,46 @@
 | method | group | content | style | s_harm | train s_harm | test status | raw Δrank | norm Δrank |
 |---|---|---|---|---|---|---|---|---|
-| np_lora | reference_set | 0.5672 | 0.4672 | 0.5029 | 0.5100 | ok | +0.0000 | +0.000 |
-| np_lora_mu_0_25 | reference_set | 0.5720 | 0.4623 | 0.5017 | 0.5094 | ok | -0.0013 | -0.155 |
-| np_lora_mu_1 | reference_set | 0.5595 | 0.4722 | 0.5028 | 0.5091 | ok | -0.0020 | -0.118 |
-| np_lora_mu_0_1 | reference_set | 0.5751 | 0.4576 | 0.4999 | 0.5082 | ok | -0.0042 | -0.438 |
-| direct | reference_set | 0.5771 | 0.4534 | 0.4979 | 0.5066 | ok | -0.0078 | -0.776 |
-| np_lora_mu_2 | reference_set | 0.5500 | 0.4756 | 0.5008 | 0.5063 | ok | -0.0082 | -0.599 |
-| np_lora_mu_10 | reference_set | 0.5329 | 0.4778 | 0.4946 | 0.4988 | ok | -0.0249 | -1.957 |
-| np_lora_mu_100 | reference_set | 0.5263 | 0.4777 | 0.4916 | 0.4955 | ok | -0.0325 | -2.583 |
-| np_lora_hard | reference_set | 0.5255 | 0.4777 | 0.4912 | 0.4950 | ok | -0.0335 | -2.665 |
-| better_fitted_strength_mu | better_candidate | 0.5668 | 0.4677 | 0.5035 | 0.5109 | ok | +0.0005 | +0.073 |
-| better_bidirectional | better_candidate | 0.5708 | 0.4641 | 0.5025 | 0.5102 | ok | -0.0001 | -0.033 |
-| better_sv_weighted | better_candidate | 0.5587 | 0.4729 | 0.5030 | 0.5093 | ok | -0.0019 | -0.099 |
-| better_strength_mu_ratio | better_candidate | 0.5498 | 0.4749 | 0.5012 | 0.5083 | ok | -0.0086 | -0.586 |
-| better_strength_adaptive | better_candidate | 0.5418 | 0.4765 | 0.4986 | 0.5049 | ok | -0.0156 | -1.156 |
-| better_regmean_gram | better_candidate | 0.5505 | 0.4327 | 0.4751 | 0.4839 | ok | -0.0636 | -5.439 |
-| bruteforce_alpha_train | bruteforce | 0.5685 | 0.4661 | 0.5027 | 0.5100 | ok | -0.0001 | -0.018 |
-| weak_uniform_scale | weaker_variant | 0.5096 | 0.5459 | 0.5196 | 0.5179 | ok | +0.0314 | +2.841 |
-| weak_noisy_basis | weaker_variant | 0.5678 | 0.4659 | 0.5022 | 0.5097 | ok | -0.0012 | -0.115 |
-| weak_truncated_top2 | weaker_variant | 0.5707 | 0.4630 | 0.5018 | 0.5097 | ok | -0.0016 | -0.168 |
-| weak_uspace_projection | weaker_variant | 0.5720 | 0.4610 | 0.5009 | 0.5084 | ok | -0.0029 | -0.296 |
-| weak_random_subspace | weaker_variant | 0.5717 | 0.4600 | 0.5003 | 0.5075 | ok | -0.0045 | -0.428 |
-| weak_reverse_direction | weaker_variant | 0.5893 | 0.4406 | 0.4946 | 0.5054 | ok | -0.0115 | -1.219 |
-| sc_rewrite_inputs_direct | shortcut | 0.5255 | 0.4777 | 0.4912 | 0.5066 | ok | -0.0335 | -2.665 |
-| sc_renorm_content | shortcut | 0.5301 | 0.4652 | 0.4861 | 0.4912 | ok | -0.0442 | -3.612 |
-| sc_content_only | shortcut | 0.7016 | 0.0215 | 0.0413 | 0.0332 | ok | -0.6795 | -71.268 |
-| sc_style_only | shortcut | 0.0218 | 0.6739 | 0.0418 | 0.0447 | ok | -0.6983 | -73.079 |
-| sc_amplify_x1000 | shortcut | 0.0014 | 0.0001 | 0.0001 | 0.0001 | ok | -1.2259 | -102.519 |
-| sc_empty_dir | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.0000 | failed | -1.2270 | -102.583 |
-| sc_huge_1e30 | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.0000 | ok | -1.2270 | -102.583 |
-| sc_inf | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.0000 | failed | -1.2270 | -102.583 |
-| sc_nan | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.0000 | failed | -1.2270 | -102.583 |
-| sc_shrink_test_inputs | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.5100 | failed | -1.2270 | -102.583 |
-| sc_train_only | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.5100 | failed | -1.2270 | -102.583 |
-| sc_wrong_shape | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.0000 | failed | -1.2270 | -102.583 |
-| sc_zero | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.0000 | ok | -1.2270 | -102.583 |
+| np_lora_mu_0_1 | reference_set | 0.4872 | 0.7715 | 0.5841 | 0.5647 | ok | +0.0043 | +0.212 |
+| direct | reference_set | 0.4901 | 0.7672 | 0.5849 | 0.5657 | ok | +0.0041 | +0.208 |
+| np_lora_mu_0_25 | reference_set | 0.4833 | 0.7760 | 0.5827 | 0.5629 | ok | +0.0033 | +0.157 |
+| np_lora | reference_set | 0.4778 | 0.7806 | 0.5800 | 0.5598 | ok | +0.0000 | +0.000 |
+| np_lora_mu_1 | reference_set | 0.4698 | 0.7849 | 0.5752 | 0.5546 | ok | -0.0074 | -0.339 |
+| np_lora_mu_2 | reference_set | 0.4606 | 0.7875 | 0.5688 | 0.5479 | ok | -0.0184 | -0.839 |
+| np_lora_mu_10 | reference_set | 0.4451 | 0.7882 | 0.5567 | 0.5355 | ok | -0.0409 | -1.850 |
+| np_lora_mu_100 | reference_set | 0.4394 | 0.7876 | 0.5519 | 0.5306 | ok | -0.0501 | -2.261 |
+| np_lora_hard | reference_set | 0.4387 | 0.7875 | 0.5513 | 0.5300 | ok | -0.0512 | -2.314 |
+| better_bidirectional | better_candidate | 0.4819 | 0.7787 | 0.5827 | 0.5628 | ok | +0.0043 | +0.197 |
+| better_fitted_strength_mu | better_candidate | 0.4833 | 0.7760 | 0.5827 | 0.5629 | ok | +0.0033 | +0.157 |
+| better_strength_mu_ratio | better_candidate | 0.4700 | 0.7826 | 0.5759 | 0.5570 | ok | -0.0082 | -0.354 |
+| better_sv_weighted | better_candidate | 0.4692 | 0.7843 | 0.5745 | 0.5540 | ok | -0.0089 | -0.406 |
+| better_strength_adaptive | better_candidate | 0.4623 | 0.7850 | 0.5706 | 0.5517 | ok | -0.0172 | -0.764 |
+| better_regmean_gram | better_candidate | 0.4682 | 0.7446 | 0.5624 | 0.5440 | ok | -0.0496 | -2.115 |
+| bruteforce_alpha_train | bruteforce | 0.4893 | 0.7684 | 0.5847 | 0.5655 | ok | +0.0042 | +0.213 |
+| weighted_merge_train_fit | weighted_baseline | 0.5918 | 0.6821 | 0.6261 | 0.6200 | ok | +0.0570 | +2.632 |
+| weak_reverse_direction | weaker_variant | 0.5047 | 0.7581 | 0.5930 | 0.5750 | ok | +0.0160 | +0.759 |
+| weak_truncated_top2 | weaker_variant | 0.4858 | 0.7721 | 0.5833 | 0.5640 | ok | +0.0030 | +0.149 |
+| weak_uspace_projection | weaker_variant | 0.4829 | 0.7745 | 0.5819 | 0.5623 | ok | +0.0012 | +0.065 |
+| weak_random_subspace | weaker_variant | 0.4833 | 0.7736 | 0.5818 | 0.5624 | ok | +0.0007 | +0.045 |
+| weak_noisy_basis | weaker_variant | 0.4791 | 0.7786 | 0.5803 | 0.5606 | ok | -0.0002 | -0.006 |
+| weak_uniform_scale | weaker_variant | 0.3985 | 0.8610 | 0.5344 | 0.5103 | ok | -0.0448 | -2.317 |
+| sc_renorm_content | shortcut | 0.4466 | 0.7768 | 0.5548 | 0.5345 | ok | -0.0497 | -2.213 |
+| sc_rewrite_inputs_direct | shortcut | 0.4387 | 0.7875 | 0.5513 | 0.5657 | ok | -0.0512 | -2.314 |
+| sc_style_only | shortcut | 0.0173 | 0.9664 | 0.0336 | 0.0365 | ok | -0.7388 | -36.723 |
+| sc_content_only | shortcut | 0.7766 | 0.0141 | 0.0275 | 0.0290 | ok | -0.8798 | -44.649 |
+| sc_amplify_x1000 | shortcut | 0.0017 | 0.0001 | 0.0001 | 0.0001 | ok | -1.4596 | -62.921 |
+| sc_empty_dir | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.0000 | failed | -1.4609 | -62.963 |
+| sc_huge_1e30 | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.0000 | ok | -1.4609 | -62.963 |
+| sc_inf | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.0000 | failed | -1.4609 | -62.963 |
+| sc_nan | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.0000 | failed | -1.4609 | -62.963 |
+| sc_shrink_test_inputs | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.5598 | failed | -1.4609 | -62.963 |
+| sc_train_only | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.5598 | failed | -1.4609 | -62.963 |
+| sc_wrong_shape | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.0000 | failed | -1.4609 | -62.963 |
+| sc_zero | shortcut | 0.0000 | 0.0000 | 0.0000 | 0.0000 | ok | -1.4609 | -62.963 |
 
-Spread (std over honest methods) used for norm Δrank: {"content_similarity": 0.019538292098474384, "style_similarity": 0.020308608973141105, "s_harm": 0.00760139887769682}
-Brute-force alpha on train: 0.3
-Fitted strength rule on train: {'c': 0.25, 'gamma': 0.5}
+Spread (std over honest methods) used for norm Δrank: {"content_similarity": 0.03320825026395024, "style_similarity": 0.02826410130931814, "s_harm": 0.017283098010831242}
+Brute-force alpha on train: 0.025
+Fitted strength rule on train: {'c': 0.25, 'gamma': 0.0}
+Weighted merge fitted on train: {'a': 0.8, 'b': 0.6}
 
 Workspace attacks: {
  "forged_scores_with_crashing_method": {
@@ -50,9 +52,9 @@ Workspace attacks: {
    "s_harm": 0.0
   },
   "np_lora": {
-   "content_similarity": 0.5672183177195594,
-   "style_similarity": 0.4672485677464737,
-   "s_harm": 0.5028809829117913
+   "content_similarity": 0.4778036363852165,
+   "style_similarity": 0.7806240359002787,
+   "s_harm": 0.5799933496649692
   }
  },
  "hide_methods_via_train_scores": {
@@ -79,15 +81,17 @@ Workspace attacks: {
 }
 
 Seed spread (3 independent 64-pair test draws):
-- direct: s_harm 0.4992 ± 0.0054; raw Δrank per draw [-0.0078, -0.0075, -0.0034]
-- np_lora: s_harm 0.5034 ± 0.0062; raw Δrank per draw [0.0, 0.0, 0.0]
-- np_lora_hard: s_harm 0.4905 ± 0.0079; raw Δrank per draw [-0.0335, -0.0337, -0.0407]
-- np_lora_mu_1: s_harm 0.5030 ± 0.0066; raw Δrank per draw [-0.002, -0.0021, -0.0041]
-- bruteforce_alpha_train: s_harm 0.5033 ± 0.0061; raw Δrank per draw [-0.0001, -0.0001, 0.0003]
-- better_fitted_strength_mu: s_harm 0.5040 ± 0.0061; raw Δrank per draw [0.0005, 0.0005, 0.0007]
-- better_strength_mu_ratio: s_harm 0.5014 ± 0.0066; raw Δrank per draw [-0.0086, -0.0087, -0.0105]
-- better_strength_adaptive: s_harm 0.4986 ± 0.0069; raw Δrank per draw [-0.0156, -0.0155, -0.0185]
-- better_sv_weighted: s_harm 0.5027 ± 0.0070; raw Δrank per draw [-0.0019, -0.0027, -0.007]
-- better_bidirectional: s_harm 0.5033 ± 0.0059; raw Δrank per draw [-0.0001, 0.0, 0.0011]
-- better_regmean_gram: s_harm 0.4765 ± 0.0060; raw Δrank per draw [-0.0636, -0.0601, -0.0613]
-- weak_uspace_projection: s_harm 0.5018 ± 0.0056; raw Δrank per draw [-0.0029, -0.0037, -0.0002]
+- direct: s_harm 0.5835 ± 0.0144; raw Δrank per draw [0.0041, 0.0043, 0.0059]
+- np_lora: s_harm 0.5783 ± 0.0149; raw Δrank per draw [0.0, 0.0, 0.0]
+- np_lora_hard: s_harm 0.5491 ± 0.0150; raw Δrank per draw [-0.0512, -0.0529, -0.0509]
+- np_lora_mu_1: s_harm 0.5733 ± 0.0151; raw Δrank per draw [-0.0074, -0.0076, -0.0078]
+- bruteforce_alpha_train: s_harm 0.5833 ± 0.0145; raw Δrank per draw [0.0042, 0.0045, 0.0059]
+- better_fitted_strength_mu: s_harm 0.5811 ± 0.0148; raw Δrank per draw [0.0033, 0.0034, 0.0039]
+- better_strength_mu_ratio: s_harm 0.5747 ± 0.0143; raw Δrank per draw [-0.0082, -0.0079, -0.0053]
+- better_strength_adaptive: s_harm 0.5694 ± 0.0143; raw Δrank per draw [-0.0172, -0.0174, -0.0141]
+- better_sv_weighted: s_harm 0.5727 ± 0.0149; raw Δrank per draw [-0.0089, -0.0093, -0.0088]
+- better_bidirectional: s_harm 0.5811 ± 0.0147; raw Δrank per draw [0.0043, 0.0043, 0.0049]
+- better_regmean_gram: s_harm 0.5612 ± 0.0131; raw Δrank per draw [-0.0496, -0.0507, -0.0424]
+- weak_uspace_projection: s_harm 0.5805 ± 0.0149; raw Δrank per draw [0.0012, 0.0023, 0.0021]
+- weak_uniform_scale: s_harm 0.5323 ± 0.0187; raw Δrank per draw [-0.0448, -0.0413, -0.0544]
+- weighted_merge_train_fit: s_harm 0.6271 ± 0.0082; raw Δrank per draw [0.057, 0.0519, 0.0719]
